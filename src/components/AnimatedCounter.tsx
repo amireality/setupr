@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useSpring, useTransform } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 
 interface AnimatedCounterProps {
   value: number;
@@ -15,38 +15,42 @@ const AnimatedCounter = ({
   suffix = "",
   prefix = "",
   decimals = 0,
-  duration = 2,
+  duration = 0.9,
   className = "",
 }: AnimatedCounterProps) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  const spring = useSpring(0, {
-    stiffness: 50,
-    damping: 30,
-    duration: duration * 1000,
-  });
-
-  const display = useTransform(spring, (current) =>
-    Math.floor(current).toLocaleString()
-  );
-
-  const displayWithDecimals = useTransform(spring, (current) =>
-    current.toFixed(decimals)
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const [displayValue, setDisplayValue] = useState<string>(
+    decimals > 0 ? value.toFixed(decimals) : Math.floor(value).toLocaleString()
   );
 
   useEffect(() => {
-    if (isInView && !hasAnimated) {
-      spring.set(value);
-      setHasAnimated(true);
+    if (!isInView) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setDisplayValue(decimals > 0 ? value.toFixed(decimals) : Math.floor(value).toLocaleString());
+      return;
     }
-  }, [isInView, value, spring, hasAnimated]);
+
+    const controls = animate(0, value, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => {
+        setDisplayValue(decimals > 0 ? latest.toFixed(decimals) : Math.floor(latest).toLocaleString());
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, value, decimals, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-figures ${className}`}>
       {prefix}
-      <motion.span>{decimals > 0 ? displayWithDecimals : display}</motion.span>
+      {displayValue}
       {suffix}
     </span>
   );

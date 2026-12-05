@@ -10,7 +10,6 @@ import ServicesCTA from "@/components/services/ServicesCTA";
 import ServiceSearch from "@/components/services/ServiceSearch";
 import CompareBar from "@/components/services/CompareBar";
 import CompareModal from "@/components/services/CompareModal";
-import { AuroraBackground } from "@/components/ui/aurora-background";
 import { useDbServices, useDbCategories, useDbBundles } from "@/hooks/useServices";
 import type { ServiceId } from "@/data/services";
 
@@ -85,16 +84,16 @@ const Services = () => {
 
   if (loadingServices || loadingCategories) {
     return (
-      <AuroraBackground className="min-h-screen">
+      <div className="min-h-screen bg-background">
         <div className="w-full relative z-10 flex items-center justify-center min-h-screen">
           <div className="text-muted-foreground">Loading services...</div>
         </div>
-      </AuroraBackground>
+      </div>
     );
   }
 
   return (
-    <AuroraBackground className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <Helmet>
         <title>Services | Registration, Websites, Integrations & Automations | Setupr</title>
         <meta name="description" content="Business registration, custom websites, feature integrations (WhatsApp, payments, CRM), and workflow automations for founders worldwide. Transparent pricing." />
@@ -178,7 +177,7 @@ const Services = () => {
           categories={categories}
         />
       </div>
-    </AuroraBackground>
+    </div>
   );
 };
 

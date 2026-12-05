@@ -1,359 +1,334 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Bot, 
-  Terminal, 
-  Cpu, 
-  Layers, 
-  Globe, 
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  Send, 
-  ArrowRight, 
-  Play, 
-  RefreshCw, 
-  MessageSquare,
-  Lock,
-  Smartphone,
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
   CreditCard,
-  FileText
+  Globe,
+  Layers,
+  Play,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/section-header";
 
 export const InteractiveTechShowcase = () => {
-  const [activeDemo, setActiveDemo] = useState<"social-autopilot" | "web-payments" | "formation">("social-autopilot");
-  const [isSimulating, setIsSimulating] = useState(false);
-  const [simulationStep, setSimulationStep] = useState(0);
+  const [activeFlow, setActiveFlow] = useState<"commerce-sync" | "blew-sync" | "entity-flow">(
+    "commerce-sync"
+  );
+  const [step, setStep] = useState<number>(0);
+  const [isRunning, setIsRunning] = useState<boolean>(false);
 
-  const runSimulation = () => {
-    setIsSimulating(true);
-    setSimulationStep(1);
-    
+  const runWorkflow = () => {
+    setIsRunning(true);
+    setStep(1);
     setTimeout(() => {
-      setSimulationStep(2);
+      setStep(2);
       setTimeout(() => {
-        setSimulationStep(3);
+        setStep(3);
         setTimeout(() => {
-          setIsSimulating(false);
-        }, 1500);
-      }, 1000);
-    }, 1000);
+          setIsRunning(false);
+        }, 900);
+      }, 650);
+    }, 650);
   };
 
   return (
-    <section className="py-20 md:py-28 relative bg-[#0e111a] border-t border-white/[0.08] overflow-hidden">
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/[0.05] rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/4 right-1/4 w-[400px] h-[300px] bg-indigo-500/[0.05] rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="container px-4 md:px-6 relative z-10">
+    <section className="py-16 md:py-24 relative bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
+      <div className="container px-4 md:px-6">
         <div className="max-w-5xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.1] text-xs font-mono text-zinc-300 mb-4 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span>Interactive Architecture Showcase</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">
-              Don&apos;t just read about it. <span className="gradient-text">Watch it execute</span>.
-            </h2>
-            <p className="text-zinc-400 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-              Explore how Setupr&apos;s autonomous AI tools, web infrastructure, and corporate pipelines operate in real time.
-            </p>
+          <SectionHeader
+            badge="System Architecture"
+            title="How your operations run together"
+            subtitle="See how customer actions on your website trigger billing webhooks, WhatsApp onboarding, and automated publishing without manual handoffs."
+            alignment="center"
+          />
 
-            {/* Interactive Switcher Tabs */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-8 p-1.5 bg-[#141724] border border-white/[0.08] rounded-2xl w-fit mx-auto shadow-xl">
+          {/* Quiet Segmented Selector */}
+          <div className="flex items-center justify-center mb-8">
+            <div className="inline-flex items-center gap-1 bg-[#1c1a18] p-1 rounded-xl border border-[rgba(239,233,222,0.08)] overflow-x-auto max-w-full">
               <button
-                onClick={() => { setActiveDemo("social-autopilot"); setSimulationStep(0); }}
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 ${
-                  activeDemo === "social-autopilot"
-                    ? "bg-white/[0.1] text-white border border-white/[0.12] shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
+                type="button"
+                onClick={() => {
+                  setActiveFlow("commerce-sync");
+                  setStep(0);
+                }}
+                className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-[background-color,color] duration-150 flex items-center gap-2 ${
+                  activeFlow === "commerce-sync"
+                    ? "bg-[#262421] text-[#efe9de] shadow-[inset_0_1px_0_rgba(239,233,222,0.1)]"
+                    : "text-[#958e83] hover:text-[#efe9de]"
                 }`}
               >
-                <Bot className="w-3.5 h-3.5 text-primary" />
-                <span>01. Blew Social Autopilot (MCP)</span>
+                <Layers className="w-3.5 h-3.5 stroke-[1.5] text-[#f08243]" />
+                <span>Website + WhatsApp Flow</span>
               </button>
               <button
-                onClick={() => { setActiveDemo("web-payments"); setSimulationStep(0); }}
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 ${
-                  activeDemo === "web-payments"
-                    ? "bg-white/[0.1] text-white border border-white/[0.12] shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
+                type="button"
+                onClick={() => {
+                  setActiveFlow("blew-sync");
+                  setStep(0);
+                }}
+                className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-[background-color,color] duration-150 flex items-center gap-2 ${
+                  activeFlow === "blew-sync"
+                    ? "bg-[#262421] text-[#efe9de] shadow-[inset_0_1px_0_rgba(239,233,222,0.1)]"
+                    : "text-[#958e83] hover:text-[#efe9de]"
                 }`}
               >
-                <Layers className="w-3.5 h-3.5 text-primary" />
-                <span>02. Web + Stripe + WhatsApp Flow</span>
+                <Bot className="w-3.5 h-3.5 stroke-[1.5] text-[#f08243]" />
+                <span>Blew Channel Sync</span>
               </button>
               <button
-                onClick={() => { setActiveDemo("formation"); setSimulationStep(0); }}
-                className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all flex items-center gap-2 ${
-                  activeDemo === "formation"
-                    ? "bg-white/[0.1] text-white border border-white/[0.12] shadow-sm"
-                    : "text-zinc-400 hover:text-zinc-200"
+                type="button"
+                onClick={() => {
+                  setActiveFlow("entity-flow");
+                  setStep(0);
+                }}
+                className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-[background-color,color] duration-150 flex items-center gap-2 ${
+                  activeFlow === "entity-flow"
+                    ? "bg-[#262421] text-[#efe9de] shadow-[inset_0_1px_0_rgba(239,233,222,0.1)]"
+                    : "text-[#958e83] hover:text-[#efe9de]"
                 }`}
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-                <span>03. Turnkey Digital Formation</span>
+                <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5] text-[#4cc38a]" />
+                <span>Global Formation Timeline</span>
               </button>
             </div>
           </div>
 
-          {/* Interactive Visual Canvas Container */}
-          <div className="rounded-2xl border border-white/[0.1] bg-[#0c0d12]/90 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
-            {/* Top window chrome */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/[0.06] mb-6">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-white/10" />
-                <div className="w-3 h-3 rounded-full bg-white/10" />
-                <div className="w-3 h-3 rounded-full bg-white/10" />
-                <span className="ml-2 font-mono text-[11px] text-zinc-500">
-                  {activeDemo === "social-autopilot" && "AGENT_WORKSPACE // BLEW_MCP_AUTOPILOT"}
-                  {activeDemo === "web-payments" && "RUNTIME // EDGE_EVENT_DISPATCHER"}
-                  {activeDemo === "formation" && "LEGAL_CORE // MCA_CORPORATE_VAULT"}
+          {/* Interactive Architecture Panel */}
+          <div className="rounded-2xl border border-[rgba(239,233,222,0.1)] bg-[#1c1a18] p-6 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[rgba(239,233,222,0.08)] mb-6">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-[#958e83]">
+                  {activeFlow === "commerce-sync" && "Pipeline 01 · Client Checkout to WhatsApp"}
+                  {activeFlow === "blew-sync" && "Pipeline 02 · Workspace Draft to Social Distribution"}
+                  {activeFlow === "entity-flow" && "Pipeline 03 · Intake to Incorporated Entity"}
                 </span>
               </div>
 
               <button
-                onClick={runSimulation}
-                disabled={isSimulating}
-                className="px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary text-xs font-mono font-medium flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                type="button"
+                onClick={runWorkflow}
+                disabled={isRunning}
+                className="px-3.5 py-2 rounded-lg bg-[#262421] hover:bg-[#2e2b27] border border-[rgba(239,233,222,0.12)] text-[#efe9de] text-xs font-medium flex items-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
               >
-                {isSimulating ? (
+                {isRunning ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    <span>Executing Pipeline...</span>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#f08243]" />
+                    <span>Running sequence...</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Run Visual Simulation</span>
+                    <Play className="w-3.5 h-3.5 text-[#f08243]" />
+                    <span>Run workflow preview</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* DEMO 1: BLEW SOCIAL AUTOPILOT */}
-            {activeDemo === "social-autopilot" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left: AI Prompt / MCP Socket */}
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="p-4 rounded-xl bg-black/60 border border-white/[0.08] font-mono text-xs space-y-3">
-                    <div className="text-zinc-500 flex items-center justify-between">
-                      <span>cursor / claude_desktop</span>
-                      <span className="text-emerald-400 text-[10px]">● CONNECTED</span>
+            {/* FLOW 1: Website -> Stripe -> WhatsApp */}
+            {activeFlow === "commerce-sync" && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <motion.div
+                  animate={{ borderColor: step >= 1 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">01</span>
+                      <Globe className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
                     </div>
-                    <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-zinc-300">
-                      <span className="text-primary font-bold">User:</span> &quot;Draft a high-signal launch announcement for Blew by Setupr and post it to X &amp; LinkedIn.&quot;
-                    </div>
-                    <div className="text-zinc-400 space-y-1 text-[11px]">
-                      <div>&gt; Invoking tool: <span className="text-amber-400">mcp_blew_publish</span></div>
-                      <div>&gt; Bypassing API paywall via session cookies... <span className="text-emerald-400">OK</span></div>
-                      <div>&gt; Output: Post #8942 queued for timeline</div>
-                    </div>
-                  </div>
-
-                  {/* Execution Progress Bar */}
-                  <div className="space-y-1.5 font-mono text-xs">
-                    <div className="flex justify-between text-[11px] text-zinc-400">
-                      <span>MCP Payload Status</span>
-                      <span className="text-primary">{simulationStep >= 2 ? "100% Dispatched" : isSimulating ? "Dispatching 60%..." : "Idle (Ready)"}</span>
-                    </div>
-                    <div className="w-full h-1.5 bg-white/[0.05] rounded-full overflow-hidden">
-                      <motion.div 
-                        className="h-full bg-primary"
-                        animate={{ width: simulationStep >= 2 ? "100%" : isSimulating ? "60%" : "20%" }}
-                        transition={{ duration: 0.5 }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Center: Animated Connecting Beams */}
-                <div className="hidden lg:flex lg:col-span-2 items-center justify-center">
-                  <div className="flex flex-col items-center gap-2 text-zinc-500 font-mono text-[10px]">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
-                    <span>MCP Pipe</span>
-                    <ArrowRight className="w-5 h-5 text-primary" />
-                    <span className="text-[9px] text-zinc-600">320ms</span>
-                  </div>
-                </div>
-
-                {/* Right: Live Interactive Social Preview */}
-                <div className="lg:col-span-5">
-                  <motion.div 
-                    className="rounded-2xl border border-white/[0.1] bg-[#0e1017] p-5 shadow-2xl relative overflow-hidden"
-                    animate={simulationStep === 2 ? { scale: [1, 1.02, 1] } : {}}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] mb-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-white text-sm shadow-md">
-                          S
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-zinc-100 flex items-center gap-1">
-                            <span>Setupr HQ</span>
-                            <span className="w-3.5 h-3.5 rounded-full bg-blue-500 flex items-center justify-center text-[8px] text-white">✓</span>
-                          </div>
-                          <div className="text-[11px] text-zinc-500">@setuprhq · Automated via Blew MCP</div>
-                        </div>
-                      </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        LIVE TIMELINE
-                      </span>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed mb-4">
-                      🚀 Shipped Blew by Setupr: Zero-dashboard social autopilot for AI agents. Run `npx -y @setupr/blew` inside Claude Desktop or Cursor and never open another scheduler tab again.
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Web storefront
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Customer submits order details on your production web application.
                     </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs font-mono space-y-1 tabular-figures">
+                    <div className="text-[#958e83]">Order #SET-8821</div>
+                    <div className="text-[#efe9de]">Total: $149.00</div>
+                    <div className="text-[#4cc38a]">Edge response: 24 ms</div>
+                  </div>
+                </motion.div>
 
-                    <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between font-mono text-xs text-zinc-400">
-                      <span className="flex items-center gap-1.5">❤️ <strong className="text-white">1,420</strong> Likes</span>
-                      <span className="flex items-center gap-1.5">🔁 <strong className="text-white">384</strong> Reposts</span>
-                      <span className="flex items-center gap-1.5">💬 <strong className="text-white">82</strong> Replies</span>
+                <motion.div
+                  animate={{ borderColor: step >= 2 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">02</span>
+                      <CreditCard className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
                     </div>
-                  </motion.div>
-                </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Payment verification
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Webhook verifies payment signature and updates your CRM record.
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs font-mono space-y-1">
+                    <div className="text-[#f08243]">payment_intent.succeeded</div>
+                    <div className="text-[#4cc38a]">Signature verified</div>
+                    <div className="text-[#958e83]">CRM status: Confirmed</div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  animate={{ borderColor: step >= 3 ? "rgba(76, 195, 138, 0.5)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#4cc38a] tabular-figures">03</span>
+                      <Smartphone className="w-4 h-4 stroke-[1.5] text-[#4cc38a]" />
+                    </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      WhatsApp notification
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Automated receipt and onboarding link sent directly to the customer.
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs space-y-1">
+                    <div className="font-medium text-[#4cc38a]">WhatsApp Business</div>
+                    <div className="text-[#efe9de] leading-relaxed">
+                      &ldquo;Hi Sam, order #SET-8821 is confirmed. Your project workspace is ready.&rdquo;
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             )}
 
-            {/* DEMO 2: WEB + STRIPE + WHATSAPP */}
-            {activeDemo === "web-payments" && (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {/* Step A: Customer Web Checkout */}
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0e1017] p-5 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-mono text-zinc-500">STEP 01</span>
-                        <Globe className="w-4 h-4 text-primary" />
-                      </div>
-                      <h4 className="font-bold text-sm text-zinc-100 mb-1">Web Platform &amp; Checkout</h4>
-                      <p className="text-xs text-zinc-400 mb-4">Customer initiates order on modern React / Next.js storefront.</p>
-                      <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono space-y-1">
-                        <div className="text-zinc-500">Order: #SET-8821</div>
-                        <div className="text-zinc-200">Amount: ₹14,999</div>
-                        <div className="text-emerald-400 text-[10px]">Edge Hydration: 24ms</div>
-                      </div>
+            {/* FLOW 2: Blew Publishing (Zero Terminal UI) */}
+            {activeFlow === "blew-sync" && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <motion.div
+                  animate={{ borderColor: step >= 1 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">01</span>
+                      <Bot className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
                     </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Workspace draft
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Write your announcement or hand the topic to your AI assistant.
+                    </p>
                   </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs text-[#efe9de]">
+                    Draft: &ldquo;Shipping automated publishing with zero manual logins today.&rdquo;
+                  </div>
+                </motion.div>
 
-                  {/* Step B: Stripe Payment Gateway */}
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0e1017] p-5 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-mono text-zinc-500">STEP 02</span>
-                        <CreditCard className="w-4 h-4 text-indigo-400" />
-                      </div>
-                      <h4 className="font-bold text-sm text-zinc-100 mb-1">Stripe Webhook Sync</h4>
-                      <p className="text-xs text-zinc-400 mb-4">Instant payment settlement &amp; cryptographic webhook verification.</p>
-                      <div className="p-3 rounded-lg bg-indigo-500/[0.05] border border-indigo-500/20 text-xs font-mono space-y-1">
-                        <div className="text-indigo-300">event: payment_intent.succeeded</div>
-                        <div className="text-emerald-400 text-[10px]">Signature: Validated 100%</div>
-                        <div className="text-zinc-500 text-[10px]">Auto-ledger: Updated</div>
-                      </div>
+                <motion.div
+                  animate={{ borderColor: step >= 2 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">02</span>
+                      <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
                     </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Blew session relay
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Validates formatting and routes via authenticated browser session.
+                    </p>
                   </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs font-mono space-y-1">
+                    <div className="text-[#f08243]">Queue: X, LinkedIn, Threads</div>
+                    <div className="text-[#4cc38a]">Session check: Active</div>
+                  </div>
+                </motion.div>
 
-                  {/* Step C: Automated WhatsApp Dispatch */}
-                  <div className="rounded-xl border border-emerald-500/20 bg-[#0e1017] p-5 flex flex-col justify-between shadow-[0_0_30px_-10px_rgba(16,185,129,0.15)]">
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-mono text-emerald-400">STEP 03</span>
-                        <Smartphone className="w-4 h-4 text-emerald-400" />
-                      </div>
-                      <h4 className="font-bold text-sm text-zinc-100 mb-1">WhatsApp Cloud Bot</h4>
-                      <p className="text-xs text-zinc-400 mb-4">Instant confirmation alert delivered directly to customer WhatsApp.</p>
-                      <div className="p-3 rounded-lg bg-emerald-500/[0.08] border border-emerald-500/25 text-xs text-emerald-300 space-y-1">
-                        <div className="font-bold">WhatsApp Business:</div>
-                        <div className="text-[11px] leading-relaxed text-zinc-200">
-                          &quot;Hi Rahul! Your setup order #SET-8821 is confirmed. Your digital blueprint is ready.&quot;
-                        </div>
-                      </div>
+                <motion.div
+                  animate={{ borderColor: step >= 3 ? "rgba(76, 195, 138, 0.5)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#4cc38a] tabular-figures">03</span>
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#4cc38a]" />
                     </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Published everywhere
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed mb-4">
+                      Posts go live in parallel with clean formatting and confirmation receipts.
+                    </p>
                   </div>
-                </div>
+                  <div className="p-3 rounded-lg bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] text-xs font-mono flex items-center justify-between tabular-figures">
+                    <span className="text-[#efe9de]">3 channels synced</span>
+                    <span className="text-[#4cc38a]">320 ms</span>
+                  </div>
+                </motion.div>
               </div>
             )}
 
-            {/* DEMO 3: TURNKEY DIGITAL FORMATION */}
-            {activeDemo === "formation" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left: Holographic Digital Certificate Mockup */}
-                <div className="lg:col-span-7">
-                  <div className="rounded-2xl border border-white/[0.12] bg-gradient-to-br from-[#131622] via-[#0d0e14] to-[#08090c] p-6 relative shadow-2xl overflow-hidden">
-                    {/* Security watermark */}
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)] pointer-events-none" />
+            {/* FLOW 3: Global Entity Formation */}
+            {activeFlow === "entity-flow" && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <motion.div
+                  animate={{ borderColor: step >= 1 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">Day 1</span>
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#4cc38a]" />
+                    </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Structure &amp; name check
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed">
+                      Confirm entity type for your market, verify name availability, and prepare founder KYC.
+                    </p>
+                  </div>
+                </motion.div>
 
-                    <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-200 p-[1.5px] shadow-lg">
-                          <div className="w-full h-full rounded-full bg-black flex items-center justify-center font-bold text-amber-400 text-xs">
-                            MCA
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-white tracking-wide uppercase">Certificate of Incorporation</div>
-                          <div className="text-[10px] font-mono text-zinc-400">MINISTRY OF CORPORATE AFFAIRS // VERIFIED REGISTRY</div>
-                        </div>
-                      </div>
-                      <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
-                        ACTIVE ENTITY
-                      </div>
+                <motion.div
+                  animate={{ borderColor: step >= 2 ? "rgba(240, 110, 36, 0.45)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#958e83] tabular-figures">Day 4</span>
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#4cc38a]" />
                     </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Filing &amp; tax numbers
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed">
+                      Incorporation documents drafted, submitted to the registry, and tax identifiers issued.
+                    </p>
+                  </div>
+                </motion.div>
 
-                    <div className="grid grid-cols-2 gap-3 text-xs mb-4">
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                        <span className="text-[10px] text-zinc-500 font-mono block">COMPANY NAME</span>
-                        <span className="font-bold text-zinc-100 text-sm">SETUPR TECH PRIVATE LIMITED</span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                        <span className="text-[10px] text-zinc-500 font-mono block">CORPORATE ID (CIN)</span>
-                        <span className="font-bold text-zinc-100 font-mono">U72900DL2026PTC392810</span>
-                      </div>
+                <motion.div
+                  animate={{ borderColor: step >= 3 ? "rgba(76, 195, 138, 0.5)" : "rgba(239, 233, 222, 0.08)" }}
+                  className="rounded-xl border bg-[#161513] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono text-[#4cc38a] tabular-figures">Day 7</span>
+                      <ArrowRight className="w-4 h-4 stroke-[1.5] text-[#f08243]" />
                     </div>
-
-                    <div className="grid grid-cols-3 gap-2 text-[11px] font-mono text-zinc-400 pt-3 border-t border-white/[0.06]">
-                      <div>PAN: <strong className="text-white">AAACS9821P</strong></div>
-                      <div>TAN: <strong className="text-white">DELC19283E</strong></div>
-                      <div>BANK: <strong className="text-emerald-400">READY</strong></div>
-                    </div>
+                    <h4 className="font-display font-medium text-sm text-[#efe9de] mb-1">
+                      Banking &amp; digital launch
+                    </h4>
+                    <p className="text-xs text-[#aaa398] leading-relaxed">
+                      Incorporation certificate, corporate banking packet, domain, email, and live site handed over.
+                    </p>
                   </div>
-                </div>
-
-                {/* Right: Milestone Flow */}
-                <div className="lg:col-span-5 space-y-3 font-mono text-xs">
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-zinc-200">Class 3 Digital Signatures (DSC)</span>
-                    </div>
-                    <span className="text-[10px] text-zinc-500">Day 1</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-zinc-200">Director Identification (DIN)</span>
-                    </div>
-                    <span className="text-[10px] text-zinc-500">Day 2</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-zinc-200">SPICe+ Incorporation Filing</span>
-                    </div>
-                    <span className="text-[10px] text-zinc-500">Day 4</span>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-emerald-500/30 flex items-center justify-between bg-emerald-500/[0.02]">
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-white font-semibold">Corporate Bank Account &amp; PAN/TAN</span>
-                    </div>
-                    <span className="text-[10px] text-emerald-400">Issued</span>
-                  </div>
-                </div>
+                </motion.div>
               </div>
             )}
           </div>

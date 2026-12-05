@@ -121,19 +121,10 @@ const ServiceDetail = () => {
       "name": "Setupr",
       "url": "https://setupr.com"
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "India"
-    },
+    "areaServed": "Global",
     "audience": {
       "@type": "Audience",
       "audienceType": service.who_its_for
-    },
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "INR",
-      "price": service.setupr_fee_inr.toString(),
-      "description": "Starting from. Final price confirmed after discovery call."
     }
   };
 
@@ -165,10 +156,10 @@ const ServiceDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{service.service_name} | Setupr India</title>
+        <title>{service.service_name} | Setupr</title>
         <meta name="description" content={`${service.description_short} For ${service.who_its_for}. Get a custom quote for ${service.service_name}.`} />
         <link rel="canonical" href={`https://setupr.com/services/${service.service_id}`} />
-        <meta property="og:title" content={`${service.service_name} | Setupr India`} />
+        <meta property="og:title" content={`${service.service_name} | Setupr`} />
         <meta property="og:description" content={service.description_short} />
         <meta property="og:url" content={`https://setupr.com/services/${service.service_id}`} />
         <script type="application/ld+json">
@@ -433,37 +424,33 @@ const ServiceDetail = () => {
                     </div>
 
                     <div className="text-center mb-6">
-                      <p className="text-4xl font-display font-bold text-foreground">
-                        From ₹{formatPrice(service.setupr_fee_inr)}
+                      <p className="text-2xl font-display font-semibold text-foreground">
+                        Custom Scoped Quote
                       </p>
-                      <p className="text-sm text-muted-foreground mt-2">Exact pricing depends on your requirements. We'll confirm everything before you pay a rupee.</p>
+                      <p className="text-sm text-muted-foreground mt-2">
+                        Exact scope and pricing confirmed transparently on your discovery call before work begins.
+                      </p>
                       {service.govt_or_third_party_fee && service.govt_or_third_party_fee !== '-' && (
-                        <p className="text-sm text-muted-foreground mt-2">
-                          + {service.govt_or_third_party_fee} (Govt Fee)
+                        <p className="text-xs text-muted-foreground/80 mt-2">
+                          Official registry &amp; third-party fees billed transparently at actuals
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-3 mb-6">
-                    <div className="flex items-center gap-3 text-sm group">
-                        <Clock className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
-                        <span className="text-muted-foreground">Typical processing: {getServiceSetting("processing_time", "7-15 days")}</span>
+                      <div className="flex items-center gap-3 text-sm group">
+                        <Clock className="w-4 h-4 stroke-[1.5] text-primary" />
+                        <span className="text-muted-foreground">Typical processing: {getServiceSetting("processing_time", "7–15 days")}</span>
                       </div>
                       <div className="flex items-center gap-3 text-sm group">
-                        <Shield className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
-                        <span className="text-muted-foreground">100% compliance guaranteed</span>
+                        <Shield className="w-4 h-4 stroke-[1.5] text-primary" />
+                        <span className="text-muted-foreground">Compliance-backed, transparent process</span>
                       </div>
                     </div>
 
-                    <Button onClick={handleProceed} className="w-full group relative overflow-hidden shadow-[0_0_15px_hsl(var(--primary)/0.4)] animate-[pulse_3s_ease-in-out_infinite] hover:animate-none" size="lg">
+                    <Button onClick={handleProceed} variant="hero" className="w-full group" size="lg">
                       Proceed with this service
-                      <motion.span
-                        className="inline-block ml-1"
-                        whileHover={{ x: 4 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                      >
-                        <ArrowRight className="w-4 h-4" />
-                      </motion.span>
+                      <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
                     </Button>
 
                     <Button variant="outline" className="w-full mt-3 border-border hover:bg-secondary/50" asChild>
@@ -523,7 +510,7 @@ const ServiceDetail = () => {
                             <span className="text-sm text-foreground group-hover:text-primary transition-colors block">
                               {s.service_name}
                             </span>
-                            <span className="text-xs text-muted-foreground">From ₹{formatPrice(s.setupr_fee_inr)}</span>
+                            <span className="text-xs text-muted-foreground">{s.timeline_estimate || "Scoped quote"}</span>
                           </div>
                           <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                         </Link>

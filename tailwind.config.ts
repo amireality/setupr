@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         display: ['Sora', 'sans-serif'],
         body: ['Outfit', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",

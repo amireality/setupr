@@ -1,82 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
-// Individual 3D Tile component with random movement
-const Tile = ({ 
-  delay = 0, 
-  size = "normal",
-  intensity = 1,
-  randomSeed = 0,
-}: { 
-  delay?: number; 
-  size?: "small" | "normal" | "large";
-  intensity?: number;
-  randomSeed?: number;
-}) => {
-  const sizeClasses = {
-    small: "w-14 h-14 md:w-20 md:h-20",
-    normal: "w-16 h-16 md:w-24 md:h-24",
-    large: "w-20 h-20 md:w-28 md:h-28"
-  };
-
-  // Generate random movement values based on seed
-  const randomMovement = useMemo(() => {
-    const xRange = (Math.sin(randomSeed * 1.5) * 30) + (Math.cos(randomSeed * 2.3) * 20);
-    const yRange = (Math.cos(randomSeed * 1.8) * 25) + (Math.sin(randomSeed * 2.1) * 15);
-    const rotateRange = Math.sin(randomSeed * 2.7) * 15;
-    const duration = 3 + (Math.sin(randomSeed * 3.2) * 2);
-    
-    return { xRange, yRange, rotateRange, duration };
-  }, [randomSeed]);
-
-  return (
-    <motion.div
-      className={cn(
-        sizeClasses[size],
-        "rounded-lg relative shrink-0"
-      )}
-      style={{
-        background: `linear-gradient(135deg, hsl(24 95% ${50 + intensity * 10}%) 0%, hsl(30 100% ${45 + intensity * 8}%) 50%, hsl(24 90% ${35 + intensity * 5}%) 100%)`,
-        boxShadow: `
-          0 4px 16px -2px hsl(24 95% 40% / 0.4),
-          inset 0 1px 0 hsl(24 100% 70% / 0.3),
-          inset 0 -2px 4px hsl(24 80% 25% / 0.3)
-        `,
-        transformStyle: "preserve-3d",
-      }}
-      animate={{ 
-        x: [0, randomMovement.xRange, -randomMovement.xRange * 0.5, 0],
-        y: [0, -randomMovement.yRange, randomMovement.yRange * 0.7, 0],
-        opacity: [0.5, 0.9, 0.7, 0.5],
-        scale: [0.9, 1.05, 0.95, 0.9],
-        rotateX: [-5, randomMovement.rotateRange, -randomMovement.rotateRange * 0.5, -5],
-        rotateY: [-5, -randomMovement.rotateRange * 0.8, randomMovement.rotateRange, -5],
-        rotateZ: [0, randomMovement.rotateRange * 0.3, -randomMovement.rotateRange * 0.2, 0],
-      }}
-      transition={{
-        duration: randomMovement.duration + 2,
-        delay,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-    >
-      {/* Glossy highlight */}
-      <div 
-        className="absolute inset-0 rounded-lg"
-        style={{
-          background: "linear-gradient(135deg, hsl(0 0% 100% / 0.2) 0%, transparent 50%)",
-        }}
-      />
-      {/* Edge highlight */}
-      <div 
-        className="absolute inset-0 rounded-lg ring-1 ring-white/10"
-      />
-    </motion.div>
-  );
-};
+interface TileData {
+  key: string;
+  accent: boolean;
+  stepped: boolean;
+  sizeClass: string;
+}
 
 export const ThreeDMarquee = ({
   className,
@@ -84,59 +16,65 @@ export const ThreeDMarquee = ({
   images?: string[];
   className?: string;
 }) => {
-  // Create a dense grid of tiles with random properties
-  const tiles = useMemo(() => {
-    const tileList = [];
-    const sizes: Array<"small" | "normal" | "large"> = ["normal", "large", "normal", "large", "normal", "large"];
-    
-    // More tiles for better coverage
-    for (let i = 0; i < 180; i++) {
-      tileList.push({
-        delay: (i % 10) * 0.12,
-        size: sizes[i % sizes.length],
-        intensity: 0.8 + (Math.sin(i * 0.5) * 0.3),
-        randomSeed: i * 1.37,
-      });
-    }
-    return tileList;
-  }, []);
-
-  // Split into 9 columns for denser layout
+  // Architectural 3-block geometric grid echoing Setupr's stepped mark without neon glow or heavy loops
   const columns = useMemo(() => {
-    const cols = [];
-    const tilesPerColumn = Math.ceil(tiles.length / 9);
-    for (let i = 0; i < 9; i++) {
-      cols.push(tiles.slice(i * tilesPerColumn, (i + 1) * tilesPerColumn));
+    const colCount = 8;
+    const rowsPerCol = 10;
+    const cols: TileData[][] = [];
+
+    for (let c = 0; c < colCount; c++) {
+      const colTiles: TileData[] = [];
+      for (let r = 0; r < rowsPerCol; r++) {
+        // Highlight selective 3-tile clusters with subtle ember hairline/tint
+        const clusterHash = (c * 7 + r * 3) % 11;
+        const isAccent = clusterHash === 0 || clusterHash === 4;
+        const isStepped = (c + r) % 3 === 0;
+        colTiles.push({
+          key: `${c}-${r}`,
+          accent: isAccent,
+          stepped: isStepped,
+          sizeClass: "w-16 h-16 md:w-24 md:h-24",
+        });
+      }
+      cols.push(colTiles);
     }
     return cols;
-  }, [tiles]);
+  }, []);
 
   return (
-    <div className={cn("mx-auto block h-full w-full overflow-hidden", className)}>
-      <div 
+    <div className={cn("mx-auto block h-full w-full overflow-hidden select-none", className)} aria-hidden="true">
+      <div
         className="relative flex h-full w-full items-center justify-center"
-        style={{ perspective: "1200px" }}
+        style={{ perspective: "1400px" }}
       >
-        <div 
+        <div
           className="absolute inset-0 flex items-center justify-center overflow-hidden"
           style={{
-            transform: "rotateX(55deg) rotateZ(-45deg)",
+            transform: "rotateX(54deg) rotateZ(-42deg)",
             transformStyle: "preserve-3d",
           }}
         >
-          <div className="grid grid-cols-5 md:grid-cols-9 gap-1 w-[200%] md:w-[350%] h-[200%] md:h-[350%]">
+          <div className="grid grid-cols-5 md:grid-cols-8 gap-2.5 w-[220%] md:w-[260%] h-[220%] md:h-[260%]">
             {columns.map((column, colIndex) => (
               <div
-                key={colIndex + "marquee"}
-                className="flex flex-col items-center gap-1"
+                key={`marquee-col-${colIndex}`}
+                className="flex flex-col items-center gap-2.5"
+                style={{
+                  transform: colIndex % 2 === 1 ? "translateY(24px)" : "none",
+                }}
               >
-                {column.map((tile, tileIndex) => (
-                  <Tile 
-                    key={`${colIndex}-${tileIndex}`}
-                    delay={tile.delay + (colIndex * 0.1)}
-                    size={tile.size}
-                    intensity={tile.intensity}
-                    randomSeed={tile.randomSeed + colIndex}
+                {column.map((tile) => (
+                  <div
+                    key={tile.key}
+                    className={cn(
+                      tile.sizeClass,
+                      "rounded-lg shrink-0 border transition-colors",
+                      tile.accent
+                        ? "bg-[#f06e24]/[0.11] border-[#f06e24]/30"
+                        : tile.stepped
+                        ? "bg-[#262421]/70 border-[rgba(239,233,222,0.08)]"
+                        : "bg-[#1c1a18]/60 border-[rgba(239,233,222,0.05)]"
+                    )}
                   />
                 ))}
               </div>

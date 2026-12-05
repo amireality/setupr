@@ -35,7 +35,7 @@ const CompareBar = ({
         className="fixed bottom-0 left-0 right-0 z-50 p-4"
       >
         <div className="container max-w-4xl mx-auto">
-          <div className="glass-card rounded-2xl p-4 flex items-center justify-between gap-4 border border-primary/20 shadow-glow">
+          <div className="bg-[#1c1a18] rounded-2xl p-4 flex items-center justify-between gap-4 border border-[rgba(239,233,222,0.12)]">
             <div className="flex items-center gap-3 flex-wrap flex-1">
               <GitCompare className="w-5 h-5 text-primary flex-shrink-0" />
               <span className="text-sm text-muted-foreground">Compare:</span>

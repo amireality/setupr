@@ -266,7 +266,7 @@ const BlogPost = () => {
               Need Help with {post.category}?
             </h2>
             <p className="text-muted-foreground mb-6">
-              Setupr helps freelancers, startups, and small businesses in India with business registration, compliance, and digital presence.
+              Setupr helps founders, consultants, and startups worldwide with entity formation, web systems, and custom integrations.
             </p>
             <Button asChild>
               <Link to="/services">

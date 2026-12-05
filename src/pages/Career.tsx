@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle, Sparkles, Users, Rocket, BookOpen } from "lucide-react";
+import { ArrowRight, CheckCircle, Compass, Users, Rocket, BookOpen } from "lucide-react";
+import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AnimatedGridBackground } from "@/components/ui/animated-grid-background";
@@ -94,25 +95,25 @@ const hoursOptions = [
 ];
 
 const iconMap: Record<string, React.ElementType> = {
-  Sparkles, Users, Rocket, BookOpen, ArrowRight, CheckCircle,
+  Compass, Users, Rocket, BookOpen, ArrowRight, CheckCircle,
 };
 
 const defaultHighlights = [
-  { icon: "Sparkles", title: "Real Exposure", description: "Work on actual startup problems, not simulated exercises" },
-  { icon: "Users", title: "Founder Access", description: "Learn directly from experienced entrepreneurs" },
-  { icon: "Rocket", title: "Startup Ecosystem", description: "Understand how early-stage businesses operate in India" },
-  { icon: "BookOpen", title: "Mentorship Driven", description: "Focused on learning and growth, not just tasks" },
+  { icon: "Compass", title: "Real Exposure", description: "Work on real startup systems, not simulated exercises" },
+  { icon: "Users", title: "Founder Access", description: "Learn directly alongside product & tech builders" },
+  { icon: "Rocket", title: "Startup Ecosystem", description: "Understand how modern global digital companies operate" },
+  { icon: "BookOpen", title: "Mentorship Driven", description: "Focused on hands-on learning and growth, not routine errands" },
 ];
 
 const Career = () => {
   const { data: settings = [] } = useSiteSettingsByCategory("career");
   
-  const getSetting = (key: string, fallback: string) => 
-    settings.find((s) => s.key === key)?.value || fallback;
+  const getSetting = (key: string, fallback: string) =>
+    resolveGlobalSetting(settings.find((s) => s.key === key)?.value, fallback);
 
   const fellowshipTitle = getSetting("career_title", "Founders Fellowship");
-  const fellowshipSubtitle = getSetting("career_subtitle", "Learn how startups, business registration platforms, and compliance ecosystems work in India. A mentorship program for students, recent graduates, and aspiring entrepreneurs.");
-  const disclaimer = getSetting("career_disclaimer", "⚠️ This is a learning program, not a traditional internship. Focused on real startup exposure, not certificates.");
+  const fellowshipSubtitle = getSetting("career_subtitle", "Learn how modern startups, digital infrastructure, and business setup workflows operate globally. A mentorship program for students, recent graduates, and aspiring entrepreneurs.");
+  const disclaimer = getSetting("career_disclaimer", "Note: This is a learning program focused on real startup exposure, not a standard internship or certificate track.");
   const badgeText = getSetting("career_badge_text", "Now Accepting Applications");
   const successTitle = getSetting("career_success_title", "Application Received");
   const successDesc = getSetting("career_success_desc", "Thank you for applying to the Setupr Founders Fellowship.");
@@ -238,13 +239,12 @@ const Career = () => {
             transition={{ duration: 0.6 }}
             className="text-center max-w-3xl mx-auto mb-12 md:mb-16"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
+            <p className="text-xs font-medium text-[#f08243] mb-4">
               {badgeText}
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">
+            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-[#efe9de] mb-6">
               Setupr{" "}
-              <span className="bg-gradient-to-r from-primary via-primary to-primary/70 bg-clip-text text-transparent">
+              <span className="text-[#f08243]">
                 {fellowshipTitle}
               </span>
             </h1>
@@ -269,7 +269,7 @@ const Career = () => {
                 className="bg-secondary/30 backdrop-blur-sm border border-border/20 rounded-xl p-4 text-center"
               >
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                  {(() => { const Icon = iconMap[highlight.icon] || Sparkles; return <Icon className="w-5 h-5 text-primary" />; })()}
+                  {(() => { const Icon = iconMap[highlight.icon] || Compass; return <Icon className="w-5 h-5 stroke-[1.5] text-primary" />; })()}
                 </div>
                 <h3 className="font-semibold text-sm mb-1">{highlight.title}</h3>
                 <p className="text-xs text-muted-foreground">{highlight.description}</p>
@@ -310,7 +310,7 @@ const Career = () => {
                 exit={{ opacity: 0, y: -20 }}
                 className="max-w-3xl mx-auto"
               >
-                <div className="bg-secondary/30 backdrop-blur-sm border border-border/20 rounded-2xl p-6 md:p-10 shadow-glow">
+                <div className="bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] rounded-2xl p-6 md:p-10">
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
                       {/* Section 1: Basic Information */}
@@ -570,10 +570,10 @@ const Career = () => {
                             name="businessPerspective"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel>What does it mean to "build a business" in India? *</FormLabel>
+                                <FormLabel>What does it mean to &quot;build a business&quot; today? *</FormLabel>
                                 <FormControl>
                                   <Textarea
-                                    placeholder="Share your perspective on entrepreneurship in India"
+                                    placeholder="Share your perspective on entrepreneurship and modern digital businesses"
                                     className="bg-secondary/50 border-border/30 rounded-xl resize-none"
                                     rows={4}
                                     {...field}

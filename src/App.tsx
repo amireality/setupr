@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import "lenis/dist/lenis.css";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -6,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import InstallPrompt from "@/components/InstallPrompt";
@@ -49,16 +51,16 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 const queryClient = new QueryClient();
 
 const pageVariants = {
-  initial: { opacity: 0, y: 20 },
-  enter: { 
-    opacity: 1, 
+  initial: { opacity: 0, y: 8 },
+  enter: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const }
+    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const },
   },
-  exit: { 
-    opacity: 0, 
-    y: -10,
-    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const }
+  exit: {
+    opacity: 0,
+    y: -6,
+    transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -133,6 +135,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <SmoothScroll />
       <BrowserRouter>
         <ScrollToTop />
         <ScrollProgress />

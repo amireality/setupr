@@ -4,17 +4,17 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { DbService } from "@/hooks/useServices";
-import { formatPrice, calculateDbTotal } from "@/hooks/useServices";
 
 interface ServicesCTAProps {
   selectedServices: Set<string>;
   services: DbService[];
 }
 
-const ServicesCTA = ({ selectedServices, services }: ServicesCTAProps) => {
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+const ServicesCTA = ({ selectedServices }: ServicesCTAProps) => {
   const navigate = useNavigate();
   const selectedCount = selectedServices.size;
-  const total = calculateDbTotal(services, Array.from(selectedServices));
 
   const handleContinue = () => {
     const servicesParam = Array.from(selectedServices).join(",");
@@ -30,9 +30,8 @@ const ServicesCTA = ({ selectedServices, services }: ServicesCTAProps) => {
           opacity: selectedCount > 0 ? 1 : 0,
         }}
         transition={{
-          type: "spring",
-          stiffness: 350,
-          damping: 30,
+          duration: 0.25,
+          ease: EASE_OUT,
         }}
         className="fixed bottom-0 left-0 right-0 z-40 p-4 pointer-events-none"
       >
@@ -43,28 +42,26 @@ const ServicesCTA = ({ selectedServices, services }: ServicesCTAProps) => {
               selectedCount > 0 && "active"
             )}
           >
-            {/* Left side: selection info */}
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <ShoppingBag className="w-5 h-5 text-primary" />
+              <div className="w-10 h-10 rounded-xl bg-[#262421] border border-[rgba(239,233,222,0.08)] flex items-center justify-center flex-shrink-0">
+                <ShoppingBag className="w-4 h-4 stroke-[1.5] text-[#f08243]" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground">
+                <p className="text-sm font-medium text-[#efe9de] tabular-figures">
                   {selectedCount} service{selectedCount !== 1 ? "s" : ""} selected
                 </p>
-                <p className="text-xs text-muted-foreground truncate">
-                  From ₹{formatPrice(total)} · Final quote after call
+                <p className="text-xs text-[#958e83] truncate">
+                  Scoped transparent quote shared on your discovery call
                 </p>
               </div>
             </div>
 
-            {/* Right side: continue button */}
             <Button
               variant="hero"
               size="lg"
               onClick={handleContinue}
               disabled={selectedCount === 0}
-              className="flex-shrink-0 shadow-glow"
+              className="flex-shrink-0"
             >
               Continue
               <ArrowRight className="w-4 h-4 ml-1.5" />

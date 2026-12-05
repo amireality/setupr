@@ -1,255 +1,195 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Cpu, Layers, Boxes, ArrowRight, Sparkles, ExternalLink, Bot, Code2, Globe, Workflow } from "lucide-react";
+import { ArrowRight, Bot, Code2, Cpu, ExternalLink, Globe, Layers, Workflow } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/section-header";
 
 export const EcosystemSection = () => {
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden border-y border-white/[0.06] bg-[#090a0d]/60">
-      <div className="container px-4 md:px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 mb-4"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>THE SETUPR ECOSYSTEM</span>
-          </motion.div>
+    <section className="py-16 md:py-24 relative border-t border-[rgba(239,233,222,0.08)] bg-[#161513]">
+      <div className="container px-4 md:px-6">
+        <SectionHeader
+          badge="The Setupr ecosystem"
+          title="Three divisions built to work together"
+          subtitle="We combine open-source AI software, bespoke web engineering, and global business operations so founders work with one team instead of five vendors."
+          alignment="center"
+        />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-4 text-balance"
-          >
-            One Unified Architecture. Three Strategic <span className="gradient-text">Divisions</span>.
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base md:text-lg text-zinc-400 leading-relaxed text-balance"
-          >
-            Just as modern tech ecosystems operate distinct research and commercial arms, Setupr scales your venture through three specialized, interoperable divisions.
-          </motion.p>
-        </div>
-
-        {/* 3 Pillars Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {/* Pillar 1: Setupr Lab */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-white/[0.12] bg-[#141726]/90 hover:bg-[#171b2d] hover:border-white/[0.22] p-6 sm:p-8 flex flex-col justify-between relative group transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_40px_-6px_rgba(0,0,0,0.6),0_0_24px_-4px_rgba(245,158,11,0.08)]"
+          {/* Division 1: Setupr Lab */}
+          <div
+            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
           >
-            <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.1] text-[10px] font-mono font-medium text-zinc-300 flex items-center gap-1.5 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              <span>FLAGSHIP: BLEW</span>
-            </div>
-
             <div>
-              <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center text-primary mb-6 group-hover:scale-105 transition-transform duration-300 shadow-sm">
-                <Cpu className="w-5 h-5" />
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-xs font-mono text-[#f08243]">Division 01 · Products</span>
+                <Cpu className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
               </div>
 
-              <div className="text-xs font-mono font-semibold text-primary uppercase tracking-wider mb-2">
-                Division 01 • Products &amp; R&amp;D
-              </div>
-
-              <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
                 Setupr Lab
               </h3>
 
-              <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-                Our autonomous software lab. Home to <strong className="text-zinc-100 font-semibold">Blew by Setupr</strong> (the zero-dashboard social media autopilot for AI agents), Model Context Protocol (MCP) servers, and open-source founder toolkits.
+              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
+                Our software lab. Home to <strong className="font-medium text-[#efe9de]">Blew by Setupr</strong>, Model Context Protocol servers, and browser utilities for founders.
               </p>
 
-              {/* Visual Micro Product Artifact */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/[0.08] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-zinc-400 text-[10px]">
-                  <span>BLEW MCP SERVER</span>
-                  <span className="text-emerald-400 font-mono">● LIVE RUNTIME</span>
+              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
+                <div className="flex items-center justify-between text-[#958e83]">
+                  <span>Flagship product</span>
+                  <span className="text-[#4cc38a] font-mono">Open source</span>
                 </div>
-                <div className="text-zinc-200 font-semibold flex items-center justify-between pt-0.5">
-                  <span>Autonomous Multi-Platform Engine</span>
-                  <span className="text-primary text-[10px] font-mono">INSTANT SYNC</span>
+                <div className="text-[#efe9de] font-medium pt-0.5">
+                  Blew Publishing &amp; MCP Hub
                 </div>
-                <div className="text-[10px] text-zinc-400">Direct syndication across X, LinkedIn &amp; Threads</div>
+                <div className="text-[#958e83]">Direct publishing across X, LinkedIn, and Threads</div>
               </div>
 
-              <ul className="space-y-2 mb-6 text-xs text-zinc-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <Bot className="w-3.5 h-3.5 text-primary" />
-                  <span>Blew MCP Server &amp; Chrome Extension</span>
+              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
+                <li className="flex items-center gap-2.5">
+                  <Bot className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Blew MCP Server &amp; Chrome extension</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Code2 className="w-3.5 h-3.5 text-primary" />
-                  <span>Agent-to-Social Autopilots (X &amp; LinkedIn)</span>
+                <li className="flex items-center gap-2.5">
+                  <Code2 className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Persistent agent memory server</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Globe className="w-3.5 h-3.5 text-primary" />
-                  <span>Open-source developer utilities</span>
+                <li className="flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Open-source founder tooling</span>
                 </li>
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-              <Button variant="hero" size="sm" asChild className="rounded-lg shadow-sm">
-                <Link to="/lab" className="inline-flex items-center gap-1.5">
-                  Enter Setupr Lab
+            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)] flex items-center justify-between gap-3">
+              <Button variant="outline" size="sm" asChild className="flex-1">
+                <Link to="/lab" className="inline-flex items-center justify-center gap-1.5">
+                  <span>Explore Setupr Lab</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </Button>
-              <a 
-                href="https://github.com/amireality/blew-by-setupr" 
-                target="_blank" 
+              <a
+                href="https://github.com/amireality/blew-by-setupr"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-zinc-400 hover:text-zinc-200 inline-flex items-center gap-1 transition-colors"
+                className="text-xs text-[#958e83] hover:text-[#efe9de] inline-flex items-center gap-1 transition-colors shrink-0"
               >
-                GitHub <ExternalLink className="w-3 h-3" />
+                <span>GitHub</span>
+                <ExternalLink className="w-3 h-3" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Pillar 2: Setupr Services */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="rounded-2xl border border-white/[0.12] bg-[#141726]/90 hover:bg-[#171b2d] hover:border-white/[0.22] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_40px_-6px_rgba(0,0,0,0.6),0_0_24px_-4px_rgba(99,102,241,0.08)]"
+          {/* Division 2: Setupr Services */}
+          <div
+            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center text-zinc-200 mb-6 group-hover:scale-105 transition-transform duration-300 shadow-sm">
-                <Layers className="w-5 h-5 text-primary" />
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-xs font-mono text-[#958e83]">Division 02 · Engineering &amp; Setup</span>
+                <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
               </div>
 
-              <div className="text-xs font-mono font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                Division 02 • Digital Solutions
-              </div>
-
-              <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
                 Setupr Services
               </h3>
 
-              <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-                End-to-end digital infrastructure for modern businesses. Custom website engineering, WhatsApp &amp; payment gateway integrations, CRM workflows, and global company setup.
+              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
+                Turnkey company formation and production websites built with integrated payments, authentication, and analytics ready on launch day.
               </p>
 
-              {/* Visual Micro Architecture Artifact */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/[0.08] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-zinc-400 text-[10px]">
-                  <span>EDGE ARCHITECTURE</span>
-                  <span className="text-primary font-mono font-bold">22ms TTFB</span>
+              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
+                <div className="flex items-center justify-between text-[#958e83]">
+                  <span>Web &amp; registration stack</span>
+                  <span className="text-[#f08243] font-mono tabular-figures">22 ms TTFB</span>
                 </div>
-                <div className="text-zinc-200 flex items-center gap-2 pt-0.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>React 18 + Stripe + WhatsApp Bot</span>
+                <div className="text-[#efe9de] font-medium pt-0.5">
+                  Entity Formation + React Storefront
                 </div>
-                <div className="text-[10px] text-zinc-400">Live webhook synchronization</div>
+                <div className="text-[#958e83]">Connected to Stripe, custom domains &amp; email</div>
               </div>
 
-              <ul className="space-y-2 mb-6 text-xs text-zinc-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>Custom React / Next.js Web Development</span>
+              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
+                <li className="flex items-center gap-2.5">
+                  <Code2 className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Custom React and Next.js websites</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>WhatsApp API, Stripe &amp; CRM Integrations</span>
+                <li className="flex items-center gap-2.5">
+                  <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Payment gateways, auth, and CRM sync</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>Turnkey Business Registration &amp; Formation</span>
+                <li className="flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Global business formation and compliance</span>
                 </li>
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.06]">
-              <Button variant="outline" size="sm" asChild className="w-full rounded-lg bg-white/[0.04] border-white/[0.1] hover:bg-white/[0.08] hover:border-white/[0.2] text-zinc-200">
+            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
+              <Button variant="outline" size="sm" asChild className="w-full">
                 <Link to="/services" className="inline-flex items-center justify-center gap-1.5">
-                  Explore Services Catalog
+                  <span>Browse services catalog</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Pillar 3: Setupr Automations */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-2xl border border-white/[0.12] bg-[#141726]/90 hover:bg-[#171b2d] hover:border-white/[0.22] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_40px_-6px_rgba(0,0,0,0.6),0_0_24px_-4px_rgba(16,185,129,0.08)]"
+          {/* Division 3: Setupr Automations */}
+          <div
+            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
           >
             <div>
-              <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center text-zinc-200 mb-6 group-hover:scale-105 transition-transform duration-300 shadow-sm">
-                <Workflow className="w-5 h-5 text-primary" />
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-xs font-mono text-[#958e83]">Division 03 · Operations</span>
+                <Workflow className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
               </div>
 
-              <div className="text-xs font-mono font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                Division 03 • AI &amp; Workflow Systems
-              </div>
-
-              <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
                 Setupr Automations
               </h3>
 
-              <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-                Automated operations for modern scale. Custom WhatsApp bots, automated payment reconciliation, multi-app CRM sync, and AI assistants.
+              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
+                Automated client workflows that eliminate manual copy-pasting across WhatsApp Business, payment alerts, invoices, and lead capture.
               </p>
 
-              {/* Visual Micro Automation Artifact */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/[0.08] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-zinc-400 text-[10px]">
-                  <span>AUTOMATION ENGINE</span>
-                  <span className="text-emerald-400 font-mono font-semibold">● 24/7 ACTIVE</span>
+              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
+                <div className="flex items-center justify-between text-[#958e83]">
+                  <span>Workflow runtime</span>
+                  <span className="text-[#4cc38a] font-mono">24/7 active</span>
                 </div>
-                <div className="text-zinc-200 flex items-center justify-between pt-0.5 font-medium">
-                  <span>Webhook → AI Triage → WhatsApp</span>
-                  <span className="text-primary text-[10px] font-mono font-bold">0ms DELAY</span>
+                <div className="text-[#efe9de] font-medium pt-0.5">
+                  Webhook → AI Triage → WhatsApp
                 </div>
-                <div className="text-[10px] text-zinc-400">Autonomous workflow orchestration</div>
+                <div className="text-[#958e83]">Reliable execution across connected apps</div>
               </div>
 
-              <ul className="space-y-2 mb-6 text-xs text-zinc-300 font-mono">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>WhatsApp Cloud API &amp; Customer Bots</span>
+              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
+                <li className="flex items-center gap-2.5">
+                  <Bot className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>WhatsApp Cloud customer assistants</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>Stripe &amp; Payment Gateway Automations</span>
+                <li className="flex items-center gap-2.5">
+                  <Workflow className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Automated payment reconciliation</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span>Custom CRM Pipelines &amp; Lead Ingestion</span>
+                <li className="flex items-center gap-2.5">
+                  <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
+                  <span>Lead routing and CRM ingestion</span>
                 </li>
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.06]">
-              <Button variant="outline" size="sm" asChild className="w-full rounded-lg bg-white/[0.04] border-white/[0.1] hover:bg-white/[0.08] hover:border-white/[0.2] text-zinc-200">
+            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
+              <Button variant="outline" size="sm" asChild className="w-full">
                 <Link to="/services" className="inline-flex items-center justify-center gap-1.5">
-                  Explore Automations
+                  <span>Explore automations</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
-export default EcosystemSection;

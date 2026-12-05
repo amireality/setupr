@@ -10,7 +10,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        "grid md:auto-rows-[18rem] grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto",
+        "grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto",
         className
       )}
     >
@@ -35,19 +35,21 @@ export const BentoGridItem = ({
   return (
     <div
       className={cn(
-        "row-span-1 rounded-2xl group/bento transition-all duration-300 p-5 bg-[#141726]/90 hover:bg-[#171b2d] border border-white/[0.12] hover:border-white/[0.22] shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.6),0_0_24px_-4px_rgba(245,158,11,0.08)] justify-between flex flex-col space-y-4 overflow-hidden hover:-translate-y-1",
+        "row-span-1 rounded-2xl transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] p-6 bg-[#1c1a18] hover:bg-[#211f1c] border border-[rgba(239,233,222,0.08)] hover:border-[rgba(239,233,222,0.16)] justify-between flex flex-col gap-5",
         className
       )}
     >
       {header}
-      <div className="group-hover/bento:translate-x-2 transition duration-200">
-        {icon}
-        <div className="font-display font-bold text-foreground mb-2 mt-2">
-          {title}
+      <div>
+        <div className="flex items-center gap-2.5 mb-2">
+          {icon}
+          <h3 className="font-display font-medium text-base text-[#efe9de]">
+            {title}
+          </h3>
         </div>
-        <div className="font-body text-muted-foreground text-sm">
+        <p className="font-body text-sm text-[#aaa398] leading-relaxed">
           {description}
-        </div>
+        </p>
       </div>
     </div>
   );

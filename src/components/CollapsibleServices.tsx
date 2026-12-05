@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Building2, Globe, Shield, Users, ChevronRight, ChevronDown, Briefcase } from "lucide-react";
+import { Building2, ChevronDown, ChevronRight, Globe, Shield, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useDbCategories, useDbServices } from "@/hooks/useServices";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { SectionHeader } from "./ui/section-header";
+import { hasLegacyRegionalCopy, resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 
 const iconMap: Record<string, React.ElementType> = {
   Building2,
@@ -14,12 +15,31 @@ const iconMap: Record<string, React.ElementType> = {
   Users,
 };
 
-// Unique psychological titles and subtitles for each category
 const defaultCategoryHighlights: Record<string, { title: string; description: string }> = {
-  "formation": { title: "Company Registration Services", description: "Register your Private Limited, LLP, OPC, or Proprietorship. Includes DSC, DIN, and MCA filing." },
-  "digital": { title: "Website & Digital Presence", description: "Professional website, custom domain, business email, and brand assets for credibility." },
-  "compliance": { title: "Automations & AI Systems", description: "Custom AI agents, workflow automations, WhatsApp business and payment integrations." },
-  "expert": { title: "Online Visibility & SEO", description: "Google Business Profile, local SEO, and directory listings to get found by customers." },
+  "business-formation": {
+    title: "Business formation & identity",
+    description: "Incorporate your legal entity cleanly with founding charters and tax registration.",
+  },
+  "digital-presence": {
+    title: "Websites & digital presence",
+    description: "Production websites, custom domains, SSL, and professional business email.",
+  },
+  "trust-compliance": {
+    title: "Automations & workflows",
+    description: "Custom AI agents, invoicing workflows, WhatsApp assistants, and payment webhooks.",
+  },
+  visibility: {
+    title: "Search & discoverability",
+    description: "Technical SEO, schema markup, and verified listings so buyers can find you.",
+  },
+  operations: {
+    title: "Business operations",
+    description: "CRM pipelines, team permissions, and essential tools to run daily operations.",
+  },
+  ai: {
+    title: "AI tools & systems",
+    description: "Practical AI workflows, MCP connectors, and customer support automation.",
+  },
 };
 
 const CollapsibleServices = () => {
@@ -27,167 +47,175 @@ const CollapsibleServices = () => {
   const { data: services = [], isLoading: servicesLoading } = useDbServices();
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
   const [openCategory, setOpenCategory] = useState<string | null>(null);
-  
-  const sectionTitle = settings.find(s => s.key === "homepage_collapsible_title")?.value || "Business registration and setup services we offer";
-  const sectionSubtitle = settings.find(s => s.key === "homepage_collapsible_subtitle")?.value || "Everything you need to start, run, and grow your business, all in one place.";
-  
-  const highlightsJson = settings.find(s => s.key === "homepage_category_highlights")?.value;
-  const categoryHighlights: Record<string, { title: string; description: string }> = highlightsJson ? (() => { try { return JSON.parse(highlightsJson); } catch { return defaultCategoryHighlights; } })() : defaultCategoryHighlights;
+
+  const getRawSetting = (key: string) => settings.find((s) => s.key === key)?.value;
+
+  const sectionTitle = resolveGlobalSetting(
+    getRawSetting("homepage_collapsible_title"),
+    "Setup and engineering services"
+  );
+  const sectionSubtitle = resolveGlobalSetting(
+    getRawSetting("homepage_collapsible_subtitle"),
+    "Everything required to incorporate, launch on the web, and automate operations."
+  );
+
+  const highlightsJson = getRawSetting("homepage_category_highlights");
+  const categoryHighlights: Record<string, { title: string; description: string }> = (() => {
+    if (!highlightsJson || hasLegacyRegionalCopy(highlightsJson)) return defaultCategoryHighlights;
+    try {
+      return JSON.parse(highlightsJson);
+    } catch {
+      return defaultCategoryHighlights;
+    }
+  })();
 
   if (categoriesLoading || servicesLoading) {
     return (
-      <section className="py-20 md:py-28 relative">
-        <div className="container px-4 md:px-6">
-          <div className="flex justify-center">
-            <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          </div>
+      <section className="py-16 md:py-24 relative bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
+        <div className="container px-4 md:px-6 text-center text-sm text-[#958e83]">
+          Loading services catalog...
         </div>
       </section>
     );
   }
 
-  const publicServices = services.filter(s => s.visibility === 'public');
+  const publicServices = services.filter((s) => s.visibility === "public");
 
   const getServicesByCategory = (categoryId: string) => {
-    return publicServices.filter(s => s.category === categoryId);
+    return publicServices.filter((s) => s.category === categoryId);
   };
 
   const toggleCategory = (categoryId: string) => {
-    setOpenCategory(prev => prev === categoryId ? null : categoryId);
+    setOpenCategory((prev) => (prev === categoryId ? null : categoryId));
   };
 
-  // Split categories into left and right columns
   const leftCategories = categories.filter((_, i) => i % 2 === 0);
   const rightCategories = categories.filter((_, i) => i % 2 === 1);
 
-  const renderCard = (category: typeof categories[0], index: number) => {
+  const renderCard = (category: (typeof categories)[0]) => {
     const Icon = iconMap[category.icon] || Building2;
     const categoryServices = getServicesByCategory(category.category_id);
-    const highlight = categoryHighlights[category.category_id] || { title: category.title, subtitle: "", description: category.intro };
+    const fallbackHighlight = defaultCategoryHighlights[category.category_id] || {
+      title: resolveGlobalSetting(category.title, category.title),
+      description: resolveGlobalSetting(category.intro, category.intro),
+    };
+    const highlight = categoryHighlights[category.category_id] || fallbackHighlight;
+    const cleanTitle = resolveGlobalSetting(highlight.title, fallbackHighlight.title);
+    const cleanDescription = resolveGlobalSetting(highlight.description, fallbackHighlight.description);
     const isOpen = openCategory === category.category_id;
 
     return (
-      <motion.div
+      <div
         key={category.id}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.1, duration: 0.5 }}
-        layout
+        className={cn(
+          "rounded-xl border bg-[#1c1a18] transition-[border-color,background-color] duration-150 overflow-hidden",
+          isOpen
+            ? "border-[rgba(239,233,222,0.2)]"
+            : "border-[rgba(239,233,222,0.08)] hover:border-[rgba(239,233,222,0.16)]"
+        )}
       >
-        <div
-          className={cn(
-            "rounded-2xl border border-white/[0.12] bg-[#141726]/90 backdrop-blur-md transition-all duration-300 overflow-hidden group/bento shadow-[0_6px_20px_rgba(0,0,0,0.35)]",
-            isOpen ? "border-white/[0.22] bg-[#171b2d] shadow-[0_12px_32px_rgba(0,0,0,0.5),0_0_20px_-2px_rgba(245,158,11,0.08)]" : "hover:border-white/[0.2] hover:bg-[#161a2a]"
-          )}
+        <button
+          type="button"
+          onClick={() => toggleCategory(category.category_id)}
+          aria-expanded={isOpen}
+          className="w-full text-left p-5 min-h-[92px] flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {/* Clickable Header */}
-          <button
-            onClick={() => toggleCategory(category.category_id)}
-            className="w-full text-left focus:outline-none"
+          <div
+            className={cn(
+              "w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border transition-colors",
+              isOpen
+                ? "bg-[#262421] border-[#f08243]/40 text-[#f08243]"
+                : "bg-[#161513] border-[rgba(239,233,222,0.08)] text-[#958e83]"
+            )}
           >
-            <div className="flex flex-col">
-              {/* Combined Header */}
-              <div className={cn(
-                "w-full flex items-center p-4 md:p-5 rounded-t-2xl bg-gradient-to-br relative overflow-hidden",
-                category.gradient
-              )}>
-                <div className="absolute inset-0 bg-black/40 backdrop-blur-xs" />
-                
-                <div className="flex items-center gap-3 relative z-10 w-full">
-                  <div className={cn(
-                    "w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 border",
-                    isOpen ? "bg-primary/20 border-primary/30" : "bg-white/[0.04] border-white/[0.08] group-hover/bento:border-white/[0.16]"
-                  )}>
-                    <Icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0 text-left">
-                    <h3 className="font-display text-base md:text-lg font-bold text-foreground">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-xs text-foreground/80 line-clamp-2 mt-0.5">
-                      {highlight.description}
-                    </p>
-                  </div>
-                  <ChevronDown className={cn(
-                    "w-5 h-5 text-foreground/70 transition-transform duration-300 shrink-0 ml-2",
-                    isOpen && "rotate-180"
-                  )} />
-                </div>
-              </div>
-            </div>
-          </button>
+            <Icon className="w-4 h-4 stroke-[1.5]" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-display text-base font-medium text-[#efe9de]">{cleanTitle}</h3>
+            <p className="text-xs text-[#aaa398] line-clamp-2 mt-1 leading-relaxed">
+              {cleanDescription}
+            </p>
+          </div>
+          <ChevronDown
+            className={cn(
+              "w-4 h-4 stroke-[1.5] text-[#958e83] transition-transform duration-200 shrink-0",
+              isOpen && "rotate-180 text-[#efe9de]"
+            )}
+          />
+        </button>
 
-          {/* Expandable Content */}
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="overflow-hidden"
-              >
-                <div className="px-4 pb-4">
-                  <div className="grid grid-cols-1 gap-2">
-                    {categoryServices.slice(0, 6).map((service) => (
-                      <Link
-                        key={service.id}
-                        to={`/services/${service.service_id}`}
-                        className="flex items-center gap-2 p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all group"
-                      >
-                        <ChevronRight className="w-4 h-4 text-primary flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                        <span className="text-sm text-foreground/90 group-hover:text-foreground transition-colors">{service.service_name}</span>
-                      </Link>
-                    ))}
-                  </div>
-                  {categoryServices.length > 6 && (
-                    <p className="text-xs text-muted-foreground mt-3">
-                      +{categoryServices.length - 6} more services
-                    </p>
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 pb-5 pt-1 border-t border-[rgba(239,233,222,0.08)]">
+                <div className="grid grid-cols-1 gap-2 pt-3">
+                  {categoryServices.slice(0, 6).map((service) => (
+                    <Link
+                      key={service.id}
+                      to={`/services/${service.service_id}`}
+                      className="flex items-center justify-between gap-2 p-3 rounded-lg bg-[#161513] hover:bg-[#262421] border border-[rgba(239,233,222,0.06)] hover:border-[rgba(239,233,222,0.14)] transition-[background-color,border-color] duration-150 group"
+                    >
+                      <span className="text-sm text-[#efe9de]">
+                        {resolveGlobalSetting(service.service_name, service.service_name)}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-[#958e83] group-hover:text-[#f08243] transition-colors shrink-0" />
+                    </Link>
+                  ))}
+                  {categoryServices.length === 0 && (
+                    <p className="text-xs text-[#958e83] py-2">No public services in this group yet.</p>
                   )}
+                </div>
+                <div className="pt-3 mt-3 border-t border-[rgba(239,233,222,0.06)]">
                   <Link
-                    to="/services"
-                    className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                    to={`/services?category=${category.category_id}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#f08243] hover:text-[#efe9de] transition-colors"
                   >
-                    View all {category.title.toLowerCase()} services
-                    <ChevronRight className="w-4 h-4" />
+                    <span>View full category</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     );
   };
 
   return (
-    <section className="py-20 md:py-28 relative bg-[#090a0d] border-t border-white/[0.06]">
+    <section className="py-16 md:py-24 relative bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
+      <div className="container px-4 md:px-6">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeader
+            badge="Full catalog"
+            title={sectionTitle}
+            subtitle={sectionSubtitle}
+            alignment="center"
+          />
 
-      <div className="container px-4 md:px-6 relative z-10">
-        <SectionHeader
-          icon={<Briefcase />}
-          badge="Comprehensive Support"
-          title={
-            <>
-              Business registration and setup <span className="text-primary">services</span> we offer
-            </>
-          }
-          subtitle={sectionSubtitle}
-          alignment="center"
-        />
-
-        {/* Two independent columns - cards in each column expand independently */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto items-start">
-          {/* Left Column */}
-          <div className="flex flex-col gap-4">
-            {leftCategories.map((category, index) => renderCard(category, index * 2))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div className="flex flex-col gap-4">
+              {leftCategories.map((cat) => renderCard(cat))}
+            </div>
+            <div className="flex flex-col gap-4">
+              {rightCategories.map((cat) => renderCard(cat))}
+            </div>
           </div>
-          
-          {/* Right Column */}
-          <div className="flex flex-col gap-4">
-            {rightCategories.map((category, index) => renderCard(category, index * 2 + 1))}
+
+          <div className="text-center mt-10">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 text-sm text-[#f08243] hover:text-[#efe9de] font-medium transition-colors"
+            >
+              <span>Compare all services</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </div>

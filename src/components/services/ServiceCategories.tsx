@@ -1,9 +1,9 @@
-import { useRef, useCallback } from "react";
 import { Check, Building2, Globe, Eye, Shield, Settings, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import type { DbService, DbCategory } from "@/hooks/useServices";
+import { hasLegacyRegionalCopy, resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 
 const iconMap: Record<string, React.ElementType> = {
   Building2,
@@ -12,6 +12,8 @@ const iconMap: Record<string, React.ElementType> = {
   Shield,
   Settings,
 };
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 interface ServiceCategoriesProps {
   selectedServices: Set<string>;
@@ -24,32 +26,14 @@ interface ServiceCategoriesProps {
   selectedCategory: string | null;
 }
 
-// Category-specific content for the glow area
-const categoryGlowContent: Record<string, { label: string; sublabel: string }> = {
-  "business-formation": { label: "The Foundation", sublabel: "Establish your legal core." },
-  "digital-presence": { label: "Identity Suite", sublabel: "Claim your digital territory." },
-  "trust-compliance": { label: "Clean Slate", sublabel: "Built on a compliant foundation." },
-  visibility: { label: "Market Entry", sublabel: "Broaden your digital reach." },
-  operations: { label: "Scale Ready", sublabel: "Systems designed for growth." },
+const categorySubheadings: Record<string, { label: string; sublabel: string }> = {
+  "business-formation": { label: "The Foundation", sublabel: "Establish your legal entity" },
+  "digital-presence": { label: "Identity Suite", sublabel: "Domain, web engineering & brand" },
+  "trust-compliance": { label: "Clean Operations", sublabel: "Structured compliance & filings" },
+  visibility: { label: "Market Entry", sublabel: "Search, analytics & distribution" },
+  operations: { label: "Scale Ready", sublabel: "Automations, CRM & integrations" },
 };
 
-// Mouse-tracking spotlight effect hook
-const useSpotlight = () => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    ref.current.style.setProperty("--mouse-x", `${x}px`);
-    ref.current.style.setProperty("--mouse-y", `${y}px`);
-  }, []);
-
-  return { ref, handleMouseMove };
-};
-
-// Individual service card with spring animation
 const ServiceCard = ({
   service,
   isSelected,
@@ -59,74 +43,60 @@ const ServiceCard = ({
   isSelected: boolean;
   onToggle: (id: string) => void;
 }) => {
-  const { ref, handleMouseMove } = useSpotlight();
+  const cleanName = resolveGlobalSetting(service.service_name, service.service_name);
+  const cleanDescription = resolveGlobalSetting(
+    service.description_short,
+    "Dedicated setup and engineering delivery tailored to your business workflow."
+  );
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-      ref={ref}
-      onMouseMove={handleMouseMove}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.2, ease: EASE_OUT }}
       className={cn(
-        "spotlight-card w-full p-4 rounded-xl text-left transition-all duration-200 cursor-pointer group/service",
-        "bg-[#0c0d12]/70 border border-white/[0.08]",
+        "w-full p-3.5 rounded-xl text-left transition-[background-color,border-color] duration-150 cursor-pointer group/service border",
         isSelected
-          ? "border-primary/50 bg-primary/[0.05] shadow-[0_0_20px_-5px_hsl(var(--primary)/0.25)]"
-          : "hover:border-white/[0.18] hover:bg-[#0c0d12]"
+          ? "border-[#f08243]/60 bg-[#262421]"
+          : "bg-[#161513] border-[rgba(239,233,222,0.06)] hover:border-[rgba(239,233,222,0.16)] hover:bg-[#22201d]"
       )}
       onClick={() => onToggle(service.service_id)}
-      whileTap={{ scale: 0.97 }}
     >
-      <div className="flex items-start gap-3 relative z-10">
-        {/* Selection checkbox */}
-        <motion.div
+      <div className="flex items-start gap-3">
+        <div
           className={cn(
-            "w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all duration-200",
+            "w-5 h-5 rounded-md border flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors duration-150",
             isSelected
-              ? "border-primary bg-primary"
-              : "border-muted-foreground/30 group-hover/service:border-primary/50"
+              ? "border-[#f06e24] bg-[#f06e24] text-[#12110f]"
+              : "border-[rgba(239,233,222,0.22)] group-hover/service:border-[#f08243]/60"
           )}
-          animate={isSelected ? { scale: [1, 1.2, 1] } : {}}
-          transition={{ duration: 0.25 }}
         >
-          <AnimatePresence>
-            {isSelected && (
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 500, damping: 25 }}
-              >
-                <Check className="w-3 h-3 text-primary-foreground" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+          {isSelected && <Check className="w-3 h-3 stroke-[2.2]" />}
+        </div>
 
-        {/* Service info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-medium text-foreground text-sm leading-snug">{service.service_name}</h3>
-            {service.is_regional && service.available_regions?.length ? (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-primary/10 text-primary border border-primary/20 whitespace-nowrap">
-                Available in: {service.available_regions.join(", ")}
+            <h3 className="font-medium text-[#efe9de] text-sm leading-snug">{cleanName}</h3>
+            {service.is_regional &&
+            service.available_regions?.length &&
+            !hasLegacyRegionalCopy(service.available_regions.join(", ")) ? (
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-[#262421] text-[#aaa398] border border-[rgba(239,233,222,0.08)] whitespace-nowrap">
+                {service.available_regions.join(", ")}
               </span>
             ) : null}
           </div>
-          <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{service.description_short}</p>
+          <p className="text-xs text-[#958e83] mt-1 line-clamp-2 leading-relaxed">{cleanDescription}</p>
         </div>
 
-        {/* Detail link */}
         <Link
           to={`/services/${service.service_id}`}
           onClick={(e) => e.stopPropagation()}
-          className="p-1.5 rounded-lg transition-all flex-shrink-0 text-primary/60 hover:text-primary hover:bg-primary/10 opacity-0 group-hover/service:opacity-100"
+          className="p-1.5 rounded-lg transition-colors flex-shrink-0 text-[#958e83] hover:text-[#f08243] hover:bg-[#262421] opacity-0 group-hover/service:opacity-100"
           title="View service details"
         >
-          <ArrowUpRight className="w-4 h-4" />
+          <ArrowUpRight className="w-4 h-4 stroke-[1.5]" />
         </Link>
       </div>
     </motion.div>
@@ -136,18 +106,14 @@ const ServiceCard = ({
 const ServiceCategories = ({
   selectedServices,
   onToggle,
-  compareList,
-  onToggleCompare,
   services,
   categories,
-  searchQuery,
   selectedCategory,
 }: ServiceCategoriesProps) => {
   const getServicesByCategory = (categoryId: string) => {
     return services.filter((s) => s.category === categoryId);
   };
 
-  // Filter categories to only show those with matching services
   const visibleCategories = categories.filter((category) => {
     if (selectedCategory && selectedCategory !== category.category_id) return false;
     return getServicesByCategory(category.category_id).length > 0;
@@ -160,10 +126,11 @@ const ServiceCategories = ({
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass-card rounded-2xl p-12 max-w-md mx-auto"
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+            className="bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] rounded-2xl p-12 max-w-md mx-auto"
           >
-            <p className="text-muted-foreground text-sm">No services found matching your search.</p>
-            <p className="text-muted-foreground/60 text-xs mt-2">Try a different keyword or clear your filters.</p>
+            <p className="text-[#efe9de] text-sm">No services found matching your search.</p>
+            <p className="text-[#958e83] text-xs mt-2">Try a different keyword or clear your filters.</p>
           </motion.div>
         </div>
       </section>
@@ -173,82 +140,54 @@ const ServiceCategories = ({
   return (
     <section className="py-8 relative pb-16">
       <div className="container px-4 md:px-6 relative z-10">
-        <motion.div
-          layout
-          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto"
-        >
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
           <AnimatePresence mode="popLayout">
             {visibleCategories.map((category, catIdx) => {
               const Icon = iconMap[category.icon] || Building2;
               const categoryServices = getServicesByCategory(category.category_id);
-              const content = categoryGlowContent[category.category_id] || {
-                label: "Expert Help",
-                sublabel: "Professional assistance",
+              const content = categorySubheadings[category.category_id] || {
+                label: resolveGlobalSetting(category.title, category.title),
+                sublabel: "Dedicated execution",
               };
+              const cleanTitle = resolveGlobalSetting(category.title, category.title);
+              const cleanIntro = resolveGlobalSetting(
+                category.intro,
+                "Core deliverables tailored to modern company setups"
+              );
 
               return (
                 <motion.div
                   key={category.category_id}
                   layout
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12, scale: 0.95 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 28,
-                    delay: catIdx * 0.06,
-                  }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, delay: catIdx * 0.04, ease: EASE_OUT }}
                   className={cn(
-                    "rounded-2xl group/bento transition-all duration-300 p-4",
-                    "bg-[#0c0d12]/70 backdrop-blur-sm border border-white/[0.08]",
-                    "flex flex-col overflow-hidden",
-                    "hover:border-white/[0.18]"
+                    "rounded-2xl transition-[border-color] duration-150 p-4",
+                    "bg-[#1c1a18] border border-[rgba(239,233,222,0.08)]",
+                    "flex flex-col hover:border-[rgba(239,233,222,0.16)]"
                   )}
                 >
-                  {/* Category header */}
-                  <div
-                    className={cn(
-                      "w-full rounded-xl bg-gradient-to-br relative overflow-hidden",
-                      category.gradient
-                    )}
-                  >
-                    <div className="h-28 w-full relative">
-                      <div className="absolute inset-0 bg-black/40 backdrop-blur-xs" />
-                      <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:12px_12px] opacity-[0.04]" />
-
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center z-10">
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
-                          SYSTEM PILLAR
-                        </span>
-                        <span className="text-xl md:text-2xl font-bold font-display text-white tracking-tight">
-                          {content.label}
-                        </span>
-                        <span className="text-xs text-zinc-400 mt-0.5">
-                          {content.sublabel}
-                        </span>
+                  <div className="w-full rounded-xl bg-[#12110f] border border-[rgba(239,233,222,0.06)] p-4 mb-3">
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.08)] flex items-center justify-center shrink-0 text-[#f08243]">
+                        <Icon className="w-4 h-4 stroke-[1.5]" />
                       </div>
+                      <span className="text-[11px] font-mono text-[#958e83] tabular-figures">
+                        {categoryServices.length} items
+                      </span>
                     </div>
 
-                    <div className="px-4 pb-4 pt-0">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl gradient-accent flex items-center justify-center shadow-lg">
-                          <Icon className="w-5 h-5 text-primary-foreground" />
-                        </div>
-                        <div className="min-w-0">
-                          <h2 className="font-display text-base font-semibold text-foreground leading-tight">
-                            {category.title}
-                          </h2>
-                          <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
-                            {category.intro}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                    <h2 className="font-display text-lg font-medium text-[#efe9de] leading-snug">
+                      {cleanTitle}
+                    </h2>
+                    <p className="text-xs text-[#958e83] mt-1 line-clamp-2 leading-relaxed">
+                      {cleanIntro || content.sublabel}
+                    </p>
                   </div>
 
-                  {/* Service list */}
-                  <div className="space-y-2 mt-3 flex-1">
+                  <div className="space-y-2 flex-1">
                     <AnimatePresence mode="popLayout">
                       {categoryServices.map((service) => (
                         <ServiceCard
@@ -264,7 +203,7 @@ const ServiceCategories = ({
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

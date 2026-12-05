@@ -95,7 +95,7 @@ export default function RobotsView() {
   }, []);
 
   return (
-    <pre className="min-h-screen bg-[#090a0d] text-zinc-300 font-mono text-xs md:text-sm p-6 overflow-x-auto whitespace-pre selection:bg-orange-500 selection:text-white leading-relaxed">
+    <pre className="min-h-screen bg-[#161513] text-[#efe9de]/90 font-mono text-xs md:text-sm p-6 overflow-x-auto whitespace-pre selection:bg-primary/30 selection:text-[#efe9de] leading-relaxed">
       {content}
     </pre>
   );

@@ -9,7 +9,6 @@ import { motion } from "framer-motion";
 import { 
   Bot, 
   Terminal, 
-  Sparkles, 
   Share2, 
   ExternalLink, 
   CheckCircle2, 
@@ -97,35 +96,30 @@ const Lab = () => {
         </script>
       </Helmet>
 
-      {/* Ambient background micro-glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/[0.04] blur-[140px] pointer-events-none z-0" />
       <AnimatedGridBackground className="opacity-20" />
       
       <Navbar />
 
-      <main className="relative z-10 pt-28 md:pt-36 pb-24">
+      <main className="relative z-10 pt-24 md:pt-32 pb-24">
         {/* Hero Section */}
-        <div className="container px-4 md:px-6 mb-20 md:mb-28">
+        <div className="container px-4 md:px-6 mb-20 md:mb-24">
           <div className="max-w-3xl mx-auto text-center">
-            {/* Lab Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 mb-6"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs font-medium text-[#f08243] mb-4"
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span>Setupr Lab • Product &amp; R&amp;D Hub</span>
-            </motion.div>
+              Setupr Lab · Product &amp; R&amp;D Hub
+            </motion.p>
 
-            {/* Main Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1] mb-6 text-balance"
+              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#efe9de] leading-[1.1] mb-6 text-balance"
             >
-              Where AI Agents & Modern Software Are <span className="gradient-text">Engineered</span>.
+              Where AI Agents &amp; Modern Software Are <span className="text-[#f08243]">Engineered</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -159,63 +153,51 @@ const Lab = () => {
         </div>
 
         {/* Flagship Product: Blew by Setupr */}
-        <section className="container px-4 md:px-6 mb-24 md:mb-32">
+        <section className="container px-4 md:px-6 mb-24 md:mb-28">
           <div className="max-w-5xl mx-auto">
-            <div className="relative rounded-3xl border border-white/[0.1] bg-[#0c0d12]/90 backdrop-blur-xl p-6 sm:p-8 md:p-12 overflow-hidden shadow-2xl">
-              {/* Subtle top highlight */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-              
+            <div className="relative rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] p-6 sm:p-8 md:p-12 overflow-hidden">
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left Column: Product Details */}
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 uppercase tracking-wider font-semibold">
-                    <Sparkles className="w-3.5 h-3.5 text-primary" />
+                  <p className="text-xs font-medium text-[#f08243]">
                     Flagship Product
-                  </div>
+                  </p>
 
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#efe9de]">
                     Blew by Setupr
                   </h2>
 
-                  <p className="text-xl font-medium text-zinc-200 leading-snug">
+                  <p className="text-lg font-medium text-[#efe9de]/90 leading-snug">
                     The zero-dashboard social media autopilot for AI agents &amp; founders.
                   </p>
 
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                    Say goodbye to clunky social media schedulers, complicated API keys, and monthly subscription traps. <strong className="text-foreground">Blew</strong> allows AI agents in Cursor, Claude Desktop, Antigravity, or ChatGPT to publish and syndicate high-engagement content straight to <strong className="text-foreground">X (Twitter)</strong> and <strong className="text-foreground">LinkedIn</strong> using your authenticated browser session.
+                  <p className="text-sm md:text-base text-[#aaa398] leading-relaxed">
+                    Skip clunky schedulers, rotated API tokens, and extra dashboards. <strong className="text-[#efe9de] font-medium">Blew</strong> lets AI agents in Cursor, Claude Desktop, Antigravity, or ChatGPT publish and syndicate posts directly to <strong className="text-[#efe9de] font-medium">X (Twitter)</strong> and <strong className="text-[#efe9de] font-medium">LinkedIn</strong> via your authenticated browser session.
                   </p>
 
-                  {/* Feature checklist */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <div className="flex items-start gap-2 text-sm text-foreground/90">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
                       <span>Model Context Protocol (MCP) native</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-foreground/90">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
                       <span>Zero SaaS dashboards to log into</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-foreground/90">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>Multi-platform: X & LinkedIn</span>
+                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                      <span>Multi-platform: X &amp; LinkedIn</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-foreground/90">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>Free & open-source on GitHub</span>
+                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
+                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                      <span>Free &amp; open-source on GitHub</span>
                     </div>
                   </div>
 
-                  {/* Actions */}
                   <div className="flex flex-wrap items-center gap-3 pt-4">
-                    <Button 
-                      variant="hero" 
-                      size="lg" 
-                      asChild 
-                      className="shadow-glow"
-                    >
-                      <a 
-                        href="https://github.com/amireality/blew-by-setupr" 
-                        target="_blank" 
+                    <Button variant="hero" size="lg" asChild>
+                      <a
+                        href="https://github.com/amireality/blew-by-setupr"
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2"
                       >
@@ -223,12 +205,7 @@ const Lab = () => {
                         View on GitHub
                       </a>
                     </Button>
-                    <Button 
-                      variant="outline" 
-                      size="lg"
-                      asChild
-                      className="border-border hover:border-primary/40"
-                    >
+                    <Button variant="outline" size="lg" asChild>
                       <Link to="/contact" className="inline-flex items-center gap-2">
                         Request Enterprise Setup
                         <ArrowRight className="w-4 h-4" />
@@ -237,45 +214,42 @@ const Lab = () => {
                   </div>
                 </div>
 
-                {/* Right Column: Code & Architecture Preview */}
                 <div className="lg:col-span-5">
-                  <div className="rounded-2xl border border-border/80 bg-black/90 p-5 font-mono text-xs shadow-2xl relative">
-                    {/* Window Controls */}
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                        <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                        <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                  <div className="rounded-xl border border-[rgba(239,233,222,0.08)] bg-[#12110f] p-5 font-mono text-xs relative">
+                    <div className="flex items-center justify-between pb-3 border-b border-[rgba(239,233,222,0.08)] mb-4">
+                      <div className="flex items-center gap-2">
+                        <Terminal className="w-3.5 h-3.5 stroke-[1.5] text-[#f08243]" />
+                        <span className="text-[11px] text-[#958e83]">claude_desktop_config.json</span>
                       </div>
-                      <span className="text-[11px] text-muted-foreground font-sans">claude_desktop_config.json</span>
-                      <button 
-                        onClick={handleCopyCode} 
-                        className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded"
+                      <button
+                        type="button"
+                        onClick={handleCopyCode}
+                        className="text-[#958e83] hover:text-[#efe9de] transition-colors px-1.5 py-1 rounded inline-flex items-center gap-1 text-[11px] font-sans"
                         title="Copy configuration"
+                        aria-label={copiedCode ? "Copied configuration" : "Copy configuration"}
                       >
-                        {copiedCode ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCode ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#f08243]" />
+                            <span className="text-[#f08243]">Copied</span>
+                          </>
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
                       </button>
                     </div>
 
-                    <pre className="text-zinc-300 overflow-x-auto leading-relaxed text-[11px] mb-4">
+                    <pre className="text-[#efe9de]/85 overflow-x-auto leading-relaxed text-[11px] mb-4">
                       <code>{mcpConfigCode}</code>
                     </pre>
 
-                    {/* Terminal Simulation */}
-                    <div className="pt-3 border-t border-white/10 text-[11px] space-y-1.5">
-                      <div className="text-muted-foreground flex items-center gap-1.5">
-                        <Terminal className="w-3 h-3 text-primary" />
-                        <span>agent@setupr-lab:~$</span>
+                    <div className="pt-3 border-t border-[rgba(239,233,222,0.08)] text-[11px] space-y-1.5">
+                      <div className="text-[#958e83]">MCP call trace</div>
+                      <div className="text-[#efe9de] font-medium">
+                        blew publish --x &quot;Launching Blew by Setupr&quot; --linkedin
                       </div>
-                      <div className="text-primary font-medium">
-                        &gt; blew publish --x &quot;Launching Blew by Setupr!&quot; --linkedin
-                      </div>
-                      <div className="text-emerald-400">
-                        ✔ Published to X (@amireality)
-                      </div>
-                      <div className="text-emerald-400">
-                        ✔ Distributed to LinkedIn Post #8492
-                      </div>
+                      <div className="text-[#f08243]">Published to X (@amireality)</div>
+                      <div className="text-[#f08243]">Distributed to LinkedIn Post #8492</div>
                     </div>
                   </div>
                 </div>
@@ -285,83 +259,74 @@ const Lab = () => {
         </section>
 
         {/* The Setupr Ecosystem: 3 Pillars */}
-        <section className="container px-4 md:px-6 mb-24 md:mb-32">
+        <section className="container px-4 md:px-6 mb-24 md:mb-28">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14">
-              <span className="text-xs font-mono uppercase tracking-widest text-primary mb-2 block font-semibold">
-                Architecture & Divisions
-              </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+              <p className="text-xs font-medium text-[#f08243] mb-3">
+                Architecture &amp; divisions
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#efe9de] mb-4">
                 The Setupr Technology Ecosystem
               </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
-                Just like modern tech conglomerates operate distinct product and cloud lines, Setupr scales your business across three unified divisions.
+              <p className="text-[#aaa398] max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                Setupr operates distinct engineering, delivery, and automation lines under one accountable team.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Division 1: Setupr Lab */}
-              <div className="rounded-2xl border border-white/[0.1] bg-[#0c0d12]/80 hover:bg-[#0c0d12] hover:border-white/[0.2] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between transition-all duration-300">
+              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary mb-5">
-                    <Cpu className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
+                    <Cpu className="w-5 h-5 stroke-[1.5]" />
                   </div>
-                  <div className="inline-block px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono font-medium text-zinc-300 mb-3">
-                    DIVISION 01 • R&amp;D
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-foreground mb-2">
+                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 01 · R&amp;D</p>
+                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
                     Setupr Lab
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
                     Open-source software, Model Context Protocol (MCP) servers, browser extensions (Blew), and autonomous AI agent toolkits.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-white/[0.06] text-xs text-primary font-medium flex items-center gap-1">
+                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)] text-xs text-[#f08243] font-medium flex items-center gap-1">
                   Active Innovation Hub <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
 
-              {/* Division 2: Setupr Services */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d12]/60 hover:bg-[#0c0d12] hover:border-white/[0.18] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between transition-all duration-300">
+              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-primary mb-5">
-                    <Layers className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
+                    <Layers className="w-5 h-5 stroke-[1.5]" />
                   </div>
-                  <div className="inline-block px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono font-medium text-zinc-400 mb-3">
-                    DIVISION 02 • SOLUTIONS
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-foreground mb-2">
+                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 02 · Solutions</p>
+                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
                     Setupr Services
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
                     Bespoke web engineering, WhatsApp &amp; payment gateway integrations, custom CRM automations, and turnkey business formation.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-white/[0.06]">
-                  <Link to="/services" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
+                  <Link to="/services" className="text-xs text-[#aaa398] hover:text-[#f08243] transition-colors flex items-center gap-1">
                     Explore Services Catalog <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* Division 3: Setupr Cloud */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d12]/60 hover:bg-[#0c0d12] hover:border-white/[0.18] p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between transition-all duration-300">
+              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-secondary border border-border/80 flex items-center justify-center text-foreground mb-5">
-                    <Workflow className="w-6 h-6 text-primary" />
+                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
+                    <Workflow className="w-5 h-5 stroke-[1.5]" />
                   </div>
-                  <div className="inline-block px-2.5 py-0.5 rounded-full bg-secondary text-[10px] font-mono font-bold text-muted-foreground mb-3">
-                    DIVISION 03 • AUTOMATIONS
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-foreground mb-2">
+                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 03 · Automations</p>
+                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
                     Setupr Automations
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
                     Autonomous operations for modern scale. Custom WhatsApp bots, automated payment reconciliation, multi-app CRM sync, and AI assistants.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-border/50">
-                  <Link to="/services" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
+                  <Link to="/services" className="text-xs text-[#aaa398] hover:text-[#f08243] transition-colors flex items-center gap-1">
                     Explore Automations Catalog <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -373,20 +338,20 @@ const Lab = () => {
         {/* Future Lab Initiatives */}
         <section className="container px-4 md:px-6 mb-20">
           <div className="max-w-5xl mx-auto">
-            <div className="rounded-3xl border border-border/70 bg-secondary/10 p-8 md:p-12">
+            <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] p-8 md:p-12">
               <div className="max-w-2xl">
-                <span className="text-xs font-mono uppercase tracking-widest text-primary mb-2 block font-semibold">
-                  What's Next at Setupr Lab
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                  Building the Infrastructure for 1-Person Billion Dollar Startups.
+                <p className="text-xs font-medium text-[#f08243] mb-3">
+                  What&apos;s next at Setupr Lab
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#efe9de] mb-4">
+                  Building infrastructure for autonomous solo &amp; small-team companies.
                 </h3>
-                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
-                  We believe future companies will be run by autonomous AI agents paired with visionary founders. Setupr Lab is crafting the open protocols, connectors, and browser tooling that bridge autonomous reasoning with real-world execution.
+                <p className="text-[#aaa398] text-sm sm:text-base leading-relaxed mb-6">
+                  Setupr Lab builds open protocols, connectors, and browser tooling that bridge autonomous reasoning with real-world company execution.
                 </p>
                 
                 <div className="flex flex-wrap items-center gap-4">
-                  <Button variant="hero" asChild className="shadow-glow">
+                  <Button variant="hero" asChild>
                     <a 
                       href="https://github.com/amireality" 
                       target="_blank" 

@@ -1,80 +1,53 @@
-import { motion } from "framer-motion";
+import { Building2, Clock, ShieldCheck, Star } from "lucide-react";
 import AnimatedCounter from "./AnimatedCounter";
-import { Building2, Clock, Star, ShieldCheck } from "lucide-react";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { SectionHeader } from "./ui/section-header";
+import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 
-// Default stats used as fallback
 const defaultStats = [
   {
     icon: Building2,
     value: 500,
     suffix: "+",
-    label: "Businesses Helped",
-    description: "Startups launched successfully",
+    label: "Businesses helped",
+    description: "Companies and digital platforms launched",
   },
   {
     icon: Clock,
     value: 15,
     suffix: "",
-    label: "Avg. Days",
+    label: "Average days",
     description: "To complete registration",
   },
   {
     icon: Star,
     value: 4.9,
     suffix: "/5",
-    label: "Client Rating",
-    description: "Based on 200+ reviews",
+    label: "Client rating",
+    description: "Across 200+ founder reviews",
     decimals: 1,
   },
   {
     icon: ShieldCheck,
     value: 100,
     suffix: "%",
-    label: "Compliance Rate",
-    description: "No rejections, guaranteed",
+    label: "Filing accuracy",
+    description: "Reviewed prior to submission",
   },
 ];
 
 const icons = [Building2, Clock, Star, ShieldCheck];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
-
 const TrustStats = () => {
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
 
-  const getSetting = (key: string, fallback: string) =>
-    settings.find((s) => s.key === key)?.value || fallback;
+  const getRawSetting = (key: string) => settings.find((s) => s.key === key)?.value;
 
-  // Parse stat value from string (handles numbers like "500+", "4.9/5", "100%")
   const parseStatValue = (valueStr: string): { value: number; suffix: string; decimals?: number } => {
-    // Handle patterns like "4.9/5"
     if (valueStr.includes("/")) {
       const [num, denom] = valueStr.split("/");
       return { value: parseFloat(num), suffix: `/${denom}`, decimals: 1 };
     }
-    // Handle patterns like "500+" or "100%"
     const match = valueStr.match(/^([\d.]+)(.*)$/);
     if (match) {
       const num = parseFloat(match[1]);
@@ -85,100 +58,72 @@ const TrustStats = () => {
     return { value: 0, suffix: valueStr, decimals: 0 };
   };
 
-  // Build stats array from database or fallback to defaults
+  // Preserve numeric stat metrics cleanly while sanitizing India-specific text
   const stats = defaultStats.map((defaultStat, index) => {
     const statNum = index + 1;
-    const valueStr = getSetting(`homepage_stat_${statNum}_value`, `${defaultStat.value}${defaultStat.suffix}`);
+    const valueStr = getRawSetting(`homepage_stat_${statNum}_value`) || `${defaultStat.value}${defaultStat.suffix}`;
     const parsed = parseStatValue(valueStr);
-    
+
     return {
       icon: icons[index],
       value: parsed.value,
       suffix: parsed.suffix,
-      label: getSetting(`homepage_stat_${statNum}_label`, defaultStat.label),
-      description: getSetting(`homepage_stat_${statNum}_desc`, defaultStat.description),
+      label: resolveGlobalSetting(getRawSetting(`homepage_stat_${statNum}_label`), defaultStat.label),
+      description: resolveGlobalSetting(
+        getRawSetting(`homepage_stat_${statNum}_desc`),
+        defaultStat.description
+      ),
       decimals: parsed.decimals,
     };
   });
 
+  const sectionSubtitle = resolveGlobalSetting(
+    getRawSetting("homepage_trust_stats_subtitle"),
+    "From solo consultants to growing teams, we help founders get incorporated, ship websites, and automate operations anywhere."
+  );
+
+  const socialProof = resolveGlobalSetting(
+    getRawSetting("homepage_trust_stats_social_proof"),
+    "Serving founders across North America, Europe, Asia, and the Middle East"
+  );
+
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden border-t border-white/[0.06] bg-black/30">
-      <div className="container px-4 md:px-6 relative">
-        {/* Section Header */}
-        <SectionHeader 
-          icon={<ShieldCheck />}
-          badge={getSetting("homepage_trust_stats_badge", "Proven Global Track Record")}
-          title={
-            <>
-              500+ Businesses Launched Across the Globe
-            </>
-          }
-          subtitle={getSetting("homepage_trust_stats_subtitle", "From solo founders to scaling teams, we engineer the digital presence and technical infrastructure powering modern ventures.")}
+    <section className="py-16 md:py-24 relative border-t border-[rgba(239,233,222,0.08)] bg-[#161513]">
+      <div className="container px-4 md:px-6">
+        <SectionHeader
+          badge="Global track record"
+          title="Built for founders launching worldwide"
+          subtitle={sectionSubtitle}
           alignment="center"
         />
 
-        {/* Stats Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6"
-        >
-          {stats.map((stat, index) => (
-            <motion.div
+        {/* Uniform 4-column metric cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
+          {stats.map((stat) => (
+            <div
               key={stat.label}
-              variants={itemVariants}
-              className="group relative"
+              className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 flex flex-col justify-between transition-[border-color] duration-150"
             >
-              <div className="rounded-2xl border border-white/[0.12] bg-[#141726]/90 hover:bg-[#171b2d] hover:border-white/[0.22] p-6 text-center h-full transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.6),0_0_24px_-4px_rgba(245,158,11,0.08)] hover:-translate-y-1">
-                {/* Icon */}
-                <div className="w-10 h-10 mx-auto mb-4 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-primary group-hover:border-primary/30 transition-all duration-300">
-                  <stat.icon className="w-5 h-5" />
-                </div>
+              <div className="flex items-center justify-between mb-6">
+                <span className="text-xs font-medium text-[#aaa398]">{stat.label}</span>
+                <stat.icon className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
+              </div>
 
-                {/* Value */}
-                <div className="text-3xl md:text-4xl font-display font-bold text-foreground mb-1 tracking-tight">
+              <div>
+                <div className="text-3xl md:text-4xl font-display font-medium text-[#efe9de] mb-1 tracking-tight tabular-figures">
                   <AnimatedCounter
                     value={stat.value}
                     suffix={stat.suffix}
                     decimals={stat.decimals || 0}
                   />
                 </div>
-
-                {/* Label */}
-                <p className="text-sm font-medium text-foreground mb-1">
-                  {stat.label}
-                </p>
-
-                {/* Description */}
-                <p className="text-xs text-muted-foreground">
-                  {stat.description}
-                </p>
-
-                {/* Hover glow effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <p className="text-xs text-[#958e83]">{stat.description}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Social Proof Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="mt-12 text-center"
-        >
-          <p className="text-sm text-muted-foreground">
-            <span className="text-foreground font-medium">Trusted by founders</span> across
-            <span className="text-primary"> North America</span>,
-            <span className="text-primary"> Europe</span>,
-            <span className="text-primary"> the Middle East</span>, and
-            <span className="text-primary"> Asia</span>
-          </p>
-        </motion.div>
+        <p className="mt-8 text-center text-xs font-mono text-[#958e83]">{socialProof}</p>
       </div>
     </section>
   );

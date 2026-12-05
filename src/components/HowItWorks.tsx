@@ -1,104 +1,111 @@
-import { MessageCircle, FileCheck, Rocket, Workflow } from "lucide-react";
+import { FileCheck, MessageCircle, Rocket } from "lucide-react";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { SectionHeader } from "./ui/section-header";
-const StepSkeleton = ({ step }: { step: string }) => {
+import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
+
+const StepHeader = ({ step, phase }: { step: string; phase: string }) => {
   return (
-    <div className="flex flex-1 w-full h-full min-h-[6.5rem] rounded-xl bg-[#141726]/90 border border-white/[0.12] relative overflow-hidden items-center justify-between p-6 shadow-sm">
-      <div className="flex flex-col gap-1 z-10">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
-          EXECUTION PHASE
-        </span>
-        <span className="font-mono text-xs font-semibold text-primary">
-          STAGE // {step}
-        </span>
+    <div className="w-full rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-between px-4 py-4">
+      <div className="flex flex-col gap-0.5">
+        <span className="font-mono text-xs text-[#958e83]">Phase {step}</span>
+        <span className="text-xs font-medium text-[#f08243]">{phase}</span>
       </div>
-      <span className="font-mono text-5xl md:text-6xl font-bold text-white/[0.08] select-none z-10">
+      <span className="font-mono text-3xl font-medium text-[rgba(239,233,222,0.14)] select-none tabular-figures">
         {step}
       </span>
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:12px_12px] opacity-[0.03]" />
     </div>
   );
 };
 
 const defaultItems = [
   {
-    title: "Share your requirements",
+    title: "Share your goals",
+    phase: "Scope",
     description:
-      "Tell us your goals — whether you need custom web development, feature integrations, AI automations, or turnkey business setup.",
-    icon: <MessageCircle className="h-5 w-5 text-primary" />,
+      "Tell us what you are building, whether you need company formation, a custom site, integrations, or automated workflows.",
+    icon: <MessageCircle className="h-4 w-4 stroke-[1.5] text-[#f08243]" />,
   },
   {
-    title: "Get a clear blueprint & pricing",
+    title: "Approve scope and pricing",
+    phase: "Blueprint",
     description:
-      "We provide an exact roadmap of technical specifications, deliverables, timeline, and transparent pricing with zero surprises.",
-    icon: <FileCheck className="h-5 w-5 text-primary" />,
+      "Receive a clear technical checklist, delivery timeline, and fixed pricing breakdown with no surprise retainers.",
+    icon: <FileCheck className="h-4 w-4 stroke-[1.5] text-[#f08243]" />,
   },
   {
-    title: "We engineer and deliver",
+    title: "We ship and verify",
+    phase: "Launch",
     description:
-      "Our team deploys your web systems, connects APIs, automates workflows, or completes legal formation with regular transparent updates.",
-    icon: <Rocket className="h-5 w-5 text-primary" />,
+      "Our team deploys your website, wires payments and WhatsApp workflows, or completes incorporation with transparent milestones.",
+    icon: <Rocket className="h-4 w-4 stroke-[1.5] text-[#f08243]" />,
   },
 ];
 
 const HowItWorks = () => {
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
-  
-  const getSetting = (key: string, fallback: string) => 
-    settings.find((s) => s.key === key)?.value || fallback;
 
-  const sectionTitle = getSetting("homepage_how_it_works_title", "How Setupr accelerates your business");
-  
+  const getRawSetting = (key: string) => settings.find((s) => s.key === key)?.value;
+
+  const sectionTitle = resolveGlobalSetting(
+    getRawSetting("homepage_how_it_works_title"),
+    "How Setupr ships your setup"
+  );
+  const sectionSubtitle = resolveGlobalSetting(
+    getRawSetting("homepage_how_it_works_subtitle"),
+    "Three straightforward stages from initial brief to live company infrastructure."
+  );
+
   const items = [
     {
-      title: getSetting("homepage_step1_title", defaultItems[0].title),
-      description: getSetting("homepage_step1_desc", defaultItems[0].description),
-      header: <StepSkeleton step="01" />,
-      className: "md:col-span-1",
+      title: resolveGlobalSetting(getRawSetting("homepage_step1_title"), defaultItems[0].title),
+      description: resolveGlobalSetting(
+        getRawSetting("homepage_step1_desc"),
+        defaultItems[0].description
+      ),
+      header: <StepHeader step="01" phase={defaultItems[0].phase} />,
       icon: defaultItems[0].icon,
     },
     {
-      title: getSetting("homepage_step2_title", defaultItems[1].title),
-      description: getSetting("homepage_step2_desc", defaultItems[1].description),
-      header: <StepSkeleton step="02" />,
-      className: "md:col-span-1",
+      title: resolveGlobalSetting(getRawSetting("homepage_step2_title"), defaultItems[1].title),
+      description: resolveGlobalSetting(
+        getRawSetting("homepage_step2_desc"),
+        defaultItems[1].description
+      ),
+      header: <StepHeader step="02" phase={defaultItems[1].phase} />,
       icon: defaultItems[1].icon,
     },
     {
-      title: getSetting("homepage_step3_title", defaultItems[2].title),
-      description: getSetting("homepage_step3_desc", defaultItems[2].description),
-      header: <StepSkeleton step="03" />,
-      className: "md:col-span-1",
+      title: resolveGlobalSetting(getRawSetting("homepage_step3_title"), defaultItems[2].title),
+      description: resolveGlobalSetting(
+        getRawSetting("homepage_step3_desc"),
+        defaultItems[2].description
+      ),
+      header: <StepHeader step="03" phase={defaultItems[2].phase} />,
       icon: defaultItems[2].icon,
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-20 md:py-28 relative bg-[#090a0d] border-t border-white/[0.06]">
-
-      <div className="container px-4 md:px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
+    <section
+      id="how-it-works"
+      className="py-16 md:py-24 relative bg-[#161513] border-t border-[rgba(239,233,222,0.08)]"
+    >
+      <div className="container px-4 md:px-6">
+        <div className="max-w-5xl mx-auto">
           <SectionHeader
-            icon={<Workflow />}
-            badge="Engineering Pipeline"
-            title={
-              <>
-                How Setupr deploys your <span className="gradient-text">technology & business</span>
-              </>
-            }
-            subtitle={getSetting("homepage_how_it_works_subtitle", "A disciplined 3-phase execution model: Scope requirements, blueprint exact architectures and timelines, then deploy production-grade software and corporate compliance.")}
+            badge="Delivery process"
+            title={sectionTitle}
+            subtitle={sectionSubtitle}
             alignment="center"
           />
-          <BentoGrid className="md:auto-rows-[20rem]">
-            {items.map((item, i) => (
+          <BentoGrid>
+            {items.map((item) => (
               <BentoGridItem
-                key={i}
+                key={item.title}
                 title={item.title}
                 description={item.description}
                 header={item.header}
-                className={item.className}
                 icon={item.icon}
               />
             ))}
