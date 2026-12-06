@@ -29,6 +29,7 @@ export type Database = {
           twitter_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_initials?: string
           bio?: string
@@ -76,6 +77,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           category: string
@@ -125,6 +127,7 @@ export type Database = {
           updated_at: string | null
           who_its_for: string
         }
+        ComputedFields: never
         Insert: {
           bundle_id: string
           bundle_name: string
@@ -167,6 +170,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           billing_address?: string | null
           company_name?: string
@@ -203,6 +207,7 @@ export type Database = {
           subject: string
           template_type: string
         }
+        ComputedFields: never
         Insert: {
           body_preview?: string
           error_message?: string | null
@@ -242,6 +247,7 @@ export type Database = {
           timeline: string
           work_types: string[]
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -284,6 +290,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string | null
@@ -317,6 +324,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -345,6 +353,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -385,6 +394,7 @@ export type Database = {
           visibility: string
           who_its_for: string
         }
+        ComputedFields: never
         Insert: {
           available_regions?: string[]
           category: string
@@ -438,6 +448,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -474,6 +485,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -521,6 +533,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -559,6 +572,7 @@ export type Database = {
           total_inr: number
           unit_price_inr: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -628,6 +642,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           billing_address?: string | null
           company_name?: string | null
@@ -670,7 +685,7 @@ export type Database = {
         Row: {
           billing_cycle: string
           created_at: string
-          features: Json
+          features: NonNullable<Json>
           id: string
           ingram_sku: string | null
           is_active: boolean
@@ -682,10 +697,11 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_cycle?: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           ingram_sku?: string | null
           is_active?: boolean
@@ -700,7 +716,7 @@ export type Database = {
         Update: {
           billing_cycle?: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           ingram_sku?: string | null
           is_active?: boolean
@@ -745,6 +761,7 @@ export type Database = {
           vendor: string
           vendor_logo_url: string | null
         }
+        ComputedFields: never
         Insert: {
           base_price_inr?: number
           billing_cycle?: string
@@ -811,6 +828,7 @@ export type Database = {
           service_used: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           business_type: string
           client_name: string
@@ -842,6 +860,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
