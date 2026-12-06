@@ -209,14 +209,11 @@ export function toGlobalService<
     description_short: string;
     who_its_for?: string;
   }
->(service: T): {
-  service_name: string;
-  description_short: string;
-  who_its_for: string;
-} {
+>(service: T): T & { who_its_for: string } {
   const mapped = GLOBAL_SERVICE_MAP[service.service_id];
   if (mapped) {
     return {
+      ...service,
       service_name: mapped.name,
       description_short: mapped.description,
       who_its_for: mapped.who,
@@ -224,6 +221,7 @@ export function toGlobalService<
   }
 
   return {
+    ...service,
     service_name: sanitizeTextGlobal(service.service_name),
     description_short: sanitizeTextGlobal(service.description_short),
     who_its_for: sanitizeTextGlobal(

@@ -497,7 +497,7 @@ const ServiceDetail = () => {
                             <span className="text-sm text-foreground group-hover:text-primary transition-colors block">
                               {s.service_name}
                             </span>
-                            <span className="text-xs text-muted-foreground">{s.timeline_estimate || "Scoped quote"}</span>
+                            <span className="text-xs text-muted-foreground">{(s as { timeline_estimate?: string }).timeline_estimate || "Scoped quote"}</span>
                           </div>
                           <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                         </Link>
