@@ -139,14 +139,14 @@ const Intake = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F7F3EA] overflow-x-hidden">
       <Helmet>
         <title>Business Setup Intake | Setupr</title>
-        <meta name="description" content="Tell us about your business setup needs and get a custom roadmap for registration and compliance." />
+        <meta name="description" content="Tell us about your business setup needs and get a custom roadmap for formation, digital infrastructure, and compliance." />
         <link rel="canonical" href="https://setupr.com/intake" />
       </Helmet>
       <Navbar />
-      <main className="pt-16">
+      <main className="pt-28 md:pt-32">
         <div className="container px-4 md:px-6 py-12 md:py-20">
           <div className="max-w-2xl mx-auto">
             <IntakeProgress currentStep={currentStep} totalSteps={TOTAL_STEPS} />

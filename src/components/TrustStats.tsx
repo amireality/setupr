@@ -1,129 +1,175 @@
-import { Building2, Clock, ShieldCheck, Star } from "lucide-react";
-import AnimatedCounter from "./AnimatedCounter";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { SectionHeader } from "@/components/ui/section-header";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
-import { SectionHeader } from "./ui/section-header";
 import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
+import CountUp from "@/components/reactbits/CountUp";
 
-const defaultStats = [
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+interface StatItem {
+  num: number;
+  target: number;
+  decimals: number;
+  prefix: string;
+  suffix: string;
+  label: string;
+  description: string;
+  surface: string;
+}
+
+const DEFAULT_STATS: StatItem[] = [
   {
-    icon: Building2,
-    value: 500,
+    num: 1,
+    target: 500,
+    decimals: 0,
+    prefix: "",
     suffix: "+",
-    label: "Businesses helped",
-    description: "Companies and digital platforms launched",
+    label: "Launches Shipped",
+    description: "Production software builds, automation systems, and entity rollouts delivered globally.",
+    surface: "bg-[#FFFFFF]",
   },
   {
-    icon: Clock,
-    value: 15,
-    suffix: "",
-    label: "Average days",
-    description: "To complete registration",
+    num: 2,
+    target: 15,
+    decimals: 0,
+    prefix: "",
+    suffix: "d",
+    label: "Avg Go-Live",
+    description: "Predictable multi-track delivery cycles engineered with zero vendor handoff delays.",
+    surface: "bg-[#F4F3EE]",
   },
   {
-    icon: Star,
-    value: 4.9,
-    suffix: "/5",
-    label: "Client rating",
-    description: "Across 200+ founder reviews",
+    num: 3,
+    target: 4.9,
     decimals: 1,
+    prefix: "",
+    suffix: "/5",
+    label: "Client Rating",
+    description: "Verified satisfaction across engineering precision, clear documentation, and ongoing care.",
+    surface: "bg-[#F7C600]/25",
   },
   {
-    icon: ShieldCheck,
-    value: 100,
+    num: 4,
+    target: 100,
+    decimals: 0,
+    prefix: "",
     suffix: "%",
-    label: "Filing accuracy",
-    description: "Reviewed prior to submission",
+    label: "Scope Clarity",
+    description: "Defined milestones, upfront deliverables, and transparent regional execution requirements.",
+    surface: "bg-[#E6EDF7]/70",
   },
 ];
 
-const icons = [Building2, Clock, Star, ShieldCheck];
+function parseNumericDisplay(raw: string | undefined, fallback: StatItem): StatItem {
+  if (!raw || !raw.trim()) return fallback;
+  const cleaned = resolveGlobalSetting(raw, "");
+  if (!cleaned) return fallback;
 
-const TrustStats = () => {
+  const match = cleaned.match(/^([^\d.-]*)([\d,.]+)(.*)$/);
+  if (!match) return fallback;
+
+  const numeric = Number(match[2].replace(/,/g, ""));
+  if (!Number.isFinite(numeric)) return fallback;
+
+  const decimalPart = match[2].split(".")[1];
+  return {
+    ...fallback,
+    target: numeric,
+    decimals: decimalPart ? decimalPart.length : 0,
+    prefix: match[1] || "",
+    suffix: match[3] || "",
+  };
+}
+
+export const TrustStats = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
 
   const getRawSetting = (key: string) => settings.find((s) => s.key === key)?.value;
 
-  const parseStatValue = (valueStr: string): { value: number; suffix: string; decimals?: number } => {
-    if (valueStr.includes("/")) {
-      const [num, denom] = valueStr.split("/");
-      return { value: parseFloat(num), suffix: `/${denom}`, decimals: 1 };
-    }
-    const match = valueStr.match(/^([\d.]+)(.*)$/);
-    if (match) {
-      const num = parseFloat(match[1]);
-      const suffix = match[2] || "";
-      const hasDecimals = match[1].includes(".");
-      return { value: num, suffix, decimals: hasDecimals ? 1 : 0 };
-    }
-    return { value: 0, suffix: valueStr, decimals: 0 };
-  };
-
-  // Preserve numeric stat metrics cleanly while sanitizing India-specific text
-  const stats = defaultStats.map((defaultStat, index) => {
-    const statNum = index + 1;
-    const valueStr = getRawSetting(`homepage_stat_${statNum}_value`) || `${defaultStat.value}${defaultStat.suffix}`;
-    const parsed = parseStatValue(valueStr);
-
+  const stats: StatItem[] = DEFAULT_STATS.map((def) => {
+    const parsed = parseNumericDisplay(getRawSetting(`homepage_stat_${def.num}_value`), def);
     return {
-      icon: icons[index],
-      value: parsed.value,
-      suffix: parsed.suffix,
-      label: resolveGlobalSetting(getRawSetting(`homepage_stat_${statNum}_label`), defaultStat.label),
-      description: resolveGlobalSetting(
-        getRawSetting(`homepage_stat_${statNum}_desc`),
-        defaultStat.description
-      ),
-      decimals: parsed.decimals,
+      ...parsed,
+      label: resolveGlobalSetting(getRawSetting(`homepage_stat_${def.num}_label`), def.label),
+      description: resolveGlobalSetting(getRawSetting(`homepage_stat_${def.num}_desc`), def.description),
     };
   });
 
-  const sectionSubtitle = resolveGlobalSetting(
-    getRawSetting("homepage_trust_stats_subtitle"),
-    "From solo consultants to growing teams, we help founders get incorporated, ship websites, and automate operations anywhere."
-  );
-
-  const socialProof = resolveGlobalSetting(
-    getRawSetting("homepage_trust_stats_social_proof"),
-    "Serving founders across North America, Europe, Asia, and the Middle East"
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".stat-poster-cell", {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".stat-poster-grid",
+            start: "top 82%",
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
   );
 
   return (
-    <section className="py-16 md:py-24 relative border-t border-[rgba(239,233,222,0.08)] bg-[#161513]">
-      <div className="container px-4 md:px-6">
+    <section
+      ref={sectionRef}
+      className="py-16 md:py-24 bg-[#FFFFFF] border-b-2 border-[#0D0D0D] overflow-hidden"
+    >
+      <div className="container mx-auto px-6 max-w-7xl">
         <SectionHeader
-          badge="Global track record"
-          title="Built for founders launching worldwide"
-          subtitle={sectionSubtitle}
-          alignment="center"
+          badge="Delivery Track Record"
+          title={
+            <>
+              Measured velocity across{" "}
+              <span className="poster-highlight">every shipment.</span>
+            </>
+          }
+          subtitle="Clear benchmarks across software engineering, cloud integrations, and structured business launches."
         />
 
-        {/* Uniform 4-column metric cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
-          {stats.map((stat) => (
+        <div className="stat-poster-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-2 border-[#0D0D0D] divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-[#0D0D0D]">
+          {stats.map((item) => (
             <div
-              key={stat.label}
-              className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 flex flex-col justify-between transition-[border-color] duration-150"
+              key={item.num}
+              className={`stat-poster-cell group p-6 md:p-8 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5 ${item.surface}`}
             >
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-medium text-[#aaa398]">{stat.label}</span>
-                <stat.icon className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
-              </div>
-
               <div>
-                <div className="text-3xl md:text-4xl font-display font-medium text-[#efe9de] mb-1 tracking-tight tabular-figures">
-                  <AnimatedCounter
-                    value={stat.value}
-                    suffix={stat.suffix}
-                    decimals={stat.decimals || 0}
+                <div className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#0D0D0D] leading-none mb-2">
+                  <CountUp
+                    to={item.target}
+                    decimals={item.decimals}
+                    prefix={item.prefix}
+                    suffix={item.suffix}
+                    duration={1.6}
+                    mode="roll"
+                    easing="spring"
+                    replayOnHover
                   />
                 </div>
-                <p className="text-xs text-[#958e83]">{stat.description}</p>
+                <div className="font-display text-lg font-bold text-[#0D0D0D] tracking-tight">
+                  {item.label}
+                </div>
               </div>
+
+              <p className="text-sm text-[#4A4A48] leading-relaxed border-t-2 border-[#0D0D0D]/15 pt-4">
+                {item.description}
+              </p>
+              <div className="h-1 w-10 bg-[#E96900] transition-all duration-300 group-hover:w-full" />
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-center text-xs font-mono text-[#958e83]">{socialProof}</p>
       </div>
     </section>
   );

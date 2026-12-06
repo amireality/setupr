@@ -1,114 +1,165 @@
-import { ArrowRight, Globe, Rocket, Zap } from "lucide-react";
+import { useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { useDbBundles } from "@/hooks/useServices";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { SectionHeader } from "./ui/section-header";
-import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
+import { resolveGlobalSetting, sanitizeTextGlobal } from "@/lib/sanitizeGlobalCopy";
 
-const iconMap: Record<string, React.ElementType> = {
-  Rocket,
-  Globe,
-  Zap,
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const BUNDLE_THEMES = [
+  {
+    surface: "bg-[#FFFFFF]",
+    imageSrc: "/images/editorial/bundle-starter-desk.jpg",
+    imageAlt: "Warm linen hardcover launch folio paired with a black pen and amber glass prism",
+    badgeBg: "bg-[#F7C600]",
+  },
+  {
+    surface: "bg-[#F4F3EE]",
+    imageSrc: "/images/editorial/bundle-presence-studio.jpg",
+    imageAlt: "Translucent cobalt blue and frosted glass architectural slabs on concrete",
+    badgeBg: "bg-[#E96900]",
+  },
+  {
+    surface: "bg-[#E6EDF7]",
+    imageSrc: "/images/editorial/bundle-single-module.jpg",
+    imageAlt: "Precision sculpted Signal Orange module seated flush inside an anodized slate block",
+    badgeBg: "bg-[#FFFFFF]",
+  },
+];
+
+const getOutcomeLine = (bundleName: string) => {
+  const lower = bundleName.toLowerCase();
+  if (lower.includes("growth") || lower.includes("scale") || lower.includes("automation")) {
+    return "Built for teams scaling operations and automated workflows.";
+  }
+  if (lower.includes("presence") || lower.includes("web") || lower.includes("brand")) {
+    return "Launch production websites, domain architecture, and client routing.";
+  }
+  return "End-to-end entity charter, operational foundation, and compliance setup.";
 };
 
-const getOutcomeLine = (name: string) => {
-  if (name.includes("New Business Starter")) return "Company formed and ready to operate";
-  if (name.includes("Professional Online Presence")) return "Website live with custom business email";
-  if (name.includes("Just One Thing")) return "Pick exactly what your team needs";
-  return "Complete business setup package";
-};
-
-const RecommendedBundles = () => {
-  const { data: bundles = [], isLoading: bundlesLoading } = useDbBundles();
+export const RecommendedBundles = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { data: bundles = [], isLoading } = useDbBundles();
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
 
   const rawSubtitle = settings.find((s) => s.key === "homepage_bundles_subtitle")?.value;
-  const sectionSubtitle = resolveGlobalSetting(
+  const subtitle = resolveGlobalSetting(
     rawSubtitle,
-    "Save money with pre-configured packages combining registration, custom web development, and essential integrations."
+    "Pre-scoped setup packs combining business formation, web engineering, and connected tools with transparent region-aware pricing."
   );
 
-  if (bundlesLoading) {
-    return (
-      <section className="py-16 md:py-24 relative bg-[#161513] border-t border-[rgba(239,233,222,0.08)]">
-        <div className="container px-4 md:px-6 text-center text-sm text-[#958e83]">
-          Loading solution bundles...
-        </div>
-      </section>
-    );
-  }
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".bundle-poster-card", {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".bundle-poster-grid",
+            start: "top 82%",
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: sectionRef, dependencies: [bundles.length] }
+  );
 
-  if (bundles.length === 0) {
-    return null;
-  }
+  const visibleBundles = bundles.slice(0, 3);
 
   return (
-    <section className="py-16 md:py-24 relative border-t border-[rgba(239,233,222,0.08)] bg-[#161513]">
-      <div className="container px-4 md:px-6">
+    <section
+      ref={sectionRef}
+      className="py-16 md:py-24 bg-[#FFFFFF] border-b-2 border-[#0D0D0D] overflow-hidden"
+    >
+      <div className="container mx-auto px-6 max-w-7xl">
         <SectionHeader
-          badge="Curated packages"
-          title="Popular setup bundles"
-          subtitle={sectionSubtitle}
-          alignment="center"
+          badge="Recommended Bundles"
+          title={
+            <>
+              Pre-scoped systems for{" "}
+              <span className="poster-highlight">faster launch.</span>
+            </>
+          }
+          subtitle={subtitle}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {bundles.map((bundle, index) => {
-            const Icon = iconMap[bundle.icon] || Rocket;
-            const cleanNote = resolveGlobalSetting(
-              bundle.govt_fee_note,
-              "Official registry & domain fees billed transparently at actuals"
-            );
-            const cleanWhoItsFor = resolveGlobalSetting(bundle.who_its_for, bundle.who_its_for);
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((slot) => (
+              <div
+                key={slot}
+                className="h-80 border-2 border-[#0D0D0D] bg-[#F4F3EE] animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="bundle-poster-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+            {visibleBundles.map((bundle, idx) => {
+              const theme = BUNDLE_THEMES[idx % BUNDLE_THEMES.length];
+              const cleanName = sanitizeTextGlobal(bundle.bundle_name);
+              const cleanWho = sanitizeTextGlobal(bundle.who_its_for || getOutcomeLine(cleanName));
+              const deliverableCount = Array.isArray(bundle.included_service_ids)
+                ? bundle.included_service_ids.length
+                : 0;
 
-            return (
-              <div key={bundle.bundle_id}>
+              return (
                 <Link
+                  key={bundle.bundle_id}
                   to={`/services?bundle=${bundle.bundle_id}`}
-                  className="group rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.18)] p-6 flex flex-col justify-between h-full transition-[border-color] duration-150"
+                  className={`bundle-poster-card group border-2 border-[#0D0D0D] ${theme.surface} flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[6px_6px_0_#0D0D0D]`}
                 >
                   <div>
-                    <div className="rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] p-4 mb-5 min-h-[76px] flex flex-col justify-center">
-                      <span className="font-display text-sm font-medium text-[#efe9de] leading-snug">
-                        {getOutcomeLine(bundle.bundle_name)}
+                    <div className="h-44 overflow-hidden border-b-2 border-[#0D0D0D] relative">
+                      <img
+                        src={theme.imageSrc}
+                        alt={theme.imageAlt}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        loading="eager"
+                      />
+                      <span
+                        className={`absolute top-3 right-3 border-2 border-[#0D0D0D] ${theme.badgeBg} px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0D0D0D]`}
+                      >
+                        {deliverableCount > 0 ? `${deliverableCount} deliverables` : "Turnkey Pack"}
                       </span>
                     </div>
 
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#262421] border border-[rgba(239,233,222,0.08)] text-[#f08243]">
-                        <Icon className="w-4 h-4 stroke-[1.5]" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-display text-base font-medium text-[#efe9de]">
-                          {bundle.bundle_name}
-                        </h3>
-                        <p className="text-xs text-[#aaa398] mt-1 leading-relaxed">
-                          {cleanWhoItsFor}
-                        </p>
-                      </div>
-                    </div>
+                    <div className="p-6 space-y-3">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D0D0D] leading-snug tracking-tight">
+                        {cleanName}
+                      </h3>
 
-                    <p className="text-xs text-[#958e83] min-h-[32px] leading-relaxed">
-                      {cleanNote}
-                    </p>
+                      <p className="text-sm text-[#4A4A48] leading-relaxed">
+                        {cleanWho}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-[rgba(239,233,222,0.08)]">
-                    <span className="text-xs text-[#958e83] font-mono tabular-figures">
-                      {bundle.included_service_ids.length > 0
-                        ? `${bundle.included_service_ids.length} included`
-                        : "Custom scope"}
+                  <div className="px-6 py-4 border-t-2 border-[#0D0D0D] bg-[#FFFFFF] flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-[#4A4A48]">
+                      Region-aware scope
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[#f08243] text-xs font-medium">
-                      <span>Configure</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0D0D0D] group-hover:text-[#E96900]">
+                      Configure <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -43,7 +43,7 @@ const Refund = () => {
         <link rel="canonical" href="https://setupr.com/refund" />
       </Helmet>
       <Navbar />
-      <main className="pt-24 pb-16">
+      <main className="pt-32 md:pt-36 pb-16">
         <div className="container px-4 md:px-6 max-w-4xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">Refund Policy</h1>
           <p className="text-muted-foreground mb-8">
@@ -55,7 +55,7 @@ const Refund = () => {
               <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           ) : (
-            <div className="prose prose-invert max-w-none">
+            <div className="prose max-w-none">
               {renderMarkdown(content)}
             </div>
           )}

@@ -12,6 +12,7 @@ import BlogThumbnail from "@/components/blog/BlogThumbnail";
 import { AnimatedGridBackground } from "@/components/ui/animated-grid-background";
 import { useBlogPosts, useBlogCategories } from "@/hooks/useBlogPosts";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
+import { resolveGlobalSetting, sanitizeTextGlobal } from "@/lib/sanitizeGlobalCopy";
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -37,9 +38,9 @@ const Blog = () => {
   const { data: categories = [], isLoading: categoriesLoading } = useBlogCategories();
   const { data: contentSettings = [] } = useSiteSettingsByCategory("content");
   
-  const blogBadge = contentSettings.find(s => s.key === "blog_page_badge")?.value || "BUSINESS GUIDES & RESOURCES";
-  const blogTitle = contentSettings.find(s => s.key === "blog_page_title")?.value || "How to register and grow your business globally";
-  const blogSubtitle = contentSettings.find(s => s.key === "blog_page_subtitle")?.value || "Expert guides on company registration, compliance, and building credibility. Written for freelancers, consultants, and startup founders.";
+  const blogBadge = sanitizeTextGlobal(resolveGlobalSetting(contentSettings.find(s => s.key === "blog_page_badge")?.value, "BUSINESS GUIDES & RESOURCES"));
+  const blogTitle = sanitizeTextGlobal(resolveGlobalSetting(contentSettings.find(s => s.key === "blog_page_title")?.value, "How to build and grow your business globally"));
+  const blogSubtitle = sanitizeTextGlobal(resolveGlobalSetting(contentSettings.find(s => s.key === "blog_page_subtitle")?.value, "Expert guides on company formation, compliance, web systems, and startup infrastructure for founders worldwide."));
   
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,13 +92,13 @@ const Blog = () => {
       </Helmet>
       <AnimatedGridBackground />
       <Navbar />
-      <main className="pt-24 pb-16 relative z-10">
+      <main className="pt-32 md:pt-36 pb-16 relative z-10">
         <div className="container px-4 md:px-6">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="text-center mb-12"
           >
             <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-xs font-medium tracking-wide text-primary bg-primary/10 rounded-full border border-primary/20">
@@ -114,9 +115,9 @@ const Blog = () => {
 
           {/* Search & Filter */}
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ delay: 0.1, duration: 0.5 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.45 }}
             className="flex flex-col md:flex-row gap-4 mb-10"
           >
             {/* Search */}
@@ -137,7 +138,6 @@ const Blog = () => {
                 variant={selectedCategory === null ? "default" : "outline"}
                 size="sm"
                 onClick={() => setSelectedCategory(null)}
-                className={selectedCategory === null ? "shadow-[0_0_20px_-5px_hsl(24_95%_53%/0.4)]" : ""}
               >
                 All
               </Button>
@@ -147,7 +147,6 @@ const Blog = () => {
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(category)}
-                  className={selectedCategory === category ? "shadow-[0_0_20px_-5px_hsl(24_95%_53%/0.4)]" : ""}
                 >
                   {category}
                 </Button>
@@ -165,27 +164,19 @@ const Blog = () => {
               {/* Featured Post */}
               {featuredPost && (
                 <motion.div
-                  initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15, duration: 0.45 }}
                   className="mb-12"
                 >
                   <Link
                     to={`/blog/${featuredPost.slug}`}
-                    className="group block rounded-2xl overflow-hidden relative"
+                    className="group block rounded-3xl overflow-hidden"
                   >
-                    {/* Gradient border effect on hover */}
-                    <div 
-                      className="absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{
-                        background: "linear-gradient(135deg, hsl(24 95% 53% / 0.5) 0%, transparent 40%, transparent 60%, hsl(30 100% 50% / 0.3) 100%)",
-                      }}
-                    />
-                    
-                    <div className="relative glass-card rounded-2xl overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_60px_-12px_hsl(24_95%_53%/0.3)] group-hover:border-primary/30">
+                    <div className="bg-[#FFFFFF] border-2 border-[#252A30] rounded-3xl overflow-hidden transition-transform duration-200 group-hover:-translate-y-0.5">
                       <div className="grid md:grid-cols-2 gap-0">
                         {/* Featured Image or Thumbnail */}
-                        <div className="relative aspect-video md:aspect-auto min-h-[200px] sm:min-h-[250px] overflow-hidden">
+                        <div className="relative aspect-video md:aspect-auto min-h-[200px] sm:min-h-[250px] overflow-hidden bg-[#E9DDC9]">
                           {featuredPost.featured_image_url ? (
                             <img
                               src={featuredPost.featured_image_url}
@@ -195,30 +186,27 @@ const Blog = () => {
                               onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                             />
                           ) : (
-                            <BlogThumbnail category={featuredPost.category} className="w-full h-full" />
+                            <BlogThumbnail
+                              category={featuredPost.category}
+                              slug={featuredPost.slug}
+                              index={0}
+                              className="w-full h-full"
+                            />
                           )}
-                          <div
-                            aria-hidden
-                            className="pointer-events-none absolute inset-0"
-                            style={{
-                              background:
-                                "radial-gradient(ellipse at center, transparent 45%, hsl(var(--background) / 0.7) 80%, hsl(var(--background)) 100%)",
-                            }}
-                          />
                         </div>
 
                         {/* Content */}
-                        <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-center">
-                          <span className="inline-block w-fit px-3 py-1 text-xs font-medium text-primary bg-primary/10 rounded-full border border-primary/30 mb-3 sm:mb-4">
+                        <div className="p-6 sm:p-8 flex flex-col justify-center">
+                          <span className="inline-block w-fit px-3 py-1 text-xs font-semibold text-[#252A30] bg-[#A9CDE0] rounded-full border border-[#252A30] mb-3 sm:mb-4">
                             {featuredPost.category}
                           </span>
-                          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-foreground mb-2 sm:mb-3 group-hover:text-primary transition-colors">
+                          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-[#252A30] mb-2 sm:mb-3 group-hover:text-[#B84E00] transition-colors">
                             {featuredPost.title}
                           </h2>
-                          <p className="text-muted-foreground mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3 text-sm sm:text-base">
+                          <p className="text-[#252A30]/75 mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3 text-sm sm:text-base">
                             {featuredPost.excerpt}
                           </p>
-                          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground/60">
+                          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[#252A30]/65 font-medium">
                             <span>{featuredPost.author_name}</span>
                             <span>•</span>
                             <span>{featuredPost.read_time_minutes} min read</span>
@@ -301,27 +289,20 @@ const Blog = () => {
 
           {/* CTA Section */}
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-16 text-center relative"
+            transition={{ duration: 0.45 }}
+            className="mt-16 text-center"
           >
-            {/* Gradient border */}
-            <div 
-              className="absolute -inset-[1px] rounded-2xl"
-              style={{
-                background: "linear-gradient(135deg, hsl(24 95% 53% / 0.3) 0%, transparent 40%, transparent 60%, hsl(30 100% 50% / 0.2) 100%)",
-              }}
-            />
-            <div className="relative glass-card rounded-2xl p-8 md:p-12">
-              <h2 className="text-2xl md:text-3xl font-bold font-display mb-4">
+            <div className="bg-[#E9DDC9] border-2 border-[#252A30] rounded-3xl p-8 md:p-12">
+              <h2 className="text-2xl md:text-3xl font-bold font-display text-[#252A30] mb-4">
                 Ready to build and scale your business?
               </h2>
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+              <p className="text-[#252A30]/75 mb-6 max-w-xl mx-auto">
                 Setupr provides open-source AI tools, custom web engineering, feature integrations, and global company setup for modern founders.
               </p>
-              <Button asChild size="lg" className="shadow-[0_0_30px_-8px_hsl(24_95%_53%/0.5)]">
+              <Button asChild variant="hero" size="lg">
                 <Link to="/services">Explore Services</Link>
               </Button>
             </div>

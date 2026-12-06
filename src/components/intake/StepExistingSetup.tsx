@@ -10,7 +10,7 @@ interface StepExistingSetupProps {
 
 const options = [
   { id: "registered", label: "Registered business", icon: Building2 },
-  { id: "gst", label: "GST", icon: FileText },
+  { id: "gst", label: "Tax / VAT Registration", icon: FileText },
   { id: "website", label: "Website", icon: Globe },
   { id: "email", label: "Business email", icon: Mail },
   { id: "none", label: "None of the above", icon: XCircle },

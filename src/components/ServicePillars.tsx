@@ -8,11 +8,10 @@ const iconOrder = ["FileText", "Globe", "Shield", "Layers"];
 
 const Skeleton = ({ label, sublabel }: { variant: string; label: string; sublabel: string }) => {
   return (
-    <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-white/[0.02] border border-white/[0.06] relative overflow-hidden items-center justify-center p-4 text-center">
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.03]" />
+    <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-[#F7F3EA] border border-[#252A30]/15 relative overflow-hidden items-center justify-center p-4 text-center">
       <div className="relative z-10 flex flex-col items-center">
-        <span className="text-2xl md:text-3xl font-bold font-display text-primary tracking-tight">{label}</span>
-        <span className="text-xs text-muted-foreground mt-1 font-mono uppercase tracking-wider">{sublabel}</span>
+        <span className="text-2xl md:text-3xl font-bold font-display text-[#B84E00] tracking-tight">{label}</span>
+        <span className="text-xs text-[#252A30]/70 mt-1 font-mono uppercase tracking-wider">{sublabel}</span>
       </div>
     </div>
   );
@@ -21,7 +20,7 @@ const Skeleton = ({ label, sublabel }: { variant: string; label: string; sublabe
 const FeatureChips = ({ features }: { features: string[] }) => (
   <div className="flex flex-wrap gap-2 mt-3">
     {features.map((feature, idx) => (
-      <span key={idx} className="px-2.5 py-1 text-xs font-medium text-zinc-300 bg-white/[0.04] rounded-lg border border-white/[0.08]">
+      <span key={idx} className="px-2.5 py-1 text-xs font-medium text-[#252A30] bg-[#E9DDC9] rounded-lg border border-[#252A30]/15">
         {feature}
       </span>
     ))}
@@ -40,7 +39,7 @@ interface PillarData {
 const defaultPillars: PillarData[] = [
   { title: "Business formation", description: "Get your business registered with the right legal structure. We handle incorporation end-to-end including filings, legal documents, and tax registration.", features: ["Company Formation", "Tax IDs", "Legal Documentation", "Bank Readiness"], variant: "formation", statLabel: "7-15 Days", statSublabel: "Typical turnaround" },
   { title: "Digital presence", description: "Your professional website, custom domain, and business email, all engineered and ready. Modern responsive design with high-performance hosting.", features: ["Web Development", "Custom Domain", "Business Email", "Fast Hosting"], variant: "digital", statLabel: "24-48 Hrs", statSublabel: "Rapid deployment" },
-  { title: "AI & Automations", description: "Scale operations without headcount. Custom AI agents, workflow automations, and WhatsApp / CRM pipelines engineered for your workflow.", features: ["AI Agents", "Workflow Automations", "CRM Sync", "WhatsApp Bots"], variant: "compliance", statLabel: "10x", statSublabel: "Efficiency boost" },
+  { title: "AI & Automations", description: "Scale operations without headcount. Custom AI agents, workflow automations, and Messaging / CRM pipelines engineered for your workflow.", features: ["AI Agents", "Workflow Automations", "CRM Sync", "Messaging Bots"], variant: "compliance", statLabel: "10x", statSublabel: "Efficiency boost" },
   { title: "Ongoing support", description: "We stay available for updates, infrastructure scaling, and technical guidance. One dedicated team for both code and business operations.", features: ["Dedicated Support", "Tech Maintenance", "Annual Filings"], variant: "support", statLabel: "365 Days", statSublabel: "Year-round partnership" },
 ];
 

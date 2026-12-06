@@ -239,12 +239,12 @@ const Career = () => {
             transition={{ duration: 0.6 }}
             className="text-center max-w-3xl mx-auto mb-12 md:mb-16"
           >
-            <p className="text-xs font-medium text-[#f08243] mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B84E00] mb-4">
               {badgeText}
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-[#efe9de] mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#252A30] mb-6">
               Setupr{" "}
-              <span className="text-[#f08243]">
+              <span className="text-[#E96900]">
                 {fellowshipTitle}
               </span>
             </h1>
@@ -310,7 +310,7 @@ const Career = () => {
                 exit={{ opacity: 0, y: -20 }}
                 className="max-w-3xl mx-auto"
               >
-                <div className="bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] rounded-2xl p-6 md:p-10">
+                <div className="bg-[#FFFFFF] border-2 border-[#252A30] rounded-3xl p-6 md:p-10">
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
                       {/* Section 1: Basic Information */}
@@ -367,11 +367,11 @@ const Career = () => {
                             name="phone"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel>Phone / WhatsApp Number *</FormLabel>
+                                <FormLabel>Phone / Messaging Number *</FormLabel>
                                 <FormControl>
                                   <Input
                                     type="tel"
-                                    placeholder="+91 XXXXX XXXXX"
+                                    placeholder="+1 (555) 010-2030"
                                     className="bg-secondary/50 border-border/30 rounded-xl"
                                     {...field}
                                   />

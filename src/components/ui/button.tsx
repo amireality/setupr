@@ -5,28 +5,30 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-[background-color,color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-[background-color,color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#df611b] active:scale-[0.98]",
+          "bg-[#E96900] text-[#0D0D0D] border-2 border-[#0D0D0D] hover:bg-[#D45F00] active:translate-y-0.5",
+        ink:
+          "bg-[#0D0D0D] text-[#F4F3EE] border-2 border-[#0D0D0D] hover:bg-[#222222] active:translate-y-0.5",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.98]",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:translate-y-0.5",
         outline:
-          "border border-[rgba(239,233,222,0.12)] bg-[#262421] text-foreground hover:bg-[#2e2b27] hover:border-[rgba(239,233,222,0.2)] active:scale-[0.98]",
+          "border-2 border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#E8E5DC] active:translate-y-0.5",
         secondary:
-          "bg-secondary text-secondary-foreground border border-[rgba(239,233,222,0.08)] hover:bg-[#2e2b27] active:scale-[0.98]",
+          "bg-[#E8E5DC] text-[#0D0D0D] border-2 border-[#0D0D0D]/25 hover:border-[#0D0D0D] active:translate-y-0.5",
         ghost:
-          "text-[#aaa398] hover:bg-secondary hover:text-foreground",
+          "text-[#4A4A48] hover:bg-[#E8E5DC] hover:text-[#0D0D0D]",
         link:
-          "text-[#f08243] underline-offset-4 hover:underline",
+          "text-[#B34D00] underline-offset-4 hover:underline",
         hero:
-          "bg-primary text-primary-foreground font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-[#df611b] active:scale-[0.98]",
+          "bg-[#E96900] text-[#0D0D0D] font-bold border-2 border-[#0D0D0D] hover:bg-[#FF7700] shadow-[3px_3px_0_#0D0D0D] hover:shadow-[1px_1px_0_#0D0D0D] hover:translate-x-[2px] hover:translate-y-[2px]",
         heroOutline:
-          "border border-[rgba(239,233,222,0.14)] bg-[#262421] text-foreground hover:bg-[#2e2b27] active:scale-[0.98]",
+          "border-2 border-[#0D0D0D] bg-[#FFFFFF] text-[#0D0D0D] hover:bg-[#E8E5DC] active:translate-y-0.5",
         glass:
-          "bg-[#1c1a18] border border-[rgba(239,233,222,0.1)] text-foreground hover:bg-[#262421]",
+          "bg-[#FFFFFF] border-2 border-[#0D0D0D]/20 text-[#0D0D0D] hover:border-[#0D0D0D]",
       },
       size: {
         default: "h-10 px-5 py-2",

@@ -210,10 +210,10 @@ export const renderMarkdown = (content: string): JSX.Element[] => {
           key={elements.length}
           className={`${
             listType === "ul" ? "list-disc" : "list-decimal"
-          } list-inside space-y-2 my-4 text-muted-foreground`}
+          } list-outside pl-6 space-y-2.5 my-5 text-[#252A30]/85 text-base leading-relaxed`}
         >
           {currentList.map((item, i) => (
-            <li key={i}>{parseInlineMarkdown(item)}</li>
+            <li key={i} className="pl-1">{parseInlineMarkdown(item)}</li>
           ))}
         </ListTag>
       );
@@ -256,14 +256,14 @@ export const renderMarkdown = (content: string): JSX.Element[] => {
     if (trimmedLine.startsWith("### ")) {
       flushList();
       elements.push(
-        <h3 key={index} className="text-xl font-semibold font-display mt-6 mb-3">
+        <h3 key={index} className="text-xl font-bold font-display text-[#0D0D0D] mt-8 mb-3 tracking-tight">
           {parseInlineMarkdown(trimmedLine.replace("### ", ""))}
         </h3>
       );
     } else if (trimmedLine.startsWith("## ")) {
       flushList();
       elements.push(
-        <h2 key={index} className="text-2xl font-bold font-display mt-8 mb-4">
+        <h2 key={index} className="text-2xl sm:text-3xl font-bold font-display text-[#0D0D0D] mt-10 mb-4 pb-2 border-b-2 border-[#0D0D0D]/15 tracking-tight">
           {parseInlineMarkdown(trimmedLine.replace("## ", ""))}
         </h2>
       );
@@ -286,7 +286,7 @@ export const renderMarkdown = (content: string): JSX.Element[] => {
       elements.push(
         <blockquote
           key={index}
-          className="border-l-4 border-primary/50 pl-4 my-6 italic text-muted-foreground bg-primary/5 py-3 pr-4 rounded-r-lg"
+          className="border-l-4 border-[#E96900] pl-5 my-6 font-medium text-[#0D0D0D] bg-[#F7C600]/20 py-4 pr-5"
         >
           {parseInlineMarkdown(trimmedLine.replace("> ", ""))}
         </blockquote>
@@ -325,7 +325,7 @@ export const renderMarkdown = (content: string): JSX.Element[] => {
     else {
       flushList();
       elements.push(
-        <p key={index} className="text-muted-foreground leading-relaxed my-4">
+        <p key={index} className="text-[#252A30]/85 text-base sm:text-[17px] leading-[1.75] my-4">
           {parseInlineMarkdown(trimmedLine)}
         </p>
       );

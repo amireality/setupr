@@ -20,8 +20,8 @@ async function generateSitemap() {
   // Static routes
   const staticRoutes = [
     '', '/lab', '/labs', '/services', '/about', '/blog', '/contact', '/intake', 
-    '/career', '/team', '/guides', '/guides/starting-business-india', 
-    '/guides/business-types', '/store', '/store/products', '/apply-loan',
+    '/career', '/team', '/guides', '/guides/starting-a-business', 
+    '/guides/business-types',
     '/terms', '/privacy', '/refund'
   ];
 
@@ -31,12 +31,10 @@ async function generateSitemap() {
   const [
     { data: services },
     { data: blogs },
-    { data: products },
     { data: authors }
   ] = await Promise.all([
     supabase.from('services').select('service_id'),
     supabase.from('blog_posts').select('slug, updated_at, published_at').eq('is_published', true),
-    supabase.from('store_products').select('slug, updated_at').eq('is_active', true),
     supabase.from('authors').select('slug').eq('is_active', true)
   ]);
 
@@ -66,15 +64,6 @@ async function generateSitemap() {
     blogs.forEach(b => {
       const bDate = (b.updated_at || b.published_at || today).split('T')[0];
       addUrl(`/blog/${b.slug}`, '0.7', 'weekly', bDate);
-    });
-  }
-
-  // Add store products
-  if (products) {
-    console.log(`Adding ${products.length} store products to sitemap`);
-    products.forEach(p => {
-      const pDate = (p.updated_at || today).split('T')[0];
-      addUrl(`/store/products/${p.slug}`, '0.8', 'weekly', pDate);
     });
   }
 

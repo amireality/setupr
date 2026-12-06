@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShoppingBag } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useNavigate } from "react-router-dom";
 import type { DbService } from "@/hooks/useServices";
 
 interface ServicesCTAProps {
@@ -36,22 +35,17 @@ const ServicesCTA = ({ selectedServices }: ServicesCTAProps) => {
         className="fixed bottom-0 left-0 right-0 z-40 p-4 pointer-events-none"
       >
         <div className="container max-w-2xl mx-auto pointer-events-auto">
-          <div
-            className={cn(
-              "floating-island rounded-2xl px-6 py-4 flex items-center justify-between gap-4",
-              selectedCount > 0 && "active"
-            )}
-          >
+          <div className="rounded-2xl border-2 border-[#252A30] bg-[#FFFFFF] px-6 py-4 flex items-center justify-between gap-4 shadow-[0_8px_24px_rgba(37,42,48,0.16)]">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#262421] border border-[rgba(239,233,222,0.08)] flex items-center justify-center flex-shrink-0">
-                <ShoppingBag className="w-4 h-4 stroke-[1.5] text-[#f08243]" />
+              <div className="w-10 h-10 rounded-xl bg-[#E9DDC9] border border-[#252A30]/15 flex items-center justify-center flex-shrink-0">
+                <ShoppingBag className="w-4 h-4 stroke-[2] text-[#E96900]" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium text-[#efe9de] tabular-figures">
-                  {selectedCount} service{selectedCount !== 1 ? "s" : ""} selected
+                <p className="text-sm font-semibold text-[#252A30] tabular-figures">
+                  {selectedCount} solution{selectedCount !== 1 ? "s" : ""} selected
                 </p>
-                <p className="text-xs text-[#958e83] truncate">
-                  Scoped transparent quote shared on your discovery call
+                <p className="text-xs text-[#565C64] truncate">
+                  Region-aware transparent scope shared after discovery call
                 </p>
               </div>
             </div>

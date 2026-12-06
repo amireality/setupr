@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import { EcosystemSection } from "@/components/EcosystemSection";
 import TrustStats from "@/components/TrustStats";
+import DotCloudTransition from "@/components/DotCloudTransition";
 import { InteractiveTechShowcase } from "@/components/visual/InteractiveTechShowcase";
 import GoalCards from "@/components/GoalCards";
 import RecommendedBundles from "@/components/RecommendedBundles";
@@ -10,6 +11,7 @@ import StorePromo from "@/components/StorePromo";
 import CollapsibleServices from "@/components/CollapsibleServices";
 import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
+import ClaritySequence from "@/components/ClaritySequence";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import LoansSection from "@/components/LoansSection";
@@ -33,6 +35,7 @@ const Index = () => {
       <main className="relative z-10">
         <HeroSection />
         <TrustStats />
+        <DotCloudTransition />
         <InteractiveTechShowcase />
         <EcosystemSection />
         <GoalCards />
@@ -43,6 +46,7 @@ const Index = () => {
         <HowItWorks />
         {/* <LoansSection /> */}
         <Testimonials />
+        <ClaritySequence />
         <FAQ />
         <FinalCTA />
       </main>

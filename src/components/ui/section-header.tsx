@@ -8,59 +8,65 @@ interface SectionHeaderProps {
   title: ReactNode;
   subtitle?: ReactNode;
   alignment?: "center" | "left";
+  inverted?: boolean;
   className?: string;
 }
 
 export const SectionHeader = ({
   badge,
-  badge2,
   title,
   subtitle,
-  alignment = "center",
+  alignment = "left",
+  inverted = false,
   className,
 }: SectionHeaderProps) => {
+  const pillClasses = inverted
+    ? "bg-[#191918] text-[#F4F3EE] border-[#F4F3EE]/25"
+    : "bg-[#FFFFFF] text-[#0D0D0D] border-[#0D0D0D]";
+  const titleColor = inverted ? "text-[#FFFFFF]" : "text-[#0D0D0D]";
+  const subtitleColor = inverted ? "text-[#F4F3EE]/80" : "text-[#4A4A48]";
+
   return (
     <div
       className={cn(
-        "flex flex-col pb-10 md:pb-12",
-        alignment === "center"
-          ? "items-center text-center mx-auto max-w-2xl"
-          : "items-start text-left max-w-2xl",
+        "flex flex-col pb-10 md:pb-12 w-full",
+        alignment === "center" ? "items-center text-center" : "items-start text-left",
         className
       )}
     >
-      {(badge || badge2) && (
+      {badge && (
         <div
           className={cn(
-            "flex flex-wrap items-center gap-2 mb-3",
-            alignment === "center" ? "justify-center" : "justify-start"
+            "inline-flex items-center gap-2 border-2 px-3 py-1 mb-5 text-xs font-semibold uppercase tracking-[0.06em]",
+            pillClasses
           )}
         >
-          {badge && (
-            <span className="text-xs font-mono text-[#958e83] tracking-[0.02em]">
-              {badge}
-            </span>
-          )}
-          {badge && badge2 && (
-            <span className="text-xs text-[#8a847a]" aria-hidden="true">
-              /
-            </span>
-          )}
-          {badge2 && (
-            <span className="text-xs font-mono text-[#aaa398]">
-              {badge2}
-            </span>
-          )}
+          <span className="h-2 w-2 bg-[#E96900] shrink-0" />
+          <span>{badge}</span>
         </div>
       )}
-      <h2 className="text-3xl md:text-4xl font-display font-medium text-[#efe9de] leading-[1.15] tracking-[-0.02em] mb-4 text-balance">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="text-[#aaa398] text-sm md:text-base leading-relaxed text-balance">
-          {subtitle}
-        </p>
-      )}
+
+      <div className={cn(alignment === "center" ? "max-w-3xl mx-auto" : "max-w-3xl")}>
+        <h2
+          className={cn(
+            "text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-[1.06] tracking-[-0.03em] mb-4 text-balance",
+            titleColor
+          )}
+        >
+          {title}
+        </h2>
+        {subtitle && (
+          <p
+            className={cn(
+              "text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl",
+              alignment === "center" ? "mx-auto" : "",
+              subtitleColor
+            )}
+          >
+            {subtitle}
+          </p>
+        )}
+      </div>
     </div>
   );
 };

@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { DbService, DbCategory } from "@/hooks/useServices";
-import { formatPrice } from "@/hooks/useServices";
+import { toGlobalCategory, toGlobalService } from "@/lib/sanitizeGlobalCopy";
 import { cn } from "@/lib/utils";
 
 interface CompareModalProps {
@@ -30,22 +30,25 @@ const CompareModal = ({
     .filter(Boolean) as DbService[];
 
   const getCategoryName = (categoryId: string) => {
-    return categories.find((c) => c.category_id === categoryId)?.title || categoryId;
+    const found = categories.find((c) => c.category_id === categoryId);
+    return found ? toGlobalCategory(found).title : categoryId;
   };
 
   const attributes = [
     { key: "category", label: "Category", render: (s: DbService) => getCategoryName(s.category) },
-    { key: "sub_category", label: "Sub-category", render: (s: DbService) => s.sub_category },
-    { key: "setupr_fee_inr", label: "Setupr Fee", render: (s: DbService) => (
-      <div>
-        From ₹{formatPrice(s.setupr_fee_inr)}
-        <div className="text-[10px] text-muted-foreground mt-0.5">Final quote shared after a quick call</div>
-      </div>
-    ) },
-    { key: "govt_or_third_party_fee", label: "Govt/Other Fees", render: (s: DbService) => s.govt_or_third_party_fee === "0" ? "Nil" : s.govt_or_third_party_fee },
-    { key: "delivery_type", label: "Delivery", render: (s: DbService) => s.delivery_type === "done-for-you" ? "Done for you" : "Coordination" },
-    { key: "who_its_for", label: "Best for", render: (s: DbService) => s.who_its_for },
-    { key: "description_short", label: "Description", render: (s: DbService) => s.description_short },
+    { key: "delivery_type", label: "Delivery", render: (s: DbService) => s.delivery_type === "done-for-you" ? "Done for you" : "Guided coordination" },
+    {
+      key: "pricing",
+      label: "Pricing",
+      render: () => (
+        <div>
+          Transparent custom quote
+          <div className="text-[11px] text-[#565C64] mt-0.5">Region-aware quote shared on kickoff call</div>
+        </div>
+      ),
+    },
+    { key: "who_its_for", label: "Best for", render: (s: DbService) => toGlobalService(s).who_its_for },
+    { key: "description_short", label: "Description", render: (s: DbService) => toGlobalService(s).description_short },
   ];
 
   return (
@@ -62,21 +65,24 @@ const CompareModal = ({
                 <th className="text-left p-4 text-sm font-medium text-muted-foreground w-40">
                   Feature
                 </th>
-                {servicesToCompare.map((service) => (
+                {servicesToCompare.map((service) => {
+                  const globalSvc = toGlobalService(service);
+                  return (
                   <th
                     key={service.service_id}
                     className="text-left p-4 min-w-[200px]"
                   >
                     <div className="space-y-1">
-                      <h3 className="font-display font-semibold text-foreground">
-                        {service.service_name}
+                      <h3 className="font-display font-semibold text-[#252A30]">
+                        {globalSvc.service_name}
                       </h3>
-                      <p className="text-xs text-muted-foreground font-normal">
-                        {service.description_short}
+                      <p className="text-xs text-[#565C64] font-normal">
+                        {globalSvc.description_short}
                       </p>
                     </div>
                   </th>
-                ))}
+                  );
+                })}
               </tr>
             </thead>
             <tbody>

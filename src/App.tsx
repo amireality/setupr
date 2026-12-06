@@ -32,14 +32,6 @@ const TeamPage = lazy(() => import("./pages/TeamPage"));
 const GuidesIndex = lazy(() => import("./pages/guides/GuidesIndex"));
 const StartingBusinessGuide = lazy(() => import("./pages/guides/StartingBusinessGuide"));
 const BusinessTypesGuide = lazy(() => import("./pages/guides/BusinessTypesGuide"));
-const StoreLanding = lazy(() => import("./pages/store/StoreLanding"));
-const StoreProducts = lazy(() => import("./pages/store/StoreProducts"));
-const StoreProductDetail = lazy(() => import("./pages/store/StoreProductDetail"));
-const StoreLogin = lazy(() => import("./pages/store/StoreLogin"));
-const StoreSignup = lazy(() => import("./pages/store/StoreSignup"));
-const StoreDashboard = lazy(() => import("./pages/store/StoreDashboard"));
-const StoreCheckout = lazy(() => import("./pages/store/StoreCheckout"));
-const ApplyLoan = lazy(() => import("./pages/ApplyLoan"));
 const Lab = lazy(() => import("./pages/Lab"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
@@ -108,16 +100,9 @@ const AnimatedRoutes = () => {
           <Route path="/team" element={<TeamPage />} />
           <Route path="/team/:authorSlug" element={<AuthorPage />} />
           <Route path="/guides" element={<GuidesIndex />} />
+          <Route path="/guides/starting-a-business" element={<StartingBusinessGuide />} />
           <Route path="/guides/starting-business-india" element={<StartingBusinessGuide />} />
           <Route path="/guides/business-types" element={<BusinessTypesGuide />} />
-          <Route path="/store" element={<StoreLanding />} />
-          <Route path="/store/products" element={<StoreProducts />} />
-          <Route path="/store/products/:slug" element={<StoreProductDetail />} />
-          <Route path="/store/login" element={<StoreLogin />} />
-          <Route path="/store/signup" element={<StoreSignup />} />
-          <Route path="/store/dashboard" element={<StoreDashboard />} />
-          <Route path="/store/checkout" element={<StoreCheckout />} />
-          <Route path="/apply-loan" element={<ApplyLoan />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/install" element={<Install />} />

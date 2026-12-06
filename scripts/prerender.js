@@ -50,6 +50,24 @@ const stripMarkdown = (s = '') =>
     .replace(/\s+/g, ' ')
     .trim();
 
+const globalizeText = (s = '') =>
+  String(s)
+    .replace(/\bPrivate Limited Company\b/gi, 'Business Entity Formation')
+    .replace(/\bPvt\.?\s*Ltd\.?\b/gi, 'Business Entity')
+    .replace(/\bLLP Registration\b/gi, 'Business Structure Selection')
+    .replace(/\bOne Person Company\b/gi, 'Solo Founder Entity')
+    .replace(/\bGST Registration\b/gi, 'Tax Registration & Compliance')
+    .replace(/\bGST Filing\b/gi, 'Ongoing Tax Filing')
+    .replace(/\bGST\b/g, 'Tax & VAT')
+    .replace(/\bMSME\s*\/?\s*Udyam Registration\b/gi, 'Business Certification & Government Programs')
+    .replace(/\bMSME Registration\b/gi, 'Business Certification & Government Programs')
+    .replace(/\bPAN\s*(?:&|and|\/)?\s*TAN\b/gi, 'Business Tax Identification')
+    .replace(/\bMCA Compliance\b/gi, 'Corporate Compliance')
+    .replace(/\bMCA\b/g, 'Corporate Registry')
+    .replace(/\bin India\b/gi, 'worldwide')
+    .replace(/\bIndian\b/gi, 'global')
+    .replace(/\bIndia\b/gi, 'globally');
+
 const clamp = (s, n) => {
   const t = (s || '').trim();
   if (t.length <= n) return t;
@@ -118,10 +136,10 @@ function buildHtml({ pathname, title, description, ogType = 'website', bodyIntro
   // this on mount, so it never shows for real users, only for crawlers
   // that read raw HTML (Googlebot, Bing, LinkedIn preview, etc.).
   const introHtml = `
-      <main style="max-width:780px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,sans-serif;color:#fff;background:#000;">
+      <main style="max-width:780px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,sans-serif;color:#252A30;background:#F7F3EA;">
         <h1>${safeTitle}</h1>
         <p>${escapeHtml(clamp(bodyIntro || description, 600))}</p>
-        <p><a href="${canonical}" style="color:#f97316;">${escapeHtml(canonical)}</a></p>
+        <p><a href="${canonical}" style="color:#B84E00;">${escapeHtml(canonical)}</a></p>
       </main>`;
   html = html.replace(
     /<div id="root">\s*<\/div>/,
@@ -143,21 +161,18 @@ async function main() {
   let seoMap = {};
   let services = [];
   let blogs = [];
-  let products = [];
   let authors = [];
 
   if (supabase) {
-    const [seoRes, sRes, bRes, pRes, aRes] = await Promise.all([
+    const [seoRes, sRes, bRes, aRes] = await Promise.all([
       supabase.from('site_settings').select('key, value').like('key', 'seo_%'),
       supabase.from('services').select('service_id, service_name, description_short, category, sub_category'),
       supabase.from('blog_posts').select('slug, title, excerpt, content, category, author_name, published_at').eq('is_published', true),
-      supabase.from('store_products').select('slug, name, short_description, long_description, vendor').eq('is_active', true),
       supabase.from('authors').select('slug, name, title, bio').eq('is_active', true),
     ]);
     seoMap = Object.fromEntries((seoRes.data || []).map((r) => [r.key, r.value]));
     services = sRes.data || [];
     blogs = bRes.data || [];
-    products = pRes.data || [];
     authors = aRes.data || [];
   }
 
@@ -173,7 +188,7 @@ async function main() {
     ['/', seo('homepage', 'Setupr | Tech Ecosystem, AI Tools, Custom Websites & Business Setup', 'Setupr is a technology ecosystem building autonomous AI tools (Blew), custom web engineering, feature integrations, and turnkey business setup for global founders.')],
     ['/lab', seo('lab', 'Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions', 'Setupr Lab is the autonomous innovation arm of Setupr. Creator of Blew by Setupr (social media autopilot for AI agents), Model Context Protocol (MCP) servers, and developer toolkits.')],
     ['/labs', seo('lab', 'Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions', 'Setupr Lab is the autonomous innovation arm of Setupr. Creator of Blew by Setupr (social media autopilot for AI agents), Model Context Protocol (MCP) servers, and developer toolkits.')],
-    ['/services', seo('services', 'Setupr Services | Web Engineering, Integrations, Automations & Setup', 'Explore Setupr solutions: custom website development, payment & WhatsApp integrations, AI automations, and turnkey business formation worldwide.')],
+    ['/services', seo('services', 'Setupr Services | Web Engineering, Integrations, Automations & Setup', 'Explore Setupr solutions: custom website development, payment & messaging integrations, AI automations, and turnkey business formation worldwide.')],
     ['/about', seo('about', 'About Setupr | The Technology Ecosystem for Modern Founders', 'Learn about Setupr mission: engineering open-source AI tools, bespoke digital infrastructure, and global business setup for modern founders worldwide.')],
     ['/blog', seo('blog', 'Setupr Engineering & Insights | Tech, AI Agents & Architecture', 'Engineering guides, AI agent architecture, web systems, and modern startup infrastructure for founders worldwide.')],
     ['/contact', seo('contact', 'Contact Setupr | Tech Tools, Solutions & Setup', 'Have questions about Setupr Lab products, custom engineering, or business setup? Reach out to our team.')],
@@ -181,11 +196,8 @@ async function main() {
     ['/career', seo('career', 'Careers at Setupr | Join Our Engineering & Growth Team', 'Explore fellowship and career opportunities at Setupr. Work directly with founders on real engineering and business challenges.')],
     ['/team', seo('team', 'Meet the Setupr Team | Builders & Engineers', 'The engineers, builders, and operators behind the Setupr technology ecosystem.')],
     ['/guides', seo('guides', 'Founder & Developer Guides | Setupr', 'Step-by-step technical and operational guides for launching digital products, configuring AI agents, and legal business formation.')],
-    ['/guides/starting-business-india', { title: 'Complete Guide to Starting a Business | Setupr', description: 'Complete step-by-step guide for founders: choosing a legal entity, digital presence, banking, and global operational readiness.' }],
-    ['/guides/business-types', { title: 'Business Structure Comparison Guide | Setupr', description: 'Compare Private Limited, LLP, LLC, and Proprietorship structures. Choose the right legal foundation for your startup or digital agency.' }],
-    ['/store', { title: 'Cloud Software Store | Setupr', description: 'Genuine cloud software and business tools (Google Workspace, Microsoft 365, AWS, Zoho) with direct provisioning and setup support.' }],
-    ['/store/products', { title: 'All Products | Setupr Cloud Store', description: 'Browse enterprise cloud software and SaaS subscriptions for modern businesses worldwide.' }],
-    ['/apply-loan', { title: 'Business Financing Assistance | Setupr', description: 'Explore financing options and banking partnerships tailored to tech startups and digital businesses.' }],
+    ['/guides/starting-a-business', { title: 'Complete Guide to Starting a Business | Setupr', description: 'Complete step-by-step guide for founders worldwide: choosing a legal entity, digital presence, banking, and global operational readiness.' }],
+    ['/guides/business-types', { title: 'Business Structure Comparison Guide | Setupr', description: 'Compare Corporations, Limited Liability Companies (LLC / LLP), and Sole Proprietorships. Choose the right legal foundation for your startup or digital agency.' }],
     ['/terms', { title: 'Terms of Service | Setupr', description: 'Read the Setupr terms of service.' }],
     ['/privacy', { title: 'Privacy Policy | Setupr', description: 'Read the Setupr privacy policy.' }],
     ['/refund', { title: 'Refund Policy | Setupr', description: 'Read the Setupr refund policy.' }],
@@ -196,19 +208,22 @@ async function main() {
 
   // Services
   for (const s of services) {
+    const cleanName = globalizeText(s.service_name);
+    const cleanDesc = globalizeText(s.description_short);
+    const cleanCategory = globalizeText(s.category);
     routes.push({
       pathname: `/services/${s.service_id}`,
-      title: `${s.service_name} | Setupr`,
-      description: s.description_short,
-      bodyIntro: s.description_short,
+      title: `${cleanName} | Setupr`,
+      description: cleanDesc,
+      bodyIntro: cleanDesc,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: s.service_name,
-        description: s.description_short,
+        name: cleanName,
+        description: cleanDesc,
         provider: { '@type': 'Organization', name: 'Setupr', url: BASE_URL },
         areaServed: 'Worldwide',
-        category: s.category,
+        category: cleanCategory,
       },
     });
   }
@@ -232,25 +247,6 @@ async function main() {
         articleSection: b.category,
         mainEntityOfPage: `${BASE_URL}/blog/${b.slug}`,
         publisher: { '@type': 'Organization', name: 'Setupr', url: BASE_URL },
-      },
-    });
-  }
-
-  // Store products
-  for (const p of products) {
-    const desc = p.short_description || p.long_description?.slice(0, 160) || '';
-    routes.push({
-      pathname: `/store/products/${p.slug}`,
-      title: `${p.name} | Setupr Store`,
-      description: desc,
-      bodyIntro: p.long_description || desc,
-      ogType: 'product',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: p.name,
-        description: desc,
-        brand: { '@type': 'Brand', name: p.vendor || 'Setupr' },
       },
     });
   }

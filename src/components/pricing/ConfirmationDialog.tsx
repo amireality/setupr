@@ -19,8 +19,8 @@ const ConfirmationDialog = ({ open, firstName }: ConfirmationDialogProps) => {
     <Dialog open={open}>
       <DialogContent className="sm:max-w-md" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader className="text-center sm:text-center">
-          <div className="w-16 h-16 rounded-full gradient-accent flex items-center justify-center mx-auto mb-4 shadow-glow">
-            <CheckCircle className="w-8 h-8 text-primary-foreground" />
+          <div className="w-16 h-16 rounded-full bg-[#B8C8A8] border-2 border-[#252A30] flex items-center justify-center mx-auto mb-4">
+            <CheckCircle className="w-8 h-8 text-[#252A30]" />
           </div>
           <DialogTitle className="font-display text-2xl md:text-3xl">
             You're All Set 🎉

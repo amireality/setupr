@@ -109,7 +109,7 @@ const Contact = () => {
         </script>
       </Helmet>
       <Navbar />
-      <main className="pt-24 pb-16">
+      <main className="pt-32 md:pt-36 pb-16">
         <div className="container px-4 md:px-6 max-w-2xl mx-auto">
           <div className="text-center mb-10">
             <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">{pageTitle}</h1>

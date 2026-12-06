@@ -11,6 +11,7 @@ import { useBlogPosts } from "@/hooks/useBlogPosts";
 import { useAuthor } from "@/hooks/useAuthors";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { LinkedInBadge } from "@/components/LinkedInBadge";
+import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 
 const AuthorPage = () => {
   const { authorSlug } = useParams<{ authorSlug: string }>();
@@ -19,7 +20,7 @@ const AuthorPage = () => {
   const { data: settings = [] } = useSiteSettingsByCategory("author");
 
   const getSetting = (key: string, fallback: string) =>
-    settings.find((s) => s.key === key)?.value || fallback;
+    resolveGlobalSetting(settings.find((s) => s.key === key)?.value, fallback);
 
   const articlesHeadingTemplate = getSetting("author_articles_heading", "Articles by {name}");
   const aboutSetupr = getSetting("author_about_setupr", "Setupr is a global business setup platform that helps freelancers, consultants, and startups with company registration, compliance, and digital presence. Our mission is to simplify the early founder journey.");
@@ -133,7 +134,7 @@ const AuthorPage = () => {
       <AnimatedGridBackground />
       <Navbar />
 
-      <main className="pt-24 pb-16 relative z-10">
+      <main className="pt-32 md:pt-36 pb-16 relative z-10">
         <div className="container px-4 md:px-6 max-w-4xl mx-auto">
           {/* Back link */}
           <motion.div
@@ -214,6 +215,7 @@ const AuthorPage = () => {
                       url={author.linkedin_url} 
                       headline={author.title}
                       subline="Setupr"
+                      theme="light"
                     />
                   </div>
                 )}

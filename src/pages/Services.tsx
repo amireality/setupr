@@ -96,7 +96,7 @@ const Services = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Services | Registration, Websites, Integrations & Automations | Setupr</title>
-        <meta name="description" content="Business registration, custom websites, feature integrations (WhatsApp, payments, CRM), and workflow automations for founders worldwide. Transparent pricing." />
+        <meta name="description" content="Business formation, custom websites, feature integrations (payments, CRM, messaging), and workflow automations for founders worldwide. Transparent scope." />
         <link rel="canonical" href="https://setupr.com/services" />
         <meta property="og:title" content="Services | Registration, Websites, Integrations & Automations | Setupr" />
         <meta property="og:description" content="Registration, websites, integrations, and automations for founders worldwide." />

@@ -57,13 +57,13 @@ const About = () => {
   const founderInitials = founderName.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-background relative selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-[#F7F3EA] text-[#252A30] relative selection:bg-[#E96900]/20 selection:text-[#252A30]">
       <Helmet>
-        <title>About Setupr | Global Business Setup Platform</title>
-        <meta name="description" content="Setupr is a business setup platform founded by Amir Khan. We help freelancers, startups, and small businesses globally with company registration, compliance, and digital presence." />
+        <title>About Setupr | Global Business &amp; Technology Platform</title>
+        <meta name="description" content="Setupr is a global business and technology platform founded by Amir Khan. We build software tools (Setupr Lab), bespoke web engineering, and turnkey business setup worldwide." />
         <link rel="canonical" href="https://setupr.com/about" />
-        <meta property="og:title" content="About Setupr | Global Business Setup Platform" />
-        <meta property="og:description" content="Setupr is a business setup platform founded by Amir Khan. We help freelancers, startups, and small businesses globally with company registration, compliance, and digital presence." />
+        <meta property="og:title" content="About Setupr | Global Business &amp; Technology Platform" />
+        <meta property="og:description" content="Setupr is a global business and technology platform founded by Amir Khan. We help founders establish, operate, and scale globally." />
         <meta property="og:url" content="https://setupr.com/about" />
         <script type="application/ld+json">
           {`
@@ -85,25 +85,24 @@ const About = () => {
         </script>
       </Helmet>
       
-      <AnimatedGridBackground className="opacity-30" />
       <Navbar />
       
       <main className="relative z-10">
         {/* Hero Section */}
-        <section className="pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden relative">
+        <section className="pt-28 md:pt-36 pb-16 md:pb-20 overflow-hidden relative bg-[#F7F3EA]">
           <div className="container px-4 md:px-6 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
-              <motion.p
+              <motion.span
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="text-xs font-medium text-[#f08243] mb-4"
+                className="inline-block px-3.5 py-1 rounded-full bg-[#E9DDC9] border border-[#252A30] text-xs font-semibold text-[#252A30] mb-5"
               >
                 About Setupr
-              </motion.p>
+              </motion.span>
               
               <motion.h1 
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-[#efe9de] mb-6 leading-[1.1] tracking-tight"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#252A30] mb-6 leading-[1.08] tracking-tight"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
@@ -111,7 +110,7 @@ const About = () => {
                 {heroTitle.includes("become") ? (
                   <>
                     {heroTitle.split("become")[0]}
-                    <span className="text-[#f08243]">become</span>
+                    <span className="text-[#E96900]">become</span>
                     {heroTitle.split("become")[1]}
                   </>
                 ) : (
@@ -120,7 +119,7 @@ const About = () => {
               </motion.h1>
               
               <motion.p 
-                className="text-muted-foreground text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed"
+                className="text-[#252A30]/75 text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -131,227 +130,213 @@ const About = () => {
           </div>
         </section>
 
-        {/* Premium Bento Grid: Entity & Stats */}
-        <section className="pb-24">
+        {/* Entity & Stats Grid */}
+        <section className="pb-20">
           <div className="container px-4 md:px-6">
             <motion.div 
               className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-6xl mx-auto"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "-80px" }}
               variants={{
-                visible: { transition: { staggerChildren: 0.1 } },
+                visible: { transition: { staggerChildren: 0.08 } },
                 hidden: {}
               }}
             >
               {/* Primary Entity Box */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+                  hidden: { opacity: 0, y: 24 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
                 }}
-                className="md:col-span-7 lg:col-span-8 glass-card rounded-[2rem] p-8 md:p-12 relative overflow-hidden group border border-primary/10 hover:border-primary/30 transition-all duration-500"
+                className="md:col-span-7 lg:col-span-8 bg-[#FFFFFF] rounded-3xl p-8 md:p-12 border-2 border-[#252A30]"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10 flex flex-col h-full justify-between gap-12">
+                <div className="flex flex-col h-full justify-between gap-10">
                   <div>
-                    <h3 className="font-display text-2xl md:text-3xl font-bold mb-4">The Setupr Entity</h3>
-                    <p className="text-[#aaa398] text-lg max-w-md">
-                      A unified operating platform handling engineering, integrations, and foundational compliance for global founders.
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-[#252A30] mb-4">The Setupr Platform</h2>
+                    <p className="text-[#252A30]/75 text-lg max-w-md">
+                      A unified operating platform handling engineering, workflow automation, and foundational compliance for founders worldwide.
                     </p>
                   </div>
                   
-                  <div className="grid sm:grid-cols-3 gap-6 pt-6 border-t border-border/50">
+                  <div className="grid sm:grid-cols-3 gap-6 pt-6 border-t border-[#252A30]/15">
                     <div className="flex flex-col gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Building className="w-5 h-5 stroke-[1.5] text-primary" />
+                      <div className="w-10 h-10 rounded-xl bg-[#A9CDE0] border border-[#252A30] flex items-center justify-center">
+                        <Building className="w-5 h-5 stroke-[2] text-[#252A30]" />
                       </div>
-                      <p className="text-xs text-muted-foreground font-medium">Platform</p>
-                      <p className="text-base font-medium text-foreground">Setupr</p>
+                      <p className="text-xs text-[#252A30]/65 font-medium">Platform</p>
+                      <p className="text-base font-semibold text-[#252A30]">Setupr</p>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Users className="w-5 h-5 stroke-[1.5] text-primary" />
+                      <div className="w-10 h-10 rounded-xl bg-[#C9BCEB] border border-[#252A30] flex items-center justify-center">
+                        <Users className="w-5 h-5 stroke-[2] text-[#252A30]" />
                       </div>
-                      <p className="text-xs text-muted-foreground font-medium">Founder</p>
-                      <Link to="/team/amir-khan" className="text-base font-medium text-primary hover:underline underline-offset-4">
+                      <p className="text-xs text-[#252A30]/65 font-medium">Founder</p>
+                      <Link to="/team/amir-khan" className="text-base font-semibold text-[#B84E00] hover:underline underline-offset-4">
                         {founderName}
                       </Link>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <MapPin className="w-5 h-5 stroke-[1.5] text-primary" />
+                      <div className="w-10 h-10 rounded-xl bg-[#B8C8A8] border border-[#252A30] flex items-center justify-center">
+                        <MapPin className="w-5 h-5 stroke-[2] text-[#252A30]" />
                       </div>
-                      <p className="text-xs text-muted-foreground font-medium">Coverage</p>
-                      <p className="text-base font-medium text-foreground">Global</p>
+                      <p className="text-xs text-[#252A30]/65 font-medium">Coverage</p>
+                      <p className="text-base font-semibold text-[#252A30]">Global</p>
                     </div>
                   </div>
                 </div>
               </motion.div>
 
               {/* Stats Grid */}
-              <div className="md:col-span-5 lg:col-span-4 grid grid-cols-2 gap-4 md:gap-6">
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    variants={{
-                      hidden: { opacity: 0, scale: 0.9 },
-                      visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: "easeOut" } }
-                    }}
-                    className="glass-card rounded-[2rem] p-6 flex flex-col justify-center text-center group border border-border/20 hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden"
-                  >
-                    <div className="absolute -inset-2 bg-primary/5 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                    <div className="font-display text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/60 mb-2 relative z-10">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs md:text-sm text-muted-foreground font-medium relative z-10">
-                      {stat.label}
-                    </div>
-                  </motion.div>
-                ))}
+              <div className="md:col-span-5 lg:col-span-4 grid grid-cols-2 gap-4">
+                {stats.map((stat, idx) => {
+                  const swatches = ["bg-[#B8C8A8]", "bg-[#A9CDE0]", "bg-[#C9BCEB]", "bg-[#E9DDC9]"];
+                  return (
+                    <motion.div
+                      key={stat.label}
+                      variants={{
+                        hidden: { opacity: 0, scale: 0.94 },
+                        visible: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: "easeOut" } }
+                      }}
+                      className={`${swatches[idx % swatches.length]} rounded-3xl p-6 flex flex-col justify-center text-center border-2 border-[#252A30]`}
+                    >
+                      <div className="font-display text-3xl md:text-4xl font-bold text-[#252A30] mb-2">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs md:text-sm text-[#252A30]/80 font-medium">
+                        {stat.label}
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
         </section>
 
-        {/* Mission Section - Pro Max Overlap Layout */}
-        <section className="py-24 relative">
-          <div className="absolute inset-0 bg-secondary/20 skew-y-[-2deg] origin-left -z-10" />
+        {/* Mission Section */}
+        <section className="py-20 md:py-24 bg-[#F4F3EE] border-y-2 border-[#0D0D0D]">
           <div className="container px-4 md:px-6">
             <SectionHeader 
               icon={<Target />}
               badge="Who We Help"
               title={
                 missionTitle.includes("freelancers") ? (
-                  <>Built for <span className="text-primary">freelancers, consultants & startups</span></>
+                  <>Built for <span className="text-[#E96900]">freelancers, consultants &amp; startups</span></>
                 ) : missionTitle
               }
-              subtitle="We handle the complexity of compliance so you can focus on building your vision."
+              subtitle="We simplify business infrastructure and digital operations so you can focus on building your vision."
               alignment="center"
               className="max-w-4xl mx-auto"
             />
             
             <div className="max-w-5xl mx-auto mt-12">
-              <div className="grid md:grid-cols-12 gap-8 md:gap-0 items-center">
+              <div className="grid md:grid-cols-12 gap-6 items-stretch">
                 <motion.div
-                  initial={{ opacity: 0, x: -30 }}
+                  initial={{ opacity: 0, x: -24 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className="md:col-span-7 glass-card rounded-[2rem] p-8 md:p-12 z-10 relative border-r-0 md:rounded-r-none border border-primary/20 bg-background/80 backdrop-blur-xl"
+                  transition={{ duration: 0.55 }}
+                  className="md:col-span-7 bg-[#FFFFFF] rounded-3xl p-8 md:p-10 border-2 border-[#252A30]"
                 >
-                  <p className="text-foreground/90 text-lg leading-relaxed mb-6 font-medium">
+                  <p className="text-[#252A30] text-lg leading-relaxed mb-6 font-medium">
                     {missionContent}
                   </p>
-                  <div className="space-y-6 text-muted-foreground">
+                  <div className="space-y-6 text-[#252A30]/75">
                     <div className="flex gap-4">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                        <ArrowRight className="w-4 h-4 text-primary" />
+                      <div className="w-8 h-8 rounded-full bg-[#E96900] flex items-center justify-center flex-shrink-0 mt-1">
+                        <ArrowRight className="w-4 h-4 text-[#171B20]" />
                       </div>
                       <p>
-                        <strong className="text-foreground font-semibold block mb-1">What we provide:</strong>
-                        Setupr Lab open-source AI tools &amp; MCP servers (Blew), bespoke modern web development, payment &amp; WhatsApp integrations, workflow automations, and global company formation.
+                        <strong className="text-[#252A30] font-semibold block mb-1">What we provide:</strong>
+                        Setupr Lab open-source software &amp; MCP servers (Blew), bespoke web engineering, payment &amp; messaging integrations, workflow automations, and global company formation.
                       </p>
                     </div>
                     <div className="flex gap-4">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                        <ArrowRight className="w-4 h-4 text-primary" />
+                      <div className="w-8 h-8 rounded-full bg-[#B8C8A8] border border-[#252A30] flex items-center justify-center flex-shrink-0 mt-1">
+                        <ArrowRight className="w-4 h-4 text-[#252A30]" />
                       </div>
                       <p>
-                        <strong className="text-foreground font-semibold block mb-1">The outcome:</strong>
-                        A fully registered, compliant business with professional digital presence, ready to invoice clients, open a current account, and build credibility.
+                        <strong className="text-[#252A30] font-semibold block mb-1">The outcome:</strong>
+                        A properly structured business with reliable digital systems, ready to onboard customers globally and scale with confidence.
                       </p>
                     </div>
                   </div>
                 </motion.div>
                 
-                <motion.div
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="md:col-span-5 relative z-0 md:-ml-8"
-                >
-                  <div className="aspect-square md:aspect-[4/5] rounded-2xl md:rounded-l-none bg-[#12110f] p-8 border border-[rgba(239,233,222,0.08)] overflow-hidden flex flex-col justify-center items-center text-center relative">
-                    <div className="relative z-10 bg-[#1c1a18] rounded-2xl p-6 border border-[rgba(239,233,222,0.08)] max-w-xs w-full">
-                      <div className="w-14 h-14 rounded-xl bg-[#262421] border border-[rgba(239,233,222,0.08)] flex items-center justify-center mb-5 mx-auto">
-                        <Users className="w-7 h-7 stroke-[1.5] text-[#f08243]" />
-                      </div>
-                      <p className="font-display text-2xl font-semibold text-[#efe9de] mb-1">
-                        Built by founders
+                <div className="md:col-span-5">
+                  <div className="h-full min-h-[320px] bg-[#222C2E] border-2 border-[#0D0D0D] overflow-hidden relative flex flex-col justify-end p-6 shadow-[4px_4px_0_#0D0D0D]">
+                    <img
+                      src="/images/editorial/about-studio-architecture.jpg"
+                      alt="Sunlit modernist coffered concrete architectural ceiling and skylight"
+                      className="absolute inset-0 w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/80 via-[#0D0D0D]/20 to-transparent" />
+                    <div className="relative z-10 bg-[#FFFFFF] p-5 border-2 border-[#0D0D0D] text-center">
+                      <p className="font-display text-xl font-bold text-[#0D0D0D] mb-0.5">
+                        Built by builders
                       </p>
-                      <p className="text-[#958e83] font-medium text-sm">
+                      <p className="font-mono uppercase tracking-wider text-[#4A4A48] font-semibold text-[11px]">
                         for founders worldwide
                       </p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Founder Section - Editorial Layout with LinkedIn Badge */}
-        <section className="py-24 relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent -z-10" />
+        {/* Founder Section */}
+        <section className="py-20 md:py-24 bg-[#F7F3EA]">
           <div className="container px-4 md:px-6">
             <SectionHeader 
               icon={<Users />}
               badge="Leadership"
               title="The person behind Setupr"
-              subtitle="Meet the founder dedicated to simplifying business setup."
+              subtitle="Meet the founder dedicated to simplifying modern business and technology infrastructure."
               alignment="center"
               className="max-w-4xl mx-auto"
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="max-w-5xl mx-auto mt-16"
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="max-w-5xl mx-auto mt-14"
             >
-              {/* Editorial Card */}
-              <div className="relative glass-card rounded-[2.5rem] p-8 md:p-12 lg:p-16 border border-primary/20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
-                {/* Floating Abstract Element */}
-                <div className="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-                
-                <div className="grid lg:grid-cols-12 gap-12 items-center relative z-10">
+              <div className="bg-[#FFFFFF] rounded-3xl p-8 md:p-12 lg:p-14 border-2 border-[#252A30]">
+                <div className="grid lg:grid-cols-12 gap-10 items-center">
                   {/* Left: Founder Info & Avatar */}
                   <div className="lg:col-span-7 flex flex-col md:flex-row items-center md:items-start gap-8 text-center md:text-left">
                     <div className="relative flex-shrink-0">
-                      <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2rem] bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center rotate-3 hover:rotate-0 transition-transform duration-500 shadow-xl border border-white/10 overflow-hidden">
-                        <img src="/founder-image.jpg" alt={founderName} className="w-full h-full object-cover" onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                          e.currentTarget.parentElement?.querySelector('span')?.classList.remove('hidden');
-                        }} />
-                        <span className="hidden text-5xl md:text-6xl font-display font-bold text-foreground drop-shadow-md">
+                      <div className="w-32 h-32 md:w-40 md:h-40 bg-[#F7C600] flex items-center justify-center border-2 border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D]">
+                        <span className="text-5xl md:text-6xl font-display font-bold text-[#0D0D0D] tracking-tight">
                           {founderInitials}
                         </span>
                       </div>
-                      {/* Decorative Badge */}
-                      <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30">
-                        <Shield className="w-5 h-5 text-primary-foreground" />
+                      <div className="absolute -bottom-3 -right-3 w-11 h-11 bg-[#E96900] border-2 border-[#0D0D0D] flex items-center justify-center">
+                        <Shield className="w-5 h-5 text-[#0D0D0D]" />
                       </div>
                     </div>
                     
                     <div className="flex-1">
-                      <h3 className="text-3xl md:text-4xl font-display font-bold mb-2">
+                      <h3 className="text-3xl md:text-4xl font-display font-bold text-[#252A30] mb-2">
                         {founderName}
                       </h3>
-                      <p className="text-primary font-medium tracking-wide uppercase text-sm mb-6 flex items-center justify-center md:justify-start gap-2">
-                        <span className="w-8 h-[2px] bg-primary rounded-full" />
+                      <p className="text-[#B84E00] font-semibold tracking-wide uppercase text-xs mb-5 flex items-center justify-center md:justify-start gap-2">
+                        <span className="w-8 h-[2px] bg-[#E96900] rounded-full" />
                         {founderTitle}
                       </p>
-                      <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+                      <p className="text-[#252A30]/75 text-base md:text-lg leading-relaxed mb-6">
                         {founderBio}
                       </p>
                       
-                      <div className="bg-secondary/50 rounded-2xl p-6 border border-border/50 backdrop-blur-sm mb-8">
-                        <p className="text-foreground italic font-medium leading-relaxed relative">
-                          <span className="text-primary text-4xl absolute -top-4 -left-2 opacity-50">"</span>
-                          Our mission is to simplify the early founder journey so that talented people can focus on their craft, not paperwork.
-                          <span className="text-primary text-4xl absolute -bottom-6 -right-2 opacity-50 rotate-180">"</span>
+                      <div className="bg-[#F7F3EA] rounded-2xl p-6 border border-[#252A30]/20 mb-8">
+                        <p className="text-[#252A30] italic font-medium leading-relaxed">
+                          &ldquo;Our mission is to simplify the early founder journey so that talented people can focus on their craft, not paperwork.&rdquo;
                         </p>
                       </div>
 
@@ -368,14 +353,14 @@ const About = () => {
 
                   {/* Right: LinkedIn Profile Badge Widget */}
                   <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div className="relative w-full max-w-[320px] rounded-2xl p-1 border border-[rgba(239,233,222,0.08)] bg-[#12110f]">
-                      <div className="bg-[#161513] rounded-xl p-4 overflow-hidden min-h-[350px] flex items-center justify-center">
+                    <div className="w-full max-w-[320px] rounded-2xl p-2 border-2 border-[#252A30] bg-[#E9DDC9]">
+                      <div className="bg-[#FFFFFF] rounded-xl p-4 overflow-hidden min-h-[340px] flex items-center justify-center border border-[#252A30]/15">
                         <LinkedInBadge 
                           vanity="amireality" 
                           name={founderName} 
-                          url="https://in.linkedin.com/in/amireality?trk=profile-badge" 
+                          url="https://linkedin.com/in/amireality" 
                           size="large"
-                          theme="dark"
+                          theme="light"
                         />
                       </div>
                     </div>
@@ -386,16 +371,16 @@ const About = () => {
           </div>
         </section>
 
-        {/* Pro Max Values Section */}
-        <section className="py-24 bg-background">
+        {/* Values Section */}
+        <section className="py-20 md:py-24 bg-[#F7F3EA]">
           <div className="container px-4 md:px-6">
             <SectionHeader 
               icon={<Heart />}
               badge="Our Values"
               title="What we stand for"
-              subtitle="The core principles that drive every decision we make."
+              subtitle="The core principles that guide every engagement and product."
               alignment="center"
-              className="max-w-4xl mx-auto mb-16"
+              className="max-w-4xl mx-auto mb-14"
             />
             
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -403,20 +388,21 @@ const About = () => {
                 const num = index + 1;
                 const title = getSetting(`about_value_${num}_title`, defaultVal.title);
                 const description = getSetting(`about_value_${num}_desc`, defaultVal.description);
+                const cardBgs = ["bg-[#FFFFFF]", "bg-[#B8C8A8]", "bg-[#A9CDE0]", "bg-[#C9BCEB]"];
                 return (
                   <motion.div
                     key={title}
-                    className="glass-card rounded-3xl p-8 border border-border/20 hover:border-primary/40 hover:bg-secondary/40 transition-all duration-300 group hover:-translate-y-2"
-                    initial={{ opacity: 0, y: 30 }}
+                    className={`${cardBgs[index % cardBgs.length]} rounded-3xl p-7 border-2 border-[#252A30]`}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300 shadow-inner">
-                      <defaultVal.icon className="w-7 h-7 text-primary" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[#252A30] flex items-center justify-center mb-5">
+                      <defaultVal.icon className="w-6 h-6 text-[#E96900]" />
                     </div>
-                    <h3 className="font-display text-xl font-bold text-foreground mb-3">{title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{description}</p>
+                    <h3 className="font-display text-xl font-bold text-[#252A30] mb-3">{title}</h3>
+                    <p className="text-[#252A30]/80 leading-relaxed text-sm">{description}</p>
                   </motion.div>
                 );
               })}
@@ -425,27 +411,27 @@ const About = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 md:py-24 relative bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
+        <section className="py-20 md:py-24 bg-[#C86B4A] border-t-2 border-[#252A30]">
           <div className="container px-4 md:px-6">
             <motion.div
-              className="max-w-3xl mx-auto text-center bg-[#1c1a18] rounded-2xl p-10 md:p-14 border border-[rgba(239,233,222,0.08)] relative"
+              className="max-w-3xl mx-auto text-center bg-[#FFFFFF] rounded-3xl p-10 md:p-14 border-2 border-[#252A30]"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#efe9de] mb-4">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#252A30] mb-4">
                 Ready to make it official?
               </h2>
-              <p className="text-base md:text-lg text-[#aaa398] mb-8 max-w-xl mx-auto">
-                Join hundreds of founders who launched their company and digital stack with clarity and zero hidden overhead.
+              <p className="text-base md:text-lg text-[#252A30]/75 mb-8 max-w-xl mx-auto">
+                Join founders worldwide launching their businesses and digital platforms with clarity and zero hidden overhead.
               </p>
               
               <Button asChild size="lg" variant="hero" className="group">
-                <a href="/intake">
+                <Link to="/intake">
                   Start Your Journey
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
+                </Link>
               </Button>
             </motion.div>
           </div>

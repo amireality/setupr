@@ -40,40 +40,40 @@ const BusinessTypesGuide = () => {
     },
     {
       icon: Users,
-      name: "Limited Liability Partnership (LLP)",
-      tagline: "Balance of flexibility and protection",
-      bestFor: "Professional partnerships, consulting firms, small businesses wanting limited liability",
+      name: "Limited Liability Structure (LLC / Partnership)",
+      tagline: "Balance of flexibility and liability protection",
+      bestFor: "Professional partnerships, consulting studios, and multi-founder teams seeking limited liability",
       pros: [
-        "Limited liability for partners",
-        "Lower compliance than Pvt Ltd",
+        "Limited liability for members/partners",
+        "Streamlined governance compared to full corporations",
         "Flexible profit sharing",
-        "No minimum capital requirement"
+        "Adaptable ownership structure"
       ],
       cons: [
-        "Cannot raise equity funding",
-        "All partners must be actively involved",
-        "Less familiar to some investors"
+        "Less suited for institutional VC rounds without conversion",
+        "Partner agreements must be carefully documented",
+        "Cross-border tax elections depend on jurisdiction"
       ],
-      compliance: "Annual return, statement of accounts, tax return",
-      cost: "Medium setup cost"
+      compliance: "Annual registry return, financial accounts, tax filing",
+      cost: "Moderate setup cost"
     },
     {
       icon: Building,
-      name: "Private Limited Company",
-      tagline: "For growth and external funding",
-      bestFor: "Startups planning to raise investment, scale, or build significant value",
+      name: "Corporation (Incorporated Entity)",
+      tagline: "Built for venture scale and equity investment",
+      bestFor: "Startups planning to raise external investment, issue equity options, or scale globally",
       pros: [
         "Limited liability for shareholders",
-        "Can raise equity funding",
-        "Most credible structure for investors",
-        "Perpetual succession"
+        "Clean cap table & institutional equity fundraising",
+        "Highest credibility with enterprise buyers",
+        "Perpetual legal succession"
       ],
       cons: [
-        "Highest compliance requirements",
-        "More expensive to maintain",
-        "Complex documentation and governance"
+        "Higher ongoing compliance requirements",
+        "Structured board & governance formalities",
+        "Higher administrative & accounting overhead"
       ],
-      compliance: "Annual filings, board meetings, audits, corporate returns",
+      compliance: "Annual corporate filings, board resolutions, audits, tax returns",
       cost: "Higher setup cost"
     }
   ];
@@ -81,8 +81,8 @@ const BusinessTypesGuide = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <Helmet>
-        <title>Business Registration Types: Sole Prop vs LLP vs Pvt Ltd | Setupr</title>
-        <meta name="description" content="Understand the differences between Sole Proprietorship, LLP, and Private Limited company. Find out which business structure is right for your startup or freelance business." />
+        <title>Business Structure Types: Sole Proprietorship vs LLC vs Corporation | Setupr</title>
+        <meta name="description" content="Compare Sole Proprietorship, Limited Liability Structures (LLC/LLP), and Corporations. Choose the right legal structure for your startup or independent practice." />
         <link rel="canonical" href="https://setupr.com/guides/business-types" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
@@ -90,7 +90,7 @@ const BusinessTypesGuide = () => {
       <AnimatedGridBackground />
       <Navbar />
       
-      <main className="pt-24 pb-16 relative z-10">
+      <main className="pt-32 md:pt-36 pb-16 relative z-10">
         <div className="container px-4 md:px-6 max-w-4xl">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
@@ -116,14 +116,12 @@ const BusinessTypesGuide = () => {
               Business Types: <span className="gradient-text">Which One Is Right for You?</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
-              A clear comparison of Sole Proprietorship, LLP, and Private Limited Company to help you make the right choice for your business stage.
+              A clear comparison of Sole Proprietorship, Limited Liability Structures (LLC / LLP), and Corporations to help you make the right choice for your stage.
             </p>
             <div className="flex items-center gap-4 mt-6 text-sm text-muted-foreground">
-              <span>By <Link to="/author/amir-khan" className="text-primary hover:underline">Amir Khan</Link></span>
+              <span>By <Link to="/team/amir-khan" className="text-primary hover:underline">Amir Khan</Link></span>
               <span>•</span>
               <span>10 min read</span>
-              <span>•</span>
-              <span>Updated January 2025</span>
             </div>
           </motion.div>
 
@@ -139,15 +137,15 @@ const BusinessTypesGuide = () => {
               <div className="space-y-3 text-muted-foreground">
                 <p className="flex items-start gap-3">
                   <span className="text-primary font-bold">→</span>
-                  <span><strong className="text-foreground">Solo freelancer/consultant with modest revenue?</strong> Start with Sole Proprietorship</span>
+                  <span><strong className="text-foreground">Solo freelancer/consultant starting lean?</strong> Start with Sole Proprietorship</span>
                 </p>
                 <p className="flex items-start gap-3">
                   <span className="text-primary font-bold">→</span>
-                  <span><strong className="text-foreground">Two or more partners who want liability protection?</strong> Consider LLP</span>
+                  <span><strong className="text-foreground">Founders wanting flexible liability protection?</strong> Consider an LLC or LLP</span>
                 </p>
                 <p className="flex items-start gap-3">
                   <span className="text-primary font-bold">→</span>
-                  <span><strong className="text-foreground">Planning to raise investor funding?</strong> Go for Private Limited</span>
+                  <span><strong className="text-foreground">Planning to raise external venture funding?</strong> Incorporate a Corporation</span>
                 </p>
               </div>
             </div>
@@ -181,28 +179,28 @@ const BusinessTypesGuide = () => {
 
                 <div className="grid md:grid-cols-2 gap-6 mb-4">
                   <div>
-                    <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <h4 className="font-semibold text-[#252A30] mb-3 flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-[#252A30]" />
                       Advantages
                     </h4>
                     <ul className="space-y-2">
                       {type.pros.map((pro, i) => (
-                        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="text-green-500 mt-1">•</span>
+                        <li key={i} className="text-sm text-[#252A30]/80 flex items-start gap-2">
+                          <span className="text-[#252A30] font-bold mt-0.5">•</span>
                           {pro}
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                      <XCircle className="w-5 h-5 text-red-400" />
+                    <h4 className="font-semibold text-[#252A30] mb-3 flex items-center gap-2">
+                      <XCircle className="w-5 h-5 text-[#C86B4A]" />
                       Considerations
                     </h4>
                     <ul className="space-y-2">
                       {type.cons.map((con, i) => (
-                        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="text-red-400 mt-1">•</span>
+                        <li key={i} className="text-sm text-[#252A30]/80 flex items-start gap-2">
+                          <span className="text-[#C86B4A] font-bold mt-0.5">•</span>
                           {con}
                         </li>
                       ))}
@@ -251,7 +249,7 @@ const BusinessTypesGuide = () => {
           >
             <h3 className="text-xl font-semibold mb-6">Related Guides & Resources</h3>
             <div className="grid md:grid-cols-2 gap-4">
-              <Link to="/guides/starting-business-india" className="glass-card rounded-xl p-4 border border-border/50 hover:border-primary/30 transition-colors group">
+              <Link to="/guides/starting-a-business" className="glass-card rounded-xl p-4 border border-border/50 hover:border-primary/30 transition-colors group">
                 <h4 className="font-medium text-foreground group-hover:text-primary transition-colors">Complete Guide to Starting a Business</h4>
                 <p className="text-sm text-muted-foreground mt-1">Step-by-step process from registration to compliance</p>
               </Link>

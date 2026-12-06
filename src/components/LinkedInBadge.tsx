@@ -14,9 +14,9 @@ interface LinkedInBadgeProps {
 export const LinkedInBadge = ({ 
   name, 
   url,
-  theme = "dark",
-  headline = "Founder @ Setupr | Technical Support Engineer | Vibecoder | Prompting things into existence",
-  subline = "setupr | Sri Aurobindo College",
+  theme = "light",
+  headline = "Founder @ Setupr | Builder & Engineer",
+  subline = "Setupr",
   avatarUrl
 }: LinkedInBadgeProps) => {
 

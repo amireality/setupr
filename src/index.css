@@ -1,79 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Sora:wght@400;500;600&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root,
-  .dark {
-    /* Warm Charcoal & Burnt Ember Ramp */
-    --surface-deep: 40 9% 7%;         /* #12110f */
-    --background: 40 8% 8%;           /* #161513 */
-    --foreground: 39 34% 91%;         /* #efe9de */
+  :root {
+    /* Swiss Poster-Tech Design Tokens (Setupr Reference System) */
+    --setupr-paper: #F4F3EE;
+    --setupr-ivory: #F4F3EE;
+    --setupr-beige: #E8E5DC;
+    --setupr-orange: #E96900;
+    --setupr-orange-ink: #B34D00;
+    --setupr-yellow: #F7C600;
+    --setupr-blue: #2B5FD9;
+    --setupr-blue-mist: #E6EDF7;
+    --setupr-ink: #0D0D0D;
+    --setupr-ink-muted: #4A4A48;
+    --setupr-white: #FFFFFF;
 
-    --card: 30 8% 10%;                /* #1c1a18 */
-    --card-foreground: 39 34% 91%;    /* #efe9de */
+    /* Semantic CSS Variables */
+    --surface-deep: 45 14% 89%;       /* #E8E5DC Architectural Stone */
+    --background: 48 18% 95%;         /* #F4F3EE Archival Paper */
+    --foreground: 0 0% 5%;            /* #0D0D0D Signal Black */
 
-    --popover: 30 8% 10%;
-    --popover-foreground: 39 34% 91%;
+    --card: 0 0% 100%;                /* #FFFFFF Clean Chalk Surface */
+    --card-foreground: 0 0% 5%;       /* #0D0D0D Signal Black */
 
-    --primary: 22 87% 54%;            /* #f06e24 */
-    --primary-foreground: 40 9% 7%;   /* #12110f (6.26:1 contrast) */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
 
-    --secondary: 36 7% 14%;           /* #262421 */
-    --secondary-foreground: 39 34% 91%;
+    --primary: 27 100% 46%;           /* #E96900 Setupr Signal Orange */
+    --primary-foreground: 0 0% 5%;    /* #0D0D0D Black on Orange */
 
-    --muted: 36 7% 14%;
-    --muted-foreground: 37 8% 58%;    /* ~#9b9489 (5.6:1 contrast on #161513) */
+    --secondary: 45 14% 89%;          /* #E8E5DC Warm Paper Stone */
+    --secondary-foreground: 0 0% 5%;
 
-    --accent: 22 87% 54%;
-    --accent-foreground: 40 9% 7%;
+    --muted: 45 12% 90%;
+    --muted-foreground: 0 0% 29%;     /* #4A4A48 */
 
-    --destructive: 358 75% 59%;       /* #e5484d */
-    --destructive-foreground: 39 34% 91%;
+    --accent: 27 100% 46%;
+    --accent-foreground: 0 0% 5%;
 
-    --border: 36 10% 17%;             /* warm hairline */
-    --input: 36 10% 17%;
-    --ring: 22 87% 54%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.75rem;
+    --border: 0 0% 5% / 0.16;
+    --input: 0 0% 5% / 0.22;
+    --ring: 27 100% 46%;
 
-    /* Surface tokens - depth via surface step + warm hairline */
-    --glass-bg: 30 8% 10% / 0.94;
-    --glass-border: 39 34% 91% / 0.08;
-    --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --glass-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.32);
+    --radius: 0.5rem;
 
-    /* Solid & subtle neutral step definitions (no multi-hue washes) */
+    /* Crisp physical borders */
+    --glass-bg: 0 0% 100% / 0.98;
+    --glass-border: 0 0% 5% / 0.16;
+    --glass-shadow: 0 4px 0 #0D0D0D;
+    --glass-shadow-hover: 0 6px 0 #0D0D0D;
+
     --gradient-hero: none;
-    --gradient-accent: hsl(22 87% 54%);
-    --gradient-card: linear-gradient(180deg, rgba(239, 233, 222, 0.03) 0%, rgba(239, 233, 222, 0) 100%);
+    --gradient-accent: #E96900;
+    --gradient-card: none;
     --gradient-glow: none;
 
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 2px 0 rgba(13, 13, 13, 0.08);
+    --shadow-card-hover: 0 6px 0 rgba(13, 13, 13, 0.12);
     --shadow-glow: none;
 
     /* Typography */
-    --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     /* Sidebar tokens */
-    --sidebar-background: 40 9% 7%;
-    --sidebar-foreground: 39 34% 91%;
-    --sidebar-primary: 22 87% 54%;
-    --sidebar-primary-foreground: 40 9% 7%;
-    --sidebar-accent: 36 7% 14%;
-    --sidebar-accent-foreground: 39 34% 91%;
-    --sidebar-border: 36 10% 17%;
-    --sidebar-ring: 22 87% 54%;
+    --sidebar-background: 45 14% 89%;
+    --sidebar-foreground: 0 0% 5%;
+    --sidebar-primary: 27 100% 46%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 48 18% 95%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 0 0% 5% / 0.16;
+    --sidebar-ring: 27 100% 46%;
   }
 }
 
 @layer base {
   html {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 96px;
+    background-color: #F4F3EE;
+    color: #0D0D0D;
   }
 
   * {
@@ -81,13 +93,14 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-[#F4F3EE] text-[#0D0D0D] font-body antialiased;
     font-family: var(--font-body);
     font-feature-settings: "cv02", "cv03", "cv04";
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    color: #0D0D0D;
     @apply tracking-tight;
   }
 }
@@ -110,40 +123,41 @@
   }
 
   .gradient-hero {
-    background-color: hsl(var(--background));
+    background-color: #F7F3EA;
   }
 
   .gradient-accent {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background-color: #E96900;
+    color: #171B20;
   }
 
   .gradient-card {
-    background: var(--gradient-card);
+    background-color: #FFFFFF;
   }
 
-  /* Intentional solid accent highlight instead of clipped rainbow gradient text */
+  /* Bold solid accent typography (no gradient clipping fade) */
   .gradient-text {
-    color: #f08243;
+    color: #E96900;
   }
 
   .glass {
-    background: hsl(var(--card));
-    border: 1px solid rgba(239, 233, 222, 0.08);
+    background: #FFFFFF;
+    border: 1px solid rgba(37, 42, 48, 0.12);
   }
 
   .glass-card {
-    background: hsl(var(--card));
-    border: 1px solid rgba(239, 233, 222, 0.08);
-    box-shadow: var(--shadow-card);
+    background: #FFFFFF;
+    border: 1px solid rgba(37, 42, 48, 0.12);
+    box-shadow: 0 2px 6px rgba(37, 42, 48, 0.04);
   }
 
   .glass-card-hover {
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-card-hover:hover {
-    border-color: rgba(239, 233, 222, 0.16);
+    border-color: rgba(37, 42, 48, 0.28);
+    box-shadow: 0 8px 20px rgba(37, 42, 48, 0.08);
   }
 
   .shadow-card {
@@ -169,10 +183,10 @@
 
 @layer components {
   .hover-lift {
-    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .hover-lift:hover {
-    border-color: rgba(239, 233, 222, 0.16);
+    border-color: rgba(37, 42, 48, 0.28);
   }
 
   .arrow-animate {
@@ -184,67 +198,121 @@
   }
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  /* Swiss Poster-Tech Design Utilities */
+  .poster-highlight {
+    display: inline-block;
+    background-color: #0D0D0D;
+    color: #F4F3EE;
+    padding: 0.06em 0.35em 0.1em;
+    line-height: 1.06;
+  }
 
-::-webkit-scrollbar-track {
-  background: #12110f;
-}
+  .poster-highlight-yellow {
+    display: inline-block;
+    background-color: #0D0D0D;
+    color: #F7C600;
+    padding: 0.06em 0.35em 0.1em;
+    line-height: 1.06;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #2e2b27;
-  border-radius: 4px;
-}
+  .poster-numeral-extrude {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-shadow:
+      2px 2px 0 rgba(13, 13, 13, 0.22),
+      4px 4px 0 rgba(13, 13, 13, 0.16),
+      6px 6px 0 rgba(13, 13, 13, 0.12),
+      8px 8px 0 rgba(13, 13, 13, 0.08),
+      10px 10px 0 rgba(13, 13, 13, 0.04);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3d3934;
-}
+  .tactile-orange-tray {
+    background: linear-gradient(160deg, #F56F00 0%, #E95D00 100%);
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.42),
+      inset 0 -3px 8px rgba(140, 38, 0, 0.35),
+      0 6px 0 #0D0D0D;
+  }
 
-/* Selection styling */
+  .tactile-capsule {
+    background: #0D0D0D;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .halftone-grid-bg {
+    background-image: radial-gradient(rgba(43, 95, 217, 0.18) 1.2px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+
+  /* Scrollbar styling matching Signal Black & Paper */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #E8E5DC;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #0D0D0D;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E96900;
+  }
+
+/* Crisp warm selection */
 ::selection {
-  background: rgba(240, 110, 36, 0.28);
-  color: #efe9de;
+  background: rgba(233, 105, 0, 0.2);
+  color: #252A30;
 }
 
 .rich-content h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1rem;
-  color: hsl(var(--foreground));
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #252A30;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   padding-left: 0.75rem;
-  border-left: 2px solid hsl(var(--primary));
+  border-left: 3px solid #E96900;
 }
 .rich-content h3:first-child {
   margin-top: 0;
 }
 .rich-content p {
-  color: #aaa398;
-  line-height: 1.7;
+  color: #4A5058;
+  line-height: 1.75;
   margin-bottom: 1rem;
 }
 .rich-content a {
-  color: #f08243;
+  color: #B84E00;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Quiet architectural card border interaction */
 .spotlight-card {
   position: relative;
   overflow: hidden;
 }
 
 .floating-island {
-  background: #1c1a18;
-  border: 1px solid rgba(239, 233, 222, 0.08);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(239, 233, 222, 0.06);
+  background: #FFFFFF;
+  border: 1px solid rgba(37, 42, 48, 0.16);
+  box-shadow: 0 12px 32px rgba(37, 42, 48, 0.12);
 }
 .floating-island.active {
-  border-color: rgba(239, 233, 222, 0.16);
+  border-color: rgba(37, 42, 48, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

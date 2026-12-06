@@ -48,7 +48,8 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         navigateFallbackDenylist: [/^\/~oauth/, /^\/robots\.txt/, /^\/sitemap\.xml/],
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,txt,xml}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,jpg,jpeg,webp,gif,svg,woff2,txt,xml}"],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),
   ].filter(Boolean),

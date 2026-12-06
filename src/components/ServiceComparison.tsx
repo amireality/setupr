@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Check, X, Clock, IndianRupee, AlertTriangle, GraduationCap } from "lucide-react";
+import { Check, X, Clock, Receipt, AlertTriangle, GraduationCap } from "lucide-react";
 import { useSiteSetting } from "@/hooks/useSiteSettings";
 import { cn } from "@/lib/utils";
+import { sanitizeTextGlobal } from "@/lib/sanitizeGlobalCopy";
 
 interface ComparisonItem {
   factor: string;
@@ -12,14 +13,14 @@ interface ComparisonItem {
 }
 
 const defaultComparisons: ComparisonItem[] = [
-  { factor: "Time Required", icon: "Clock", diy: "20-40 hours of research & filing", setupr: "30 minutes of your time", highlight: true },
-  { factor: "Expertise Needed", icon: "GraduationCap", diy: "Deep understanding of compliance laws", setupr: "Zero expertise needed", highlight: false },
-  { factor: "Risk of Rejection", icon: "AlertTriangle", diy: "High - common for first-timers", setupr: "Zero - 100% acceptance rate", highlight: true },
-  { factor: "Hidden Costs", icon: "IndianRupee", diy: "Possible penalties & refiling fees", setupr: "Transparent, fixed pricing", highlight: false },
+  { factor: "Time Required", icon: "Clock", diy: "20-40 hours of research & setup", setupr: "30 minutes of your time", highlight: true },
+  { factor: "Expertise Needed", icon: "GraduationCap", diy: "Deep understanding of regulatory & tech stacks", setupr: "Guided end-to-end support", highlight: false },
+  { factor: "Risk of Rework", icon: "AlertTriangle", diy: "High — common when navigating alone", setupr: "Structured quality checks", highlight: true },
+  { factor: "Hidden Costs", icon: "Receipt", diy: "Possible penalties & avoidable delays", setupr: "Transparent, scoped pricing", highlight: false },
 ];
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Clock, GraduationCap, AlertTriangle, IndianRupee,
+  Clock, GraduationCap, AlertTriangle, Receipt, IndianRupee: Receipt,
 };
 
 const containerVariants = {
@@ -63,11 +64,8 @@ const ServiceComparison = ({ serviceId }: ServiceComparisonProps) => {
         <div className="grid grid-cols-3 gap-0 pb-3 border-b border-border relative">
           <div className="text-sm font-medium text-muted-foreground p-4">Factor</div>
           <div className="text-sm font-medium text-muted-foreground text-center p-4">DIY Approach</div>
-          <div className="relative p-4 bg-primary/5 border-l-2 border-primary rounded-tr-xl">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
-              Recommended
-            </div>
-            <div className="text-sm font-bold text-primary text-center">With Setupr</div>
+          <div className="relative p-4 bg-[#B8C8A8] border-l-2 border-[#252A30] rounded-tr-xl">
+            <div className="text-sm font-bold text-[#252A30] text-center">With Setupr</div>
           </div>
         </div>
 
@@ -81,21 +79,21 @@ const ServiceComparison = ({ serviceId }: ServiceComparisonProps) => {
               className="grid grid-cols-3 gap-0 border-b border-border/50 last:border-0"
             >
               <div className="flex items-center gap-3 p-4">
-                <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
-                  <IconComp className="w-4 h-4 text-muted-foreground" />
+                <div className="w-8 h-8 rounded-lg bg-[#E9DDC9] flex items-center justify-center flex-shrink-0">
+                  <IconComp className="w-4 h-4 text-[#252A30]" />
                 </div>
-                <span className="text-sm font-medium text-foreground">{item.factor}</span>
+                <span className="text-sm font-medium text-[#252A30]">{sanitizeTextGlobal(item.factor)}</span>
               </div>
-              <div className="flex items-center justify-center p-4 bg-destructive/5">
+              <div className="flex items-center justify-center p-4 bg-[#C86B4A]/10">
                 <div className="flex items-start gap-2 text-center">
-                  <X className="w-4 h-4 text-destructive mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-destructive/90 font-medium">{item.diy}</span>
+                  <X className="w-4 h-4 text-[#C86B4A] mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-[#252A30]/80 font-medium">{sanitizeTextGlobal(item.diy)}</span>
                 </div>
               </div>
-              <div className={cn("flex items-center justify-center p-4 bg-primary/5 border-l-2 border-primary", isLast ? "rounded-br-xl" : "")}>
+              <div className={cn("flex items-center justify-center p-4 bg-[#B8C8A8]/35 border-l-2 border-[#252A30]", isLast ? "rounded-br-xl" : "")}>
                 <div className="flex items-start gap-2 text-center">
-                  <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-foreground font-semibold">{item.setupr}</span>
+                  <Check className="w-4 h-4 text-[#252A30] mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-[#252A30] font-semibold">{sanitizeTextGlobal(item.setupr)}</span>
                 </div>
               </div>
             </motion.div>

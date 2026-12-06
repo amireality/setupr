@@ -52,7 +52,7 @@ const Signup = () => {
       <Navbar />
       <main className="flex-1 pt-24 pb-16 flex items-center justify-center">
         <div className="w-full max-w-md px-4">
-          <div className="bg-black border border-primary/50 shadow-[0_0_15px_hsl(var(--primary)/0.2)] rounded-2xl p-8">
+          <div className="bg-[#FFFFFF] border-2 border-[#252A30] rounded-2xl p-8">
             <div className="flex justify-center mb-6">
               <img src="/setupr-logo-animated.gif" alt="Setupr" className="h-12 w-auto object-contain" />
             </div>

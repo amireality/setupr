@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { hasLegacyRegionalCopy } from "@/lib/sanitizeGlobalCopy";
 
 export interface SeoSettings {
   title: string;
@@ -27,7 +28,7 @@ const defaultSeo: Record<string, SeoSettings> = {
   },
   services: { 
     title: "Setupr Services | Web Engineering, Integrations, Automations & Setup", 
-    description: "Explore Setupr solutions: custom website development, payment & WhatsApp integrations, AI automations, and turnkey business formation worldwide." 
+    description: "Explore Setupr solutions: custom website development, payment & messaging integrations, AI automations, and turnkey business formation worldwide." 
   },
   team: { 
     title: "Meet the Setupr Team | Builders & Engineers", 
@@ -50,6 +51,7 @@ const defaultSeo: Record<string, SeoSettings> = {
 const isLegacySeo = (val?: string) => {
   if (!val) return false;
   return (
+    hasLegacyRegionalCopy(val) ||
     val.includes("in India") ||
     val.includes("Indian entrepreneurs") ||
     val.includes("GST, MSME") ||

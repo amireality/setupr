@@ -20,35 +20,27 @@ const BlogCard = ({ post, index = 0, className, variant = "default" }: BlogCardP
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: Math.min(index * 0.04, 0.25), duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ delay: Math.min(index * 0.04, 0.25), duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
       className={cn("h-full", className)}
     >
       <Link
         to={`/blog/${post.slug}`}
         className="group block rounded-2xl overflow-hidden h-full relative"
       >
-        {/* Gradient border effect on hover */}
-        <div 
-          className="absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
-          style={{
-            background: "linear-gradient(135deg, hsl(24 95% 53% / 0.5) 0%, transparent 40%, transparent 60%, hsl(30 100% 50% / 0.3) 100%)",
-          }}
-        />
-        
         <div className={cn(
-          "relative glass-card rounded-2xl overflow-hidden h-full transition-all duration-500 group-hover:shadow-[0_0_40px_-8px_hsl(24_95%_53%/0.3)] group-hover:border-primary/30",
+          "relative bg-[#FFFFFF] border-2 border-[#252A30]/15 group-hover:border-[#252A30] rounded-2xl overflow-hidden h-full transition-colors duration-200",
           isWide ? "flex flex-row" : "flex flex-col"
         )}>
           {/* Custom Thumbnail Graphic */}
           <div className={cn(
-            "relative overflow-hidden",
-            isLarge && "flex-1 min-h-[200px]",
-            isWide && "w-2/5 min-w-[200px]",
-            isTall && "flex-1 min-h-[180px]",
-            !isLarge && !isWide && !isTall && "h-[120px] md:h-[140px]"
+            "relative overflow-hidden bg-[#E9DDC9] shrink-0 border-[#252A30]/15",
+            isWide ? "border-r-2 w-2/5 max-w-[240px] min-h-[160px]" : "border-b-2",
+            isLarge && "h-48 sm:h-52",
+            isTall && "h-44 sm:h-48",
+            !isLarge && !isWide && !isTall && "h-40"
           )}>
             {post.featured_image_url ? (
               <img
@@ -59,17 +51,13 @@ const BlogCard = ({ post, index = 0, className, variant = "default" }: BlogCardP
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
               />
             ) : (
-              <BlogThumbnail category={post.category} className="w-full h-full" />
+              <BlogThumbnail
+                category={post.category}
+                slug={post.slug}
+                index={index + 1}
+                className="w-full h-full"
+              />
             )}
-            {/* Edge blend with background */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, transparent 40%, hsl(var(--background) / 0.75) 80%, hsl(var(--background)) 100%)",
-              }}
-            />
           </div>
 
           {/* Content */}
@@ -83,7 +71,7 @@ const BlogCard = ({ post, index = 0, className, variant = "default" }: BlogCardP
             {/* Category & Read time */}
             <div className="flex items-center gap-2 mb-2">
               <span className={cn(
-                "font-medium rounded-full border bg-primary/10 text-primary border-primary/30",
+                "font-semibold rounded-full border border-[#252A30]/30 bg-[#E9DDC9] text-[#252A30]",
                 isLarge || isWide ? "px-2.5 py-0.5 text-xs" : "px-2 py-0.5 text-[10px]"
               )}>
                 {post.category}

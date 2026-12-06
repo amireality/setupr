@@ -15,19 +15,20 @@ import ServiceFAQ from "@/components/ServiceFAQ";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useServiceDeliverables } from "@/hooks/useServiceDeliverables";
+import { sanitizeTextGlobal, toGlobalCategory, toGlobalService } from "@/lib/sanitizeGlobalCopy";
 
 const ServiceDeliverablesList = ({ serviceId }: { serviceId: string }) => {
   const { data: dbDeliverables = [] } = useServiceDeliverables(serviceId);
   
   const defaultItems = [
     "Complete documentation preparation, review, and filing",
-    "Expert guidance from professionals who understand Indian regulations",
-    "Government fee coordination. We tell you exactly what to pay and when",
-    "Regular status updates via WhatsApp and email until completion"
+    "Expert guidance from specialists aligned with your jurisdiction's requirements",
+    "Official registry & third-party fee coordination — clear breakdown before payment",
+    "Regular status updates via email and your dedicated contact channel until completion"
   ];
 
   const items = dbDeliverables.length > 0 
-    ? dbDeliverables.map(d => d.label) 
+    ? dbDeliverables.map(d => sanitizeTextGlobal(d.label)) 
     : defaultItems;
 
   return (
@@ -56,18 +57,22 @@ const ServiceDetail = () => {
     return allSettings.find((s) => s.key === key)?.value || fallback;
   };
 
-  const service = services.find(s => s.service_id === serviceId);
-  const category = categories.find(c => c.category_id === service?.category);
+  const rawService = services.find(s => s.service_id === serviceId);
+  const rawCategory = categories.find(c => c.category_id === rawService?.category);
+  const service = rawService ? toGlobalService(rawService) : undefined;
+  const category = rawCategory ? toGlobalCategory(rawCategory) : undefined;
   
   // Get related services from same category (excluding current)
   const relatedServices = services
-    .filter(s => s.category === service?.category && s.service_id !== serviceId && s.visibility === 'public')
-    .slice(0, 4);
+    .filter(s => s.category === rawService?.category && s.service_id !== serviceId && s.visibility === 'public')
+    .slice(0, 4)
+    .map(toGlobalService);
 
   // Get complementary services from other categories
   const complementaryServices = services
-    .filter(s => s.category !== service?.category && s.visibility === 'public')
-    .slice(0, 3);
+    .filter(s => s.category !== rawService?.category && s.visibility === 'public')
+    .slice(0, 3)
+    .map(toGlobalService);
 
   if (servicesLoading) {
     return (
@@ -170,19 +175,16 @@ const ServiceDetail = () => {
         </script>
       </Helmet>
       <Navbar />
-      <main className="pt-20 pb-16">
+      <main className="pt-20 md:pt-24 pb-16 bg-[#F7F3EA]">
         {/* Hero Section */}
-        <section className="relative w-full overflow-hidden bg-background pt-16 pb-12 md:py-24 mb-8 border-b border-primary/20 flex items-center min-h-[360px] md:min-h-[420px]">
-          <AnimatedGridBackground />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/95 z-0" />
-          
-          {/* Immersive Scroll-Driven assembly backdrop positioned on the right */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-1/2 h-full opacity-35 md:opacity-90 pointer-events-none z-0 overflow-visible flex items-center justify-center">
+        <section className="relative w-full overflow-hidden bg-[#E9DDC9] pt-16 pb-12 md:pt-20 md:pb-20 mb-8 border-b-2 border-[#252A30] flex items-center min-h-[320px] md:min-h-[380px]">
+          {/* Vector artwork positioned on the right */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-1/2 h-full opacity-20 md:opacity-90 pointer-events-none z-0 overflow-visible flex items-center justify-center">
             <ServiceIllustration
               category={service.category}
               serviceId={service.service_id}
               size="lg"
-              className="w-[160%] h-[160%] max-w-[550px] aspect-square border-0 bg-transparent shadow-none hover:shadow-none hover:bg-transparent overflow-visible"
+              className="w-[150%] h-[150%] max-w-[460px] aspect-square border-0 bg-transparent shadow-none hover:shadow-none hover:bg-transparent overflow-visible"
             />
           </div>
           
@@ -190,27 +192,24 @@ const ServiceDetail = () => {
             <div className="flex-1 max-w-2xl">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-4">
                 {category && (
-                  <span className="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+                  <span className="px-3.5 py-1 text-xs font-semibold bg-[#FFFFFF] text-[#252A30] rounded-full border border-[#252A30]">
                     {category.title}
                   </span>
                 )}
                 <span className={cn(
-                  "px-3 py-1 text-xs font-medium rounded-full border",
+                  "px-3.5 py-1 text-xs font-semibold rounded-full border border-[#252A30] text-[#252A30]",
                   service.delivery_type === 'done-for-you' 
-                    ? "bg-green-500/10 text-green-500 border-green-500/20" 
-                    : "bg-blue-500/10 text-blue-500 border-blue-500/20"
+                    ? "bg-[#B8C8A8]" 
+                    : "bg-[#A9CDE0]"
                 )}>
-                  {service.delivery_type === 'done-for-you' ? 'Done for You' : 'Coordination'}
+                  {service.delivery_type === 'done-for-you' ? 'Done for You' : 'Guided Coordination'}
                 </span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-display font-bold mb-4">{service.service_name}</h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">{service.description_short}</p>
+              <h1 className="text-3xl md:text-5xl font-display font-bold text-[#252A30] mb-4">{service.service_name}</h1>
+              <p className="text-lg md:text-xl text-[#252A30]/80 max-w-3xl leading-relaxed">{service.description_short}</p>
             </div>
           </div>
         </section>
-
-        {/* Hidden SEO Image */}
-        <img src={`/images/services/${service.service_id}.png`} alt={`${service.service_name} in India - Setupr`} className="sr-only" />
 
         <div className="container px-4 md:px-6 max-w-6xl">
           {/* Breadcrumb */}
@@ -233,53 +232,44 @@ const ServiceDetail = () => {
             <div className="lg:col-span-2 space-y-8">
 
               {/* Who Is This Service For */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.5 }}
-                className="glass-card glass-card-hover rounded-2xl p-6 transition-all duration-300"
-              >
+              <div className="bg-[#FFFFFF] border-2 border-[#252A30] rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-primary" />
+                  <div className="w-10 h-10 rounded-xl bg-[#A9CDE0] border border-[#252A30] flex items-center justify-center">
+                    <Users className="w-5 h-5 text-[#252A30]" />
                   </div>
-                  <h2 className="text-xl font-display font-semibold">Who is this service for?</h2>
+                  <h2 className="text-xl font-display font-semibold text-[#252A30]">Who is this service for?</h2>
                 </div>
-                <p className="text-muted-foreground mb-4">{service.who_its_for}</p>
-                <div className="text-sm text-muted-foreground/80 border-t border-border/30 pt-4 mt-4">
-                  <p><strong>Common scenarios:</strong> {getServiceSetting("who_its_for_scenarios", "Freelancers going legit, consultants building credibility, startups needing compliance, small businesses scaling operations.")}</p>
+                <p className="text-[#252A30]/80 mb-4">{service.who_its_for}</p>
+                <div className="text-sm text-[#252A30]/75 border-t border-[#252A30]/15 pt-4 mt-4">
+                  <p><strong>Common scenarios:</strong> {sanitizeTextGlobal(getServiceSetting("who_its_for_scenarios", "Freelancers scaling up, consultants building credibility, startups preparing for compliance, and growing digital businesses."))}</p>
                 </div>
-              </motion.div>
+              </div>
 
               {/* What Does Setupr Provide */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="glass-card glass-card-hover rounded-2xl p-6 transition-all duration-300"
-              >
+              <div className="bg-[#FFFFFF] border-2 border-[#252A30] rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Check className="w-5 h-5 text-primary" />
+                  <div className="w-10 h-10 rounded-xl bg-[#B8C8A8] border border-[#252A30] flex items-center justify-center">
+                    <Check className="w-5 h-5 text-[#252A30]" />
                   </div>
-                  <h2 className="text-xl font-display font-semibold">What does Setupr provide?</h2>
+                  <h2 className="text-xl font-display font-semibold text-[#252A30]">What does Setupr provide?</h2>
                 </div>
                 <ServiceDeliverablesList serviceId={serviceId || ""} />
-                <div className="text-sm text-muted-foreground/80 border-t border-border/30 pt-4 mt-4">
-                  <p><strong>The outcome:</strong> {getServiceSetting("outcome_text", "A fully compliant, registered service with all necessary documentation, ready to operate legally and build credibility.")}</p>
+                <div className="text-sm text-[#252A30]/75 border-t border-[#252A30]/15 pt-4 mt-4">
+                  <p><strong>The outcome:</strong> {sanitizeTextGlobal(getServiceSetting("outcome_text", "A properly structured, ready-to-operate setup with complete documentation so your business can operate smoothly and build trust."))}</p>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Rich Content (About This Service) */}
               {(() => {
                 const defaultRichContent: Record<string, string> = {
                   "ai-workflow": `<h3>Who is this for</h3><p>Any business where the founder or team spends hours every week on tasks that follow a predictable pattern. Sending follow-up emails after a meeting. Copying data from one tool to another. Generating weekly reports manually. Creating invoices from a spreadsheet. If it happens more than once a week and follows the same steps every time, it can be automated with AI.</p><h3>What workflow automation actually means</h3><p>Automation connects your existing tools and adds AI decision-making in between. A client fills your intake form, an AI summarizes their requirements, creates a project record in your CRM, drafts a welcome email in your brand voice, and sends it, all without you touching anything. The AI does not replace judgment on complex decisions. It handles the mechanical work so your judgment can go where it actually matters.</p><h3>What we set up</h3><p>We start with a workflow audit to identify your highest-value automation opportunities. We then select the right tools for your stack, configure the triggers and actions, test every edge case, and hand over a system that runs without maintenance. We work with tools like Zapier, Make, n8n, and native AI features in the tools you already use.</p><h3>What you walk away with</h3><p>A documented automation map of your business processes. Working automations handling your most repetitive tasks. Time back every week without hiring. A system your team can understand, use, and expand as the business grows.</p>`,
-                  "ai-chatbot": `<h3>Who is this for</h3><p>Service businesses that get inquiries at all hours but can only respond during working hours. Every unanswered inquiry after 6pm is a potential client who contacted a competitor by morning. An AI chatbot does not replace human conversation. It handles the first response, qualifies the lead, answers common questions, and books a call, so when you show up in the morning, the conversation has already started.</p><h3>What an AI chatbot does on your website</h3><p>A well-configured chatbot knows your services, your pricing approach, your process, and your FAQs. It can tell a visitor whether Setupr handles trademark registration. It can explain the difference between an LLP and a Pvt Ltd. It can collect contact details and book a discovery call. It cannot replace the nuance of a real conversation but it handles the volume so the real conversations that reach you are already qualified.</p><h3>What the setup involves</h3><p>We select the right chatbot platform for your website and budget. We build the knowledge base from your existing content: service pages, FAQs, pricing approach, and common questions. We design the conversation flows, integrate the chatbot into your website, and test it against real user scenarios before going live.</p><h3>What you walk away with</h3><p>An AI chatbot live on your website answering inquiries 24 hours a day. A knowledge base built from your actual business content. Conversation flows that qualify leads and book calls. A system that makes your website work while you sleep.</p>`,
+                  "ai-chatbot": `<h3>Who is this for</h3><p>Service businesses that get inquiries at all hours but can only respond during working hours. Every unanswered inquiry after 6pm is a potential client who contacted a competitor by morning. An AI chatbot does not replace human conversation. It handles the first response, qualifies the lead, answers common questions, and books a call, so when you show up in the morning, the conversation has already started.</p><h3>What an AI chatbot does on your website</h3><p>A well-configured chatbot knows your services, your pricing approach, your process, and your FAQs. It can tell a visitor whether Setupr handles brand protection. It can explain the difference between a partnership and a corporation. It can collect contact details and book a discovery call. It cannot replace the nuance of a real conversation but it handles the volume so the real conversations that reach you are already qualified.</p><h3>What the setup involves</h3><p>We select the right chatbot platform for your website and budget. We build the knowledge base from your existing content: service pages, FAQs, pricing approach, and common questions. We design the conversation flows, integrate the chatbot into your website, and test it against real user scenarios before going live.</p><h3>What you walk away with</h3><p>An AI chatbot live on your website answering inquiries 24 hours a day. A knowledge base built from your actual business content. Conversation flows that qualify leads and book calls. A system that makes your website work while you sleep.</p>`,
                   "ai-crm": `<h3>Who is this for</h3><p>Businesses that have a CRM but use maybe 20% of what it can do. Most CRM setups end at contact storage and deal stages. The AI layer on top is what makes it actually useful: scoring which leads are worth following up with first, drafting personalized follow-up messages based on previous conversations, flagging deals that have gone quiet too long, and summarizing client history before a call.</p><h3>What CRM plus AI changes</h3><p>Without AI, a CRM is a fancy spreadsheet. With AI, it becomes a system that actively helps you close deals and retain clients. It reads the data you are already generating and tells you what to do next. For a small team or solo founder managing twenty or thirty active relationships, this is the difference between things falling through the cracks and nothing falling through the cracks.</p><h3>What the integration involves</h3><p>We audit your current CRM setup and identify where AI can add the most value for your specific business. We then configure the integrations, whether that is native AI features in your CRM, a connected AI tool, or a custom workflow, test the outputs against real data, and train you on how to use the new capabilities.</p><h3>What you walk away with</h3><p>A CRM that actively surfaces insights instead of just storing data. Lead scoring that tells you where to focus. Automated follow-up drafts you review and send in one click. A system that scales your relationship management without scaling your headcount.</p>`,
                   "ai-tools": `<h3>Who is this for</h3><p>Business owners who know AI tools exist, have probably tried ChatGPT once or twice, and suspect they are missing something significant but do not know where to start. The AI tools landscape in 2025 is genuinely overwhelming. There are hundreds of options for every use case and most of them overlap. The value is not in using more tools. It is in using the right two or three tools correctly for your specific business context.</p><h3>What AI tools onboarding covers</h3><p>We assess your business: what you do, how you work, what your team's technical comfort level is, and where you are losing the most time. We then identify the specific AI tools that address your actual problems, not the most popular tools or the most hyped ones. We procure or set up the tools, configure them for your use case, run an onboarding session with your team, and build a prompt library specific to your industry and services so the tools work out of the box.</p><h3>Why most businesses fail at AI adoption</h3><p>They start with the tool instead of the problem. They pick ChatGPT or Copilot because everyone is talking about them, use them generically for a week, get mediocre results, and conclude that AI is overhyped. The failure is not the tool. It is the absence of a specific use case and a specific way of using it. Onboarding fixes this by starting with your problems and working backwards to the right tools.</p><h3>What you walk away with</h3><p>A curated AI tool stack for your business. Tools set up and configured for your specific use cases. A prompt library your team can use immediately. The ability to get genuine value from AI tools rather than dabbling and giving up.</p>`,
                   "ai-agent": `<h3>Who is this for</h3><p>Founders who want AI to do a specific job in their business, not just assist with tasks. An AI agent is not a chatbot and not a workflow automation. It is a system that can reason about a goal, take a sequence of actions to achieve it, and adapt when things do not go as expected. The use cases that make sense at the SMB level are narrow but powerful: a research agent that monitors competitor pricing and summarizes weekly, a lead qualification agent that researches inbound leads before your first call, a content agent that drafts and schedules posts based on your content calendar.</p><h3>What custom AI agent setup involves</h3><p>We start with use case scoping to identify where an agent would genuinely replace meaningful work rather than create a complicated solution to a simple problem. We then design the agent architecture, build the knowledge base it works from, connect it to the tools it needs to access, and test it extensively against real scenarios before deployment. Custom agents require more time and iteration than simpler AI setups but the output is a system that does actual work independently.</p><h3>What makes this different from automation</h3><p>Workflow automation follows fixed rules. If this happens then do that. An AI agent can handle ambiguity, make decisions based on context, and figure out how to achieve a goal it has not seen before. The distinction matters when your use case involves judgment, not just pattern matching.</p><h3>What you walk away with</h3><p>A custom AI agent scoped, built, and deployed for a specific job in your business. Documentation of how it works and how to maintain it. A system that does meaningful work independently, not just faster versions of things you were already doing manually.</p>`
                 };
-                const richContent = getServiceSetting("rich_content", serviceId ? defaultRichContent[serviceId] || "" : "");
+                const rawRichContent = getServiceSetting("rich_content", serviceId ? defaultRichContent[serviceId] || "" : "");
+                const richContent = rawRichContent ? sanitizeTextGlobal(rawRichContent) : "";
                 if (!richContent) return null;
                 return (
                   <motion.div
@@ -313,7 +303,7 @@ const ServiceDetail = () => {
                       </AnimatePresence>
 
                       {!expanded && (
-                        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-background pointer-events-none" />
+                        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#FFFFFF] to-transparent pointer-events-none" />
                       )}
                     </div>
 
@@ -406,45 +396,42 @@ const ServiceDetail = () => {
                 className="sticky top-24 space-y-6"
               >
                 {/* Pricing Card */}
-                <div className="glass-card rounded-2xl p-6 border border-primary/20 relative overflow-hidden">
-                  {/* Background glow */}
-                  <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
-                  
-                  <div className="relative">
+                <div className="rounded-2xl border-2 border-[#252A30] bg-[#FFFFFF] p-6 relative">
+                  <div>
                     {/* Trust badges */}
-                    <div className="flex items-center justify-center gap-4 mb-4 pb-4 border-b border-border/50">
-                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
+                    <div className="flex items-center justify-center gap-4 mb-4 pb-4 border-b border-[#252A30]/15">
+                      <div className="flex items-center gap-1 text-xs font-medium text-[#252A30]/75">
+                        <Star className="w-3.5 h-3.5 text-[#E96900] fill-[#E96900]" />
                         <span>4.9/5 rating</span>
                       </div>
-                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Award className="w-3.5 h-3.5 text-primary" />
-                        <span>1,200+ completed</span>
+                      <div className="flex items-center gap-1 text-xs font-medium text-[#252A30]/75">
+                        <Award className="w-3.5 h-3.5 text-[#B84E00]" />
+                        <span>1,200+ delivered</span>
                       </div>
                     </div>
 
                     <div className="text-center mb-6">
-                      <p className="text-2xl font-display font-semibold text-foreground">
+                      <p className="text-2xl font-display font-bold text-[#252A30]">
                         Custom Scoped Quote
                       </p>
-                      <p className="text-sm text-muted-foreground mt-2">
-                        Exact scope and pricing confirmed transparently on your discovery call before work begins.
+                      <p className="text-sm text-[#252A30]/75 mt-2">
+                        Exact scope and region-aware pricing confirmed transparently on your discovery call before work begins.
                       </p>
                       {service.govt_or_third_party_fee && service.govt_or_third_party_fee !== '-' && (
-                        <p className="text-xs text-muted-foreground/80 mt-2">
-                          Official registry &amp; third-party fees billed transparently at actuals
+                        <p className="text-xs text-[#252A30]/65 mt-2">
+                          Official registry &amp; third-party fees itemized transparently
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-3 mb-6">
                       <div className="flex items-center gap-3 text-sm group">
-                        <Clock className="w-4 h-4 stroke-[1.5] text-primary" />
-                        <span className="text-muted-foreground">Typical processing: {getServiceSetting("processing_time", "7–15 days")}</span>
+                        <Clock className="w-4 h-4 stroke-[2] text-[#B84E00]" />
+                        <span className="text-[#252A30]/80">Typical timeline: {sanitizeTextGlobal(getServiceSetting("processing_time", "7–15 days"))}</span>
                       </div>
                       <div className="flex items-center gap-3 text-sm group">
-                        <Shield className="w-4 h-4 stroke-[1.5] text-primary" />
-                        <span className="text-muted-foreground">Compliance-backed, transparent process</span>
+                        <Shield className="w-4 h-4 stroke-[2] text-[#B84E00]" />
+                        <span className="text-[#252A30]/80">Structured, transparent delivery</span>
                       </div>
                     </div>
 
@@ -453,22 +440,22 @@ const ServiceDetail = () => {
                       <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
                     </Button>
 
-                    <Button variant="outline" className="w-full mt-3 border-border hover:bg-secondary/50" asChild>
-                      <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
-                        <MessageCircle className="w-4 h-4 mr-2 text-green-500" />
-                        Chat on WhatsApp
-                      </a>
+                    <Button variant="outline" className="w-full mt-3" asChild>
+                      <Link to="/contact">
+                        <MessageCircle className="w-4 h-4 mr-2 text-[#B84E00]" />
+                        Contact our team
+                      </Link>
                     </Button>
 
-                    <p className="text-xs text-center text-muted-foreground mt-4">
+                    <p className="text-xs text-center text-[#252A30]/65 mt-4">
                       Add more services or bundles in the next step
                     </p>
 
-                    {/* Money-back guarantee badge */}
-                    <div className="mt-4 pt-4 border-t border-border/50 text-center">
-                      <p className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-                        <Shield className="w-3.5 h-3.5 text-green-500" />
-                        <span>Satisfaction guaranteed or money back</span>
+                    {/* Satisfaction guarantee badge */}
+                    <div className="mt-4 pt-4 border-t border-[#252A30]/15 text-center">
+                      <p className="text-xs text-[#252A30]/75 flex items-center justify-center gap-1.5 font-medium">
+                        <Shield className="w-3.5 h-3.5 text-[#252A30]" />
+                        <span>Clear scope guaranteed before kickoff</span>
                       </p>
                     </div>
                   </div>

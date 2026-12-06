@@ -13,17 +13,17 @@ const breadcrumbSchema = {
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://setupr.com/" },
     { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://setupr.com/guides" },
-    { "@type": "ListItem", "position": 3, "name": "Starting a Business", "item": "https://setupr.com/guides/starting-business-india" }
+    { "@type": "ListItem", "position": 3, "name": "Starting a Business", "item": "https://setupr.com/guides/starting-a-business" }
   ]
 };
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Complete Guide to Starting a Business (2025)",
+  "headline": "Complete Guide to Starting a Business",
   "author": { "@type": "Person", "name": "Amir Khan" },
   "publisher": { "@type": "Organization", "name": "Setupr" },
-  "description": "A step-by-step guide covering business registration, compliance, and digital presence for freelancers, startups, and small businesses."
+  "description": "A step-by-step guide covering business entity formation, compliance, and digital presence for freelancers, startups, and small businesses globally."
 };
 
 const StartingBusinessGuide = () => {
@@ -31,20 +31,20 @@ const StartingBusinessGuide = () => {
     {
       icon: FileText,
       title: "1. Choose Your Business Structure",
-      content: "Decide between Sole Proprietorship (simplest, for individuals), LLP (limited liability, for partnerships), or Private Limited (for growth and funding). Each has different compliance requirements and tax implications.",
-      link: "/blog/freelancer-to-registered-business-guide"
+      content: "Decide between Sole Proprietorship (simplest for solo operators), a Limited Liability Structure (LLC / LLP for balanced flexibility and protection), or a Corporation (for equity fundraising and institutional growth). Each has different compliance and tax implications.",
+      link: "/guides/business-types"
     },
     {
       icon: Building2,
-      title: "2. Complete Business Registration",
-      content: "Register with the appropriate authority. Sole Proprietorship requires minimal registration, LLP and Private Limited need MCA registration with proper documentation.",
-      link: "/services/company-registration"
+      title: "2. Complete Business Entity Formation",
+      content: "Register with the appropriate authority in your jurisdiction. Solo structures require lighter local setup, while limited liability entities and corporations require official corporate registry filings.",
+      link: "/services/pvt-ltd"
     },
     {
       icon: Shield,
-      title: "3. Get Essential Registrations",
-      content: "Apply for Tax ID/VAT, local business licenses, and any industry-specific permits required in your jurisdiction.",
-      link: "/services/gst-registration"
+      title: "3. Get Essential Tax & Regulatory Setup",
+      content: "Apply for your business tax identification, VAT or sales tax registration where required, and applicable government business certifications.",
+      link: "/services/gst"
     },
     {
       icon: Globe,
@@ -55,7 +55,7 @@ const StartingBusinessGuide = () => {
     {
       icon: CheckCircle2,
       title: "5. Open Business Banking",
-      content: "Open a current account in your business name. Keep personal and business finances separate from day one.",
+      content: "Open a dedicated business bank account under your registered entity name. Keep personal and business finances separate from day one.",
       link: "/services"
     },
     {
@@ -69,9 +69,9 @@ const StartingBusinessGuide = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <Helmet>
-        <title>Complete Guide to Starting a Business (2025) | Setupr</title>
-        <meta name="description" content="Step-by-step guide to starting a business. Covers business registration, compliance, and digital presence for freelancers and startups." />
-        <link rel="canonical" href="https://setupr.com/guides/starting-business-india" />
+        <title>Complete Guide to Starting a Business | Setupr</title>
+        <meta name="description" content="Step-by-step guide to starting a business globally. Covers business formation, tax registration, compliance, and digital presence for founders." />
+        <link rel="canonical" href="https://setupr.com/guides/starting-a-business" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
@@ -79,7 +79,7 @@ const StartingBusinessGuide = () => {
       <AnimatedGridBackground />
       <Navbar />
       
-      <main className="pt-24 pb-16 relative z-10">
+      <main className="pt-32 md:pt-36 pb-16 relative z-10">
         <div className="container px-4 md:px-6 max-w-4xl">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
@@ -108,11 +108,9 @@ const StartingBusinessGuide = () => {
               A practical, step-by-step guide for freelancers, consultants, and startup founders who want to start a legitimate business.
             </p>
             <div className="flex items-center gap-4 mt-6 text-sm text-muted-foreground">
-              <span>By <Link to="/author/amir-khan" className="text-primary hover:underline">Amir Khan</Link></span>
+              <span>By <Link to="/team/amir-khan" className="text-primary hover:underline">Amir Khan</Link></span>
               <span>•</span>
               <span>15 min read</span>
-              <span>•</span>
-              <span>Updated January 2025</span>
             </div>
           </motion.div>
 
@@ -121,7 +119,7 @@ const StartingBusinessGuide = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="prose prose-invert max-w-none mb-12"
+            className="max-w-none mb-12"
           >
             <div className="glass-card rounded-xl p-6 md:p-8 border border-border/50">
               <h2 className="text-xl font-semibold text-foreground mt-0 mb-4">Who is this guide for?</h2>
@@ -206,8 +204,8 @@ const StartingBusinessGuide = () => {
             <h3 className="text-xl font-semibold mb-6">Related Guides & Resources</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <Link to="/guides/business-types" className="glass-card rounded-xl p-4 border border-border/50 hover:border-primary/30 transition-colors group">
-                <h4 className="font-medium text-foreground group-hover:text-primary transition-colors">Business Types Explained</h4>
-                <p className="text-sm text-muted-foreground mt-1">Sole Prop vs LLP vs Pvt Ltd: which is right for you?</p>
+                <h4 className="font-medium text-foreground group-hover:text-primary transition-colors">Business Structures Explained</h4>
+                <p className="text-sm text-muted-foreground mt-1">Sole Proprietorship vs LLC vs Corporation: which fits your stage?</p>
               </Link>
               <Link to="/blog/compliance-checklist-after-company-registration" className="glass-card rounded-xl p-4 border border-border/50 hover:border-primary/30 transition-colors group">
                 <h4 className="font-medium text-foreground group-hover:text-primary transition-colors">Compliance Checklist</h4>

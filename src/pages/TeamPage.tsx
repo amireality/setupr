@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { AnimatedGridBackground } from "@/components/ui/animated-grid-background";
 import { useAuthors } from "@/hooks/useAuthors";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
+import { resolveGlobalSetting } from "@/lib/sanitizeGlobalCopy";
 
 const teamSchema = {
   "@context": "https://schema.org",
@@ -23,7 +24,7 @@ const TeamPage = () => {
   const { data: settings = [] } = useSiteSettingsByCategory("team");
 
   const getSetting = (key: string, fallback: string) =>
-    settings.find((s) => s.key === key)?.value || fallback;
+    resolveGlobalSetting(settings.find((s) => s.key === key)?.value, fallback);
 
   const pageTitle = getSetting("team_page_title", "Meet the People Behind Setupr");
   const pageSubtitle = getSetting("team_page_subtitle", "We're building systems and resources to help early founders start their journey with clarity.");
@@ -50,7 +51,7 @@ const TeamPage = () => {
       <AnimatedGridBackground />
       <Navbar />
 
-      <main className="pt-24 pb-16 relative z-10">
+      <main className="pt-32 md:pt-36 pb-16 relative z-10">
         <div className="container px-4 md:px-6 max-w-5xl mx-auto">
           {/* Back link */}
           <motion.div

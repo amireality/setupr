@@ -6,26 +6,23 @@ import Footer from "@/components/Footer";
 import { AnimatedGridBackground } from "@/components/ui/animated-grid-background";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { 
-  Bot, 
-  Terminal, 
-  Share2, 
-  ExternalLink, 
-  CheckCircle2, 
-  Chrome, 
-  ArrowRight, 
-  Copy, 
-  Check, 
-  Cpu, 
-  Layers, 
-  Code2, 
-  Globe, 
-  ShieldCheck, 
-  Workflow, 
-  Zap,
-  Boxes
+import {
+  Bot,
+  FileCode2,
+  ExternalLink,
+  CheckCircle2,
+  ArrowRight,
+  Copy,
+  Check,
+  Cpu,
+  Layers,
+  Code2,
+  Globe,
+  Workflow,
 } from "lucide-react";
 import { useSeoSettings } from "@/hooks/useSeoSettings";
+import { HairlineExploded, HairlineRelay } from "@/components/ui/hairline";
+import { SetuprBlocks } from "@/components/ui/SetuprBlocks";
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -76,7 +73,7 @@ const Lab = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background relative selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-[#F7F3EA] text-[#252A30] relative selection:bg-[#E96900]/20 selection:text-[#252A30]">
       <Helmet>
         <title>{seo?.title || "Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions"}</title>
         <meta 
@@ -96,99 +93,82 @@ const Lab = () => {
         </script>
       </Helmet>
 
-      <AnimatedGridBackground className="opacity-20" />
-      
       <Navbar />
 
-      <main className="relative z-10 pt-24 md:pt-32 pb-24">
+      <main className="relative z-10 pt-24 md:pt-32 pb-20">
         {/* Hero Section */}
-        <div className="container px-4 md:px-6 mb-20 md:mb-24">
+        <div className="container px-4 md:px-6 mb-16 md:mb-20">
           <div className="max-w-3xl mx-auto text-center">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs font-medium text-[#f08243] mb-4"
-            >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#E6EDF7] border-2 border-[#0D0D0D] font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0D] mb-6">
               Setupr Lab · Product &amp; R&amp;D Hub
-            </motion.p>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#efe9de] leading-[1.1] mb-6 text-balance"
-            >
-              Where AI Agents &amp; Modern Software Are <span className="text-[#f08243]">Engineered</span>
-            </motion.h1>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] text-[#0D0D0D] leading-[1.06] mb-6 text-balance">
+              Where AI Agents &amp; Modern Software Are{" "}
+              <span className="poster-highlight mt-1">Engineered</span>
+            </h1>
 
             {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto"
-            >
-              Setupr is an ecosystem. Beyond our bespoke digital solutions, <strong className="text-foreground font-semibold">Setupr Lab</strong> builds open-source developer infrastructure, autonomous AI tools, Model Context Protocol (MCP) servers, and browser extensions for modern founders.
-            </motion.p>
+            <p className="text-base sm:text-lg md:text-xl text-[#4A4A48] leading-relaxed mb-8 max-w-2xl mx-auto">
+              Setupr is a global technology platform. Alongside our digital delivery and business infrastructure,{" "}
+              <strong className="text-[#0D0D0D] font-semibold">Setupr Lab</strong> builds open-source developer tools, Model Context Protocol (MCP) servers, and browser extensions for modern founders worldwide.
+            </p>
 
             {/* Quick Stats/Badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-muted-foreground"
-            >
-              <span className="px-3 py-1.5 rounded-lg bg-card/60 border border-border/60 flex items-center gap-1.5">
-                <Code2 className="w-3.5 h-3.5 text-primary" /> Open Source First
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#0D0D0D]">
+              <span className="px-3.5 py-2 bg-[#FFFFFF] border-2 border-[#0D0D0D] flex items-center gap-1.5 font-semibold shadow-[2px_2px_0_#0D0D0D]">
+                <Code2 className="w-3.5 h-3.5 text-[#E96900]" /> Open Source First
               </span>
-              <span className="px-3 py-1.5 rounded-lg bg-card/60 border border-border/60 flex items-center gap-1.5">
-                <Bot className="w-3.5 h-3.5 text-primary" /> MCP Native
+              <span className="px-3.5 py-2 bg-[#FFFFFF] border-2 border-[#0D0D0D] flex items-center gap-1.5 font-semibold shadow-[2px_2px_0_#0D0D0D]">
+                <Bot className="w-3.5 h-3.5 text-[#E96900]" /> MCP Native
               </span>
-              <span className="px-3 py-1.5 rounded-lg bg-card/60 border border-border/60 flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-primary" /> Zero Dashboard Overhead
+              <span className="px-3.5 py-2 bg-[#FFFFFF] border-2 border-[#0D0D0D] flex items-center gap-1.5 font-semibold shadow-[2px_2px_0_#0D0D0D]">
+                <Globe className="w-3.5 h-3.5 text-[#E96900]" /> Zero Dashboard Overhead
               </span>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Flagship Product: Blew by Setupr */}
-        <section className="container px-4 md:px-6 mb-24 md:mb-28">
+        <section className="container px-4 md:px-6 mb-20 md:mb-24">
           <div className="max-w-5xl mx-auto">
-            <div className="relative rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] p-6 sm:p-8 md:p-12 overflow-hidden">
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div className="lg:col-span-7 space-y-6">
-                  <p className="text-xs font-medium text-[#f08243]">
+            <div className="rounded-3xl border-2 border-[#252A30] bg-[#FFFFFF] p-6 sm:p-8 md:p-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7 space-y-5">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#C9BCEB] border border-[#252A30] text-xs font-semibold text-[#252A30]">
                     Flagship Product
-                  </p>
+                  </span>
 
-                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#efe9de]">
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#252A30]">
                     Blew by Setupr
                   </h2>
 
-                  <p className="text-lg font-medium text-[#efe9de]/90 leading-snug">
+                  <p className="text-lg font-semibold text-[#252A30] leading-snug">
                     The zero-dashboard social media autopilot for AI agents &amp; founders.
                   </p>
 
-                  <p className="text-sm md:text-base text-[#aaa398] leading-relaxed">
-                    Skip clunky schedulers, rotated API tokens, and extra dashboards. <strong className="text-[#efe9de] font-medium">Blew</strong> lets AI agents in Cursor, Claude Desktop, Antigravity, or ChatGPT publish and syndicate posts directly to <strong className="text-[#efe9de] font-medium">X (Twitter)</strong> and <strong className="text-[#efe9de] font-medium">LinkedIn</strong> via your authenticated browser session.
+                  <p className="text-sm md:text-base text-[#252A30]/75 leading-relaxed">
+                    Skip clunky schedulers, rotated API tokens, and extra dashboards.{" "}
+                    <strong className="text-[#252A30] font-semibold">Blew</strong> lets AI agents in Cursor, Claude Desktop, Antigravity, or ChatGPT publish and syndicate posts directly to{" "}
+                    <strong className="text-[#252A30] font-semibold">X (Twitter)</strong> and{" "}
+                    <strong className="text-[#252A30] font-semibold">LinkedIn</strong> via your authenticated browser session.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
-                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#252A30]">
+                      <CheckCircle2 className="w-4 h-4 stroke-[2] text-[#E96900] shrink-0 mt-0.5" />
                       <span>Model Context Protocol (MCP) native</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
-                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#252A30]">
+                      <CheckCircle2 className="w-4 h-4 stroke-[2] text-[#E96900] shrink-0 mt-0.5" />
                       <span>Zero SaaS dashboards to log into</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
-                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#252A30]">
+                      <CheckCircle2 className="w-4 h-4 stroke-[2] text-[#E96900] shrink-0 mt-0.5" />
                       <span>Multi-platform: X &amp; LinkedIn</span>
                     </div>
-                    <div className="flex items-start gap-2 text-sm text-[#efe9de]/90">
-                      <CheckCircle2 className="w-4 h-4 stroke-[1.5] text-[#f08243] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm text-[#252A30]">
+                      <CheckCircle2 className="w-4 h-4 stroke-[2] text-[#E96900] shrink-0 mt-0.5" />
                       <span>Free &amp; open-source on GitHub</span>
                     </div>
                   </div>
@@ -207,7 +187,7 @@ const Lab = () => {
                     </Button>
                     <Button variant="outline" size="lg" asChild>
                       <Link to="/contact" className="inline-flex items-center gap-2">
-                        Request Enterprise Setup
+                        Request Custom Integration
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </Button>
@@ -215,41 +195,46 @@ const Lab = () => {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="rounded-xl border border-[rgba(239,233,222,0.08)] bg-[#12110f] p-5 font-mono text-xs relative">
-                    <div className="flex items-center justify-between pb-3 border-b border-[rgba(239,233,222,0.08)] mb-4">
+                  <div className="rounded-2xl border-2 border-[#252A30] bg-[#E9DDC9] p-5 font-mono text-xs relative">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#252A30]/20 mb-4">
                       <div className="flex items-center gap-2">
-                        <Terminal className="w-3.5 h-3.5 stroke-[1.5] text-[#f08243]" />
-                        <span className="text-[11px] text-[#958e83]">claude_desktop_config.json</span>
+                        <FileCode2 className="w-4 h-4 stroke-[2] text-[#B84E00]" />
+                        <span className="text-[11px] font-semibold text-[#252A30]">claude_desktop_config.json</span>
                       </div>
                       <button
                         type="button"
                         onClick={handleCopyCode}
-                        className="text-[#958e83] hover:text-[#efe9de] transition-colors px-1.5 py-1 rounded inline-flex items-center gap-1 text-[11px] font-sans"
+                        className="text-[#252A30] hover:bg-[#FFFFFF]/80 transition-colors px-2 py-1 rounded-md border border-[#252A30]/20 bg-[#FFFFFF] inline-flex items-center gap-1 text-[11px] font-sans font-semibold"
                         title="Copy configuration"
                         aria-label={copiedCode ? "Copied configuration" : "Copy configuration"}
                       >
                         {copiedCode ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#f08243]" />
-                            <span className="text-[#f08243]">Copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#B84E00]" />
+                            <span className="text-[#B84E00]">Copied</span>
                           </>
                         ) : (
-                          <Copy className="w-3.5 h-3.5" />
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Copy</span>
+                          </>
                         )}
                       </button>
                     </div>
 
-                    <pre className="text-[#efe9de]/85 overflow-x-auto leading-relaxed text-[11px] mb-4">
-                      <code>{mcpConfigCode}</code>
-                    </pre>
+                    <div className="rounded-xl border border-[#252A30]/20 bg-[#FFFFFF] p-4 mb-4 overflow-x-auto">
+                      <pre className="text-[#252A30] leading-relaxed text-[11px]">
+                        <code>{mcpConfigCode}</code>
+                      </pre>
+                    </div>
 
-                    <div className="pt-3 border-t border-[rgba(239,233,222,0.08)] text-[11px] space-y-1.5">
-                      <div className="text-[#958e83]">MCP call trace</div>
-                      <div className="text-[#efe9de] font-medium">
+                    <div className="pt-3 border-t border-[#252A30]/20 text-[11px] space-y-1.5">
+                      <div className="text-[#252A30]/70 font-sans font-medium">MCP call trace</div>
+                      <div className="text-[#252A30] font-semibold break-all">
                         blew publish --x &quot;Launching Blew by Setupr&quot; --linkedin
                       </div>
-                      <div className="text-[#f08243]">Published to X (@amireality)</div>
-                      <div className="text-[#f08243]">Distributed to LinkedIn Post #8492</div>
+                      <div className="text-[#B84E00] font-semibold">Published to X (@amireality)</div>
+                      <div className="text-[#B84E00] font-semibold">Distributed to LinkedIn Post #8492</div>
                     </div>
                   </div>
                 </div>
@@ -258,77 +243,84 @@ const Lab = () => {
           </div>
         </section>
 
-        {/* The Setupr Ecosystem: 3 Pillars */}
-        <section className="container px-4 md:px-6 mb-24 md:mb-28">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-14">
-              <p className="text-xs font-medium text-[#f08243] mb-3">
-                Architecture &amp; divisions
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#efe9de] mb-4">
-                The Setupr Technology Ecosystem
-              </h2>
-              <p className="text-[#aaa398] max-w-xl mx-auto text-sm md:text-base leading-relaxed">
-                Setupr operates distinct engineering, delivery, and automation lines under one accountable team.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
-                <div>
-                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
-                    <Cpu className="w-5 h-5 stroke-[1.5]" />
-                  </div>
-                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 01 · R&amp;D</p>
-                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
-                    Setupr Lab
-                  </h3>
-                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
-                    Open-source software, Model Context Protocol (MCP) servers, browser extensions (Blew), and autonomous AI agent toolkits.
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)] text-xs text-[#f08243] font-medium flex items-center gap-1">
-                  Active Innovation Hub <ArrowRight className="w-3.5 h-3.5" />
-                </div>
+        {/* The Setupr Ecosystem: 3 Pillars on Sand Beige */}
+        <section className="bg-[#E9DDC9] border-y-2 border-[#252A30] py-16 md:py-24 mb-20">
+          <div className="container px-4 md:px-6">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12 md:mb-14">
+                <p className="text-xs font-semibold text-[#B84E00] uppercase tracking-wider mb-3">
+                  Architecture &amp; divisions
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-[#252A30] mb-4">
+                  The Setupr Technology Ecosystem
+                </h2>
+                <p className="text-[#252A30]/75 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                  Setupr operates distinct engineering, delivery, and automation lines under one accountable team.
+                </p>
               </div>
 
-              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
-                <div>
-                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
-                    <Layers className="w-5 h-5 stroke-[1.5]" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="border-2 border-[#0D0D0D] bg-[#E6EDF7] p-6 sm:p-8 flex flex-col justify-between shadow-[4px_4px_0_#0D0D0D]">
+                  <div>
+                    <div className="mb-4 border-2 border-[#0D0D0D] overflow-hidden bg-[#0D0D0D]">
+                      <img
+                        src="/images/editorial/art-perspective-grid.jpg"
+                        alt="Deep 3D digital grid corridor representing Setupr Lab developer architecture"
+                        className="w-full h-40 object-cover object-center"
+                        loading="lazy"
+                      />
+                    </div>
+                    <p className="text-xs font-mono font-semibold text-[#252A30]/70 mb-2">Division 01 · R&amp;D</p>
+                    <h3 className="font-display text-xl font-bold text-[#252A30] mb-2">
+                      Setupr Lab
+                    </h3>
+                    <p className="text-sm text-[#252A30]/80 leading-relaxed mb-4">
+                      Open-source software, Model Context Protocol (MCP) servers, browser extensions (Blew), and autonomous AI agent toolkits.
+                    </p>
                   </div>
-                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 02 · Solutions</p>
-                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
-                    Setupr Services
-                  </h3>
-                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
-                    Bespoke web engineering, WhatsApp &amp; payment gateway integrations, custom CRM automations, and turnkey business formation.
-                  </p>
+                  <div className="pt-4 border-t border-[#252A30]/20 text-xs text-[#252A30] font-semibold flex items-center gap-1">
+                    Active Innovation Hub <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
                 </div>
-                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
-                  <Link to="/services" className="text-xs text-[#aaa398] hover:text-[#f08243] transition-colors flex items-center gap-1">
-                    Explore Services Catalog <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
 
-              <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:bg-[#22201d] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-8 flex flex-col justify-between transition-[border-color,background-color] duration-150">
-                <div>
-                  <div className="w-10 h-10 rounded-lg bg-[#161513] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#f08243] mb-5">
-                    <Workflow className="w-5 h-5 stroke-[1.5]" />
+                <div className="rounded-2xl border-2 border-[#252A30] bg-[#FFFFFF] p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="mb-4 border-2 border-[#0D0D0D] bg-[#F7F3EA] p-2">
+                      <HairlineExploded plateColor="#F7F3EA" play intensity={0.6} />
+                    </div>
+                    <p className="text-xs font-mono font-semibold text-[#252A30]/70 mb-2">Division 02 · Solutions</p>
+                    <h3 className="font-display text-xl font-bold text-[#252A30] mb-2">
+                      Setupr Services
+                    </h3>
+                    <p className="text-sm text-[#252A30]/75 leading-relaxed mb-4">
+                      Bespoke web engineering, messaging &amp; payment gateway integrations, custom CRM workflows, and global business formation.
+                    </p>
                   </div>
-                  <p className="text-xs font-mono text-[#958e83] mb-2">Division 03 · Automations</p>
-                  <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2">
-                    Setupr Automations
-                  </h3>
-                  <p className="text-sm text-[#aaa398] leading-relaxed mb-4">
-                    Autonomous operations for modern scale. Custom WhatsApp bots, automated payment reconciliation, multi-app CRM sync, and AI assistants.
-                  </p>
+                  <div className="pt-4 border-t border-[#252A30]/15">
+                    <Link to="/services" className="text-xs font-semibold text-[#B84E00] hover:underline flex items-center gap-1">
+                      Explore Services Catalog <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
-                  <Link to="/services" className="text-xs text-[#aaa398] hover:text-[#f08243] transition-colors flex items-center gap-1">
-                    Explore Automations Catalog <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+
+                <div className="rounded-2xl border-2 border-[#252A30] bg-[#C9BCEB] p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="mb-4 border-2 border-[#0D0D0D] bg-[#FFFFFF] p-2">
+                      <HairlineRelay plateColor="#FFFFFF" play intensity={0.6} />
+                    </div>
+                    <p className="text-xs font-mono font-semibold text-[#252A30]/70 mb-2">Division 03 · Automations</p>
+                    <h3 className="font-display text-xl font-bold text-[#252A30] mb-2">
+                      Setupr Automations
+                    </h3>
+                    <p className="text-sm text-[#252A30]/80 leading-relaxed mb-4">
+                      Autonomous operations for modern scale. Custom messaging workflows, payment reconciliation, multi-app CRM sync, and AI assistants.
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[#252A30]/20">
+                    <Link to="/services" className="text-xs font-semibold text-[#252A30] hover:underline flex items-center gap-1">
+                      Explore Automations Catalog <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -336,25 +328,25 @@ const Lab = () => {
         </section>
 
         {/* Future Lab Initiatives */}
-        <section className="container px-4 md:px-6 mb-20">
+        <section className="container px-4 md:px-6 mb-12">
           <div className="max-w-5xl mx-auto">
-            <div className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] p-8 md:p-12">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-[#f08243] mb-3">
+            <div className="rounded-3xl border-2 border-[#252A30] bg-[#B8C8A8] p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-8">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#252A30]/75 mb-3">
                   What&apos;s next at Setupr Lab
                 </p>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#efe9de] mb-4">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#252A30] mb-4">
                   Building infrastructure for autonomous solo &amp; small-team companies.
                 </h3>
-                <p className="text-[#aaa398] text-sm sm:text-base leading-relaxed mb-6">
+                <p className="text-[#252A30]/80 text-sm sm:text-base leading-relaxed mb-6">
                   Setupr Lab builds open protocols, connectors, and browser tooling that bridge autonomous reasoning with real-world company execution.
                 </p>
-                
+
                 <div className="flex flex-wrap items-center gap-4">
                   <Button variant="hero" asChild>
-                    <a 
-                      href="https://github.com/amireality" 
-                      target="_blank" 
+                    <a
+                      href="https://github.com/amireality"
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2"
                     >
@@ -365,6 +357,12 @@ const Lab = () => {
                   <Button variant="outline" asChild>
                     <Link to="/contact">Collaborate with Us</Link>
                   </Button>
+                </div>
+              </div>
+
+              <div className="md:col-span-4 flex justify-center">
+                <div className="w-full max-w-[260px] border-2 border-[#0D0D0D] bg-[#FFFFFF] p-3 shadow-[4px_4px_0_#0D0D0D]">
+                  <SetuprBlocks plateColor="#FFFFFF" highlightColor="#E96900" play />
                 </div>
               </div>
             </div>

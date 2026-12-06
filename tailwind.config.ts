@@ -14,11 +14,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Sora', 'sans-serif'],
-        body: ['Outfit', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
+        setupr: {
+          paper: "#F4F3EE",
+          ivory: "#F4F3EE",
+          beige: "#E8E5DC",
+          orange: "#E96900",
+          yellow: "#F7C600",
+          blue: "#2B5FD9",
+          blueMist: "#E6EDF7",
+          black: "#0D0D0D",
+          ink: "#0D0D0D",
+          white: "#FFFFFF",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

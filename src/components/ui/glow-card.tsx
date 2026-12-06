@@ -9,29 +9,13 @@ interface GlowCardProps {
   glowColor?: "primary" | "secondary" | "accent";
 }
 
-export const GlowCard = ({ children, className, glowColor = "primary" }: GlowCardProps) => {
-  const glowColors = {
-    primary: "group-hover:shadow-[0_0_40px_-8px_hsl(24_95%_53%/0.4)]",
-    secondary: "group-hover:shadow-[0_0_40px_-8px_hsl(220_15%_50%/0.3)]",
-    accent: "group-hover:shadow-[0_0_40px_-8px_hsl(30_100%_50%/0.4)]",
-  };
-
+export const GlowCard = ({ children, className }: GlowCardProps) => {
   return (
     <div className={cn("group relative", className)}>
-      {/* Gradient border effect */}
-      <div 
-        className="absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background: "linear-gradient(135deg, hsl(24 95% 53% / 0.5) 0%, transparent 40%, transparent 60%, hsl(30 100% 50% / 0.3) 100%)",
-        }}
-      />
-      
-      {/* Card content */}
-      <div 
+      <div
         className={cn(
-          "relative glass-card rounded-2xl transition-all duration-500",
-          glowColors[glowColor],
-          "group-hover:border-primary/30"
+          "relative bg-[#FFFFFF] border-2 border-[#252A30]/15 rounded-2xl transition-colors duration-200",
+          "group-hover:border-[#252A30]"
         )}
       >
         {children}

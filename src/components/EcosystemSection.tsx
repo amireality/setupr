@@ -1,192 +1,153 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Bot, Code2, Cpu, ExternalLink, Globe, Layers, Workflow } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { SectionHeader } from "@/components/ui/section-header";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const ECOSYSTEM_TRACKS = [
+  {
+    name: "Setupr Lab & Blew MCP",
+    tag: "AI Tooling & Runtimes",
+    description:
+      "Containerized developer tooling, zero-overhead MCP servers, and reproducible AI engineering environments built inside Setupr Lab.",
+    href: "/lab",
+    cta: "Inspect Setupr Lab",
+    accentBar: "bg-[#E96900]",
+    surface: "bg-[#F4F3EE]",
+  },
+  {
+    name: "Setupr Digital Engineering",
+    tag: "Web, APIs & Pipelines",
+    description:
+      "Production React and Next.js platforms, API connectors, billing rails, and automated customer workflows engineered as one maintainable system.",
+    href: "/services#digital-presence",
+    cta: "Explore digital systems",
+    accentBar: "bg-[#F7C600]",
+    surface: "bg-[#FFFFFF]",
+  },
+  {
+    name: "Setupr Entity Operations",
+    tag: "Charters & Governance",
+    description:
+      "Global entity incorporation, corporate compliance schedules, contracting workflows, and operational playbooks tailored to each jurisdiction.",
+    href: "/services#business-formation",
+    cta: "Review formation services",
+    accentBar: "bg-[#2B5FD9]",
+    surface: "bg-[#E6EDF7]",
+  },
+];
+
 export const EcosystemSection = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.to(".runway-image-parallax", {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".runway-poster-frame",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.from(".ecosystem-track-card", {
+          x: 24,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".ecosystem-tracks-col",
+            start: "top 80%",
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="py-16 md:py-24 relative border-t border-[rgba(239,233,222,0.08)] bg-[#161513]">
-      <div className="container px-4 md:px-6">
+    <section
+      ref={sectionRef}
+      className="py-16 md:py-24 bg-[#222C2E] text-[#F4F3EE] border-b-2 border-[#0D0D0D] overflow-hidden"
+    >
+      <div className="container mx-auto px-6 max-w-7xl">
         <SectionHeader
-          badge="The Setupr ecosystem"
-          title="Three divisions built to work together"
-          subtitle="We combine open-source AI software, bespoke web engineering, and global business operations so founders work with one team instead of five vendors."
-          alignment="center"
+          inverted
+          badge="Parallel Infrastructure"
+          title={
+            <>
+              Two coordinated tracks.{" "}
+              <span className="inline-block bg-[#E96900] text-[#0D0D0D] px-2.5 py-0.5 mt-1">
+                One aligned runway.
+              </span>
+            </>
+          }
+          subtitle="Software velocity and business operations should never pull in opposite directions. Setupr aligns your digital stack, automations, and legal entity on a single runway."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {/* Division 1: Setupr Lab */}
-          <div
-            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-xs font-mono text-[#f08243]">Division 01 · Products</span>
-                <Cpu className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
-              </div>
-
-              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
-                Setupr Lab
-              </h3>
-
-              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
-                Our software lab. Home to <strong className="font-medium text-[#efe9de]">Blew by Setupr</strong>, Model Context Protocol servers, and browser utilities for founders.
-              </p>
-
-              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-[#958e83]">
-                  <span>Flagship product</span>
-                  <span className="text-[#4cc38a] font-mono">Open source</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left Column: Overhead Twin Jets Alignment Visual */}
+          <div className="lg:col-span-5">
+            <div className="runway-poster-frame h-full min-h-[380px] border-2 border-[#F4F3EE]/35 bg-[#192123] flex flex-col justify-between overflow-hidden">
+              <div className="relative flex-1 overflow-hidden min-h-[320px]">
+                <img
+                  src="/images/reference/runway-alignment.jpg"
+                  alt="Overhead twin orange and white aircraft aligned side by side on tarmac grid"
+                  className="runway-image-parallax w-full h-[112%] -mt-[6%] object-cover object-center"
+                  loading="eager"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0D0D0D]/90 via-[#0D0D0D]/55 to-transparent">
+                  <p className="text-sm text-[#F4F3EE] font-medium leading-snug">
+                    Engineering shipping speed paired side-by-side with durable company structure.
+                  </p>
                 </div>
-                <div className="text-[#efe9de] font-medium pt-0.5">
-                  Blew Publishing &amp; MCP Hub
-                </div>
-                <div className="text-[#958e83]">Direct publishing across X, LinkedIn, and Threads</div>
               </div>
-
-              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
-                <li className="flex items-center gap-2.5">
-                  <Bot className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Blew MCP Server &amp; Chrome extension</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Code2 className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Persistent agent memory server</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Globe className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Open-source founder tooling</span>
-                </li>
-              </ul>
             </div>
+          </div>
 
-            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)] flex items-center justify-between gap-3">
-              <Button variant="outline" size="sm" asChild className="flex-1">
-                <Link to="/lab" className="inline-flex items-center justify-center gap-1.5">
-                  <span>Explore Setupr Lab</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </Button>
-              <a
-                href="https://github.com/amireality/blew-by-setupr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#958e83] hover:text-[#efe9de] inline-flex items-center gap-1 transition-colors shrink-0"
+          {/* Right Column: Three Coordinated Track Cards */}
+          <div className="ecosystem-tracks-col lg:col-span-7 flex flex-col justify-between gap-4">
+            {ECOSYSTEM_TRACKS.map((track) => (
+              <Link
+                key={track.name}
+                to={track.href}
+                className={`ecosystem-track-card group block border-2 border-[#0D0D0D] ${track.surface} text-[#0D0D0D] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#E96900]`}
               >
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Division 2: Setupr Services */}
-          <div
-            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-xs font-mono text-[#958e83]">Division 02 · Engineering &amp; Setup</span>
-                <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
-              </div>
-
-              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
-                Setupr Services
-              </h3>
-
-              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
-                Turnkey company formation and production websites built with integrated payments, authentication, and analytics ready on launch day.
-              </p>
-
-              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-[#958e83]">
-                  <span>Web &amp; registration stack</span>
-                  <span className="text-[#f08243] font-mono tabular-figures">22 ms TTFB</span>
+                <div className="flex flex-col sm:flex-row">
+                  <div className={`w-full sm:w-3 h-2 sm:h-auto shrink-0 ${track.accentBar}`} />
+                  <div className="flex-1 p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="bg-[#0D0D0D] text-[#F4F3EE] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
+                        {track.tag}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0D0D0D] tracking-tight mb-2">
+                      {track.name}
+                    </h3>
+                    <p className="text-sm text-[#4A4A48] leading-relaxed mb-4">
+                      {track.description}
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0D0D0D] group-hover:text-[#E96900]">
+                      <span>{track.cta}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
                 </div>
-                <div className="text-[#efe9de] font-medium pt-0.5">
-                  Entity Formation + React Storefront
-                </div>
-                <div className="text-[#958e83]">Connected to Stripe, custom domains &amp; email</div>
-              </div>
-
-              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
-                <li className="flex items-center gap-2.5">
-                  <Code2 className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Custom React and Next.js websites</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Payment gateways, auth, and CRM sync</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Globe className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Global business formation and compliance</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
-              <Button variant="outline" size="sm" asChild className="w-full">
-                <Link to="/services" className="inline-flex items-center justify-center gap-1.5">
-                  <span>Browse services catalog</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Division 3: Setupr Automations */}
-          <div
-            className="rounded-2xl border border-[rgba(239,233,222,0.08)] bg-[#1c1a18] hover:border-[rgba(239,233,222,0.16)] p-6 sm:p-7 flex flex-col justify-between transition-[border-color] duration-150"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-xs font-mono text-[#958e83]">Division 03 · Operations</span>
-                <Workflow className="w-4 h-4 stroke-[1.5] text-[#958e83]" />
-              </div>
-
-              <h3 className="font-display text-xl font-medium text-[#efe9de] mb-2.5">
-                Setupr Automations
-              </h3>
-
-              <p className="text-sm text-[#aaa398] leading-relaxed mb-5">
-                Automated client workflows that eliminate manual copy-pasting across WhatsApp Business, payment alerts, invoices, and lead capture.
-              </p>
-
-              <div className="p-3.5 rounded-xl bg-[#161513] border border-[rgba(239,233,222,0.08)] text-xs mb-5 space-y-1">
-                <div className="flex items-center justify-between text-[#958e83]">
-                  <span>Workflow runtime</span>
-                  <span className="text-[#4cc38a] font-mono">24/7 active</span>
-                </div>
-                <div className="text-[#efe9de] font-medium pt-0.5">
-                  Webhook → AI Triage → WhatsApp
-                </div>
-                <div className="text-[#958e83]">Reliable execution across connected apps</div>
-              </div>
-
-              <ul className="space-y-2.5 mb-6 text-xs text-[#aaa398]">
-                <li className="flex items-center gap-2.5">
-                  <Bot className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>WhatsApp Cloud customer assistants</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Workflow className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Automated payment reconciliation</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Layers className="w-4 h-4 stroke-[1.5] text-[#958e83] shrink-0" />
-                  <span>Lead routing and CRM ingestion</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-4 border-t border-[rgba(239,233,222,0.08)]">
-              <Button variant="outline" size="sm" asChild className="w-full">
-                <Link to="/services" className="inline-flex items-center justify-center gap-1.5">
-                  <span>Explore automations</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </Button>
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

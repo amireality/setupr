@@ -1,4 +1,5 @@
-import { IndianRupee } from "lucide-react";
+import { Receipt } from "lucide-react";
+import { toGlobalService } from "@/lib/sanitizeGlobalCopy";
 import {
   Table,
   TableBody,
@@ -40,21 +41,22 @@ const PricingBreakdown = ({ services }: PricingBreakdownProps) => {
               <TableHeader>
                 <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead className="font-semibold text-foreground">Service</TableHead>
-                  <TableHead className="text-right font-semibold text-foreground">Setupr Fee</TableHead>
-                  <TableHead className="text-right font-semibold text-foreground">Govt / Other</TableHead>
+                  <TableHead className="text-right font-semibold text-foreground">Scope / Estimate</TableHead>
+                  <TableHead className="text-right font-semibold text-foreground">Registry / 3rd-Party</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {services.map((serviceId) => {
-                  const service = getServiceById(serviceId);
-                  if (!service) return null;
+                  const raw = getServiceById(serviceId);
+                  if (!raw) return null;
+                  const service = toGlobalService(raw);
                   return (
                     <TableRow key={serviceId} className="border-border/50 hover:bg-secondary/30">
                       <TableCell className="text-foreground">{service.service_name}</TableCell>
                       <TableCell className="text-right">
-                        <span className="flex items-center justify-end gap-1 text-foreground">
-                          <IndianRupee className="w-4 h-4" />
-                          {formatPrice(service.setupr_fee_inr)}
+                        <span className="flex items-center justify-end gap-1.5 text-foreground font-medium">
+                          <Receipt className="w-4 h-4 text-[#B84E00]" />
+                          Custom Scoped
                         </span>
                       </TableCell>
                       <TableCell className="text-right text-muted-foreground text-sm">
@@ -64,13 +66,12 @@ const PricingBreakdown = ({ services }: PricingBreakdownProps) => {
                   );
                 })}
               </TableBody>
-              <TableFooter className="bg-primary/5 border-t border-border/50">
+              <TableFooter className="bg-[#E9DDC9]/70 border-t border-border/50">
                 <TableRow className="hover:bg-transparent">
-                  <TableCell className="font-semibold text-foreground">Total (Setupr fees)</TableCell>
+                  <TableCell className="font-semibold text-foreground">Total Scope</TableCell>
                   <TableCell className="text-right">
-                    <span className="flex items-center justify-end gap-1 font-bold text-lg text-primary">
-                      <IndianRupee className="w-5 h-5" />
-                      {formatPrice(total)}
+                    <span className="flex items-center justify-end gap-1.5 font-bold text-base text-[#B84E00]">
+                      Confirmed on call ({services.length} selected)
                     </span>
                   </TableCell>
                   <TableCell></TableCell>

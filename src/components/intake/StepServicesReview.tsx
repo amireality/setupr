@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Check, Plus } from "lucide-react";
 import { services, type ServiceId } from "@/data/services";
+import { toGlobalService } from "@/lib/sanitizeGlobalCopy";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -14,11 +15,14 @@ interface StepServicesReviewProps {
 // Get public services for the review step grouped by category
 const allServices = services
   .filter(s => s.visibility === "public")
-  .map(s => ({
-    id: s.service_id,
-    name: s.service_name,
-    category: s.category,
-  }));
+  .map(s => {
+    const g = toGlobalService(s);
+    return {
+      id: g.service_id,
+      name: g.service_name,
+      category: g.category,
+    };
+  });
 
 const categoryLabels: Record<string, { title: string; subtitle: string }> = {
   formation: { title: "Build Foundation", subtitle: "Your legal identity starts here" },
@@ -79,8 +83,7 @@ const StepServicesReview = ({ selectedServices, onChange, onNext, onBack }: Step
                 onClick={() => toggleService(service.id)}
                 className={cn(
                   "flex items-center gap-3 p-3 md:p-4 rounded-xl text-left transition-all",
-                  "border-2 border-primary bg-gradient-to-br from-primary/10 via-primary/5 to-transparent",
-                  "hover:from-primary/20 hover:shadow-[0_0_30px_-10px_hsl(var(--primary)/0.4)]",
+                  "border-2 border-[#252A30] bg-[#B8C8A8]/45 hover:bg-[#B8C8A8]/70",
                   "group",
                   getSpanClass(index, selectedList.length)
                 )}
@@ -113,17 +116,16 @@ const StepServicesReview = ({ selectedServices, onChange, onNext, onBack }: Step
                   transition={{ delay: catIndex * 0.1 }}
                   className="rounded-2xl border border-border/30 bg-secondary/30 overflow-hidden"
                 >
-                  {/* Category header with orange glow */}
-                  <div className="bg-gradient-to-br from-primary/20 via-primary/10 to-transparent p-4 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.2)_0%,transparent_70%)]" />
-                    <h4 className="font-display text-base md:text-lg font-bold text-foreground relative z-10">
+                  {/* Category header */}
+                  <div className="bg-[#E9DDC9] border-b border-[#252A30]/15 p-4">
+                    <h4 className="font-display text-base md:text-lg font-bold text-[#252A30]">
                       {catInfo.title}
                     </h4>
-                    <p className="text-xs text-muted-foreground relative z-10">{catInfo.subtitle}</p>
+                    <p className="text-xs text-[#252A30]/75">{catInfo.subtitle}</p>
                   </div>
                   
                   {/* Bento grid of services */}
-                  <div className="p-3 md:p-4">
+                  <div className="p-3 md:p-4 bg-[#FFFFFF]">
                     <div className="grid grid-cols-2 gap-2 md:gap-3">
                       {categoryServices.map((service, index) => (
                         <motion.button
@@ -134,8 +136,7 @@ const StepServicesReview = ({ selectedServices, onChange, onNext, onBack }: Step
                           onClick={() => toggleService(service.id)}
                           className={cn(
                             "flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-xl text-left transition-all",
-                            "border border-border/40 bg-background/50 hover:border-primary/40 hover:bg-primary/5",
-                            "hover:shadow-[0_0_20px_-8px_hsl(var(--primary)/0.3)]",
+                            "border border-[#252A30]/20 bg-[#F7F3EA] hover:border-[#252A30] hover:bg-[#E9DDC9]/60",
                             "group",
                             getSpanClass(index, categoryServices.length)
                           )}

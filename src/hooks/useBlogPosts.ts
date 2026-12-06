@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { sanitizeTextGlobal } from "@/lib/sanitizeGlobalCopy";
 
 export interface BlogPost {
   id: string;
@@ -18,6 +19,14 @@ export interface BlogPost {
   updated_at: string;
 }
 
+const sanitizeBlogPost = (post: BlogPost): BlogPost => ({
+  ...post,
+  title: sanitizeTextGlobal(post.title),
+  excerpt: sanitizeTextGlobal(post.excerpt),
+  content: sanitizeTextGlobal(post.content),
+  category: sanitizeTextGlobal(post.category),
+});
+
 export const useBlogPosts = (publishedOnly = true) => {
   return useQuery({
     queryKey: ["blog-posts", publishedOnly],
@@ -34,7 +43,7 @@ export const useBlogPosts = (publishedOnly = true) => {
       const { data, error } = await query;
 
       if (error) throw error;
-      return data as BlogPost[];
+      return (data as BlogPost[]).map(sanitizeBlogPost);
     },
   });
 };
@@ -51,7 +60,7 @@ export const useBlogPost = (slug: string) => {
         .single();
 
       if (error) throw error;
-      return data as BlogPost;
+      return sanitizeBlogPost(data as BlogPost);
     },
     enabled: !!slug,
   });
@@ -68,7 +77,7 @@ export const useBlogCategories = () => {
 
       if (error) throw error;
       
-      const categories = [...new Set(data.map(p => p.category))];
+      const categories = [...new Set(data.map(p => sanitizeTextGlobal(p.category)))];
       return categories;
     },
   });

@@ -92,11 +92,11 @@ const StepContact = ({ values, onChange, onSubmit, onBack }: StepContactProps) =
         </div>
 
         <div>
-          <Label htmlFor="phone" className="text-foreground">Phone / WhatsApp</Label>
+          <Label htmlFor="phone" className="text-foreground">Phone / Messaging</Label>
           <Input
             id="phone"
             type="tel"
-            placeholder="+91 98765 43210"
+            placeholder="+1 (555) 019-2834"
             value={values.phone}
             onChange={(e) => handleChange("phone", e.target.value)}
             className={`mt-2 ${errors.phone ? "border-destructive" : ""}`}

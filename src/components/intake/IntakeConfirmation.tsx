@@ -12,8 +12,8 @@ const IntakeConfirmation = ({ data }: IntakeConfirmationProps) => {
     <div className="py-20 md:py-32">
       <div className="container px-4 md:px-6">
         <div className="max-w-xl mx-auto text-center">
-          <div className="w-20 h-20 rounded-full gradient-accent flex items-center justify-center mx-auto mb-8 animate-fade-up shadow-glow">
-            <CheckCircle className="w-10 h-10 text-primary-foreground" />
+          <div className="w-20 h-20 rounded-full bg-[#B8C8A8] border-2 border-[#252A30] flex items-center justify-center mx-auto mb-8 animate-fade-up">
+            <CheckCircle className="w-10 h-10 text-[#252A30]" />
           </div>
           
           <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-up-delay-1">
@@ -33,7 +33,7 @@ const IntakeConfirmation = ({ data }: IntakeConfirmationProps) => {
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-medium flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-                <span>You'll receive a personalized proposal via email or WhatsApp</span>
+                <span>You'll receive a tailored scope proposal via email or your preferred contact channel</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-medium flex items-center justify-center flex-shrink-0 mt-0.5">3</span>

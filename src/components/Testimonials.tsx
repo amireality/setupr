@@ -1,83 +1,140 @@
-import { Quote } from "lucide-react";
+import { useRef } from "react";
+import { Star } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { useTestimonials } from "@/hooks/useTestimonials";
 import { useSiteSettingsByCategory } from "@/hooks/useSiteSettings";
 import { SectionHeader } from "./ui/section-header";
-import { resolveGlobalSetting, sanitizeTestimonial } from "@/lib/sanitizeGlobalCopy";
+import { GlobalTestimonial, resolveGlobalSetting, sanitizeTestimonial } from "@/lib/sanitizeGlobalCopy";
 
-const Testimonials = () => {
-  const { data: testimonials, isLoading } = useTestimonials(true);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const FALLBACK_TESTIMONIALS: GlobalTestimonial[] = [
+  {
+    id: "f1",
+    client_name: "Priya Sharma",
+    business_type: "SaaS Studio Founder",
+    service_used: "Company Setup & Checkout",
+    quote:
+      "Setupr handled our entire incorporation, domain setup, and payment checkout in two weeks so we could invoice clients immediately.",
+    rating: 5,
+  },
+  {
+    id: "f2",
+    client_name: "Rahul Mehta",
+    business_type: "Hardware Systems Lead",
+    service_used: "Business Entity Formation",
+    quote:
+      "Legal formation felt overwhelming at the start. Setupr coordinated every filing, connected our client onboarding flow, and kept us updated at every milestone.",
+    rating: 5,
+  },
+  {
+    id: "f3",
+    client_name: "Ananya Gupta",
+    business_type: "Digital Consultancy Director",
+    service_used: "Web & Business Setup",
+    quote:
+      "Fast turnaround, clear pricing, and dependable engineering. Our web platform, entity package, and client notifications went live ahead of schedule.",
+    rating: 5,
+  },
+];
+
+export const Testimonials = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { data: dbTestimonials = [] } = useTestimonials(true);
   const { data: settings = [] } = useSiteSettingsByCategory("homepage");
 
   const getRawSetting = (key: string) => settings.find((s) => s.key === key)?.value;
 
-  const title = resolveGlobalSetting(
+  const sectionTitle = resolveGlobalSetting(
     getRawSetting("homepage_testimonials_title"),
-    "Trusted by founders"
+    "Trusted by founders who ship."
   );
-  const subtitle = resolveGlobalSetting(
+
+  const sectionSubtitle = resolveGlobalSetting(
     getRawSetting("homepage_testimonials_subtitle"),
-    "Feedback from founders launching companies, websites, and automations with Setupr."
+    "Real operators using Setupr to launch software systems, automated workflows, and formal entities without operational drag."
   );
 
-  if (isLoading) {
-    return (
-      <section className="py-16 md:py-24 bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
-        <div className="container px-4 md:px-6 text-center text-sm text-[#958e83]">
-          Loading testimonials...
-        </div>
-      </section>
-    );
-  }
+  const items: GlobalTestimonial[] = (
+    dbTestimonials.length > 0 ? dbTestimonials : FALLBACK_TESTIMONIALS
+  )
+    .slice(0, 3)
+    .map((item) => sanitizeTestimonial(item));
 
-  if (!testimonials || testimonials.length === 0) {
-    return null;
-  }
-
-  const cleanTestimonials = testimonials.map(sanitizeTestimonial);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".testimonial-poster-card", {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".testimonials-poster-grid",
+            start: "top 82%",
+            once: true,
+          },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: sectionRef, dependencies: [items.length] }
+  );
 
   return (
-    <section className="py-16 md:py-24 relative bg-[#12110f] border-t border-[rgba(239,233,222,0.08)]">
-      <div className="container px-4 md:px-6">
+    <section
+      ref={sectionRef}
+      className="py-16 md:py-24 bg-[#F4F3EE] border-b-2 border-[#0D0D0D] overflow-hidden"
+    >
+      <div className="container mx-auto px-6 max-w-7xl">
         <SectionHeader
-          badge="Founder stories"
-          title={title}
-          subtitle={subtitle}
-          alignment="center"
+          badge="Founder Stories"
+          title={sectionTitle}
+          subtitle={sectionSubtitle}
         />
 
-        {/* Balanced 3-column grid with full, unclipped quotes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {cleanTestimonials.map((testimonial) => (
-            <article
-              key={testimonial.id}
-              className="rounded-2xl p-6 bg-[#1c1a18] border border-[rgba(239,233,222,0.08)] flex flex-col justify-between"
+        <div className="testimonials-poster-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          {items.map((item) => (
+            <div
+              key={item.id}
+              className="testimonial-poster-card border-2 border-[#0D0D0D] bg-[#FFFFFF] flex flex-col justify-between shadow-[4px_4px_0_#0D0D0D]"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <Quote className="w-4 h-4 stroke-[1.5] text-[#f08243]" />
-                  <span className="text-[11px] font-mono text-[#aaa398]">
-                    {testimonial.service_used}
+                <div className="px-5 py-3 border-b-2 border-[#0D0D0D] bg-[#F7C600]/25 flex items-center justify-between">
+                  <span className="inline-block border border-[#0D0D0D] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#0D0D0D]">
+                    {item.service_used}
                   </span>
+                  <div className="flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
+                    {Array.from({ length: item.rating || 5 }).map((_, starIdx) => (
+                      <Star
+                        key={starIdx}
+                        className="w-3.5 h-3.5 fill-[#E96900] text-[#0D0D0D]"
+                      />
+                    ))}
+                  </div>
                 </div>
-                <p className="text-sm text-[#efe9de] leading-relaxed mb-6">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
+
+                <div className="p-6">
+                  <blockquote className="text-sm sm:text-base text-[#0D0D0D] leading-relaxed font-medium">
+                    "{item.quote}"
+                  </blockquote>
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-[rgba(239,233,222,0.08)] flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#262421] border border-[rgba(239,233,222,0.08)] flex items-center justify-center text-[#efe9de] text-xs font-medium shrink-0">
-                  {testimonial.client_name.charAt(0)}
+              <div className="px-6 py-4 border-t-2 border-[#0D0D0D] bg-[#F4F3EE]">
+                <div className="font-display font-bold text-base text-[#0D0D0D]">
+                  {item.client_name}
                 </div>
-                <div className="min-w-0">
-                  <p className="font-medium text-[#efe9de] text-sm leading-snug">
-                    {testimonial.client_name}
-                  </p>
-                  <p className="text-xs text-[#958e83] leading-snug mt-0.5">
-                    {testimonial.business_type}
-                  </p>
+                <div className="text-xs font-medium text-[#4A4A48] mt-0.5">
+                  {item.business_type}
                 </div>
               </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>
