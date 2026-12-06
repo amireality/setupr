@@ -185,7 +185,7 @@ async function main() {
 
   // Static routes
   const staticDefs = [
-    ['/', seo('homepage', 'Setupr | Tech Ecosystem, AI Tools, Custom Websites & Business Setup', 'Setupr is a technology ecosystem building autonomous AI tools (Blew), custom web engineering, feature integrations, and turnkey business setup for global founders.')],
+    ['/', seo('homepage', 'Setupr', 'Setupr is a technology company providing modern digital services and building innovative software solutions.')],
     ['/lab', seo('lab', 'Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions', 'Setupr Lab is the autonomous innovation arm of Setupr. Creator of Blew by Setupr (social media autopilot for AI agents), Model Context Protocol (MCP) servers, and developer toolkits.')],
     ['/labs', seo('lab', 'Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions', 'Setupr Lab is the autonomous innovation arm of Setupr. Creator of Blew by Setupr (social media autopilot for AI agents), Model Context Protocol (MCP) servers, and developer toolkits.')],
     ['/services', seo('services', 'Setupr Services | Web Engineering, Integrations, Automations & Setup', 'Explore Setupr solutions: custom website development, payment & messaging integrations, AI automations, and turnkey business formation worldwide.')],

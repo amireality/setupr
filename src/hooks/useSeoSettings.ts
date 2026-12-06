@@ -11,8 +11,8 @@ export interface SeoSettings {
 
 const defaultSeo: Record<string, SeoSettings> = {
   homepage: { 
-    title: "Setupr | Tech Ecosystem, AI Tools, Custom Websites & Business Setup", 
-    description: "Setupr is a technology ecosystem building autonomous AI tools, custom web engineering, feature integrations, and turnkey business setup for global founders." 
+    title: "Setupr", 
+    description: "Setupr is a technology company providing modern digital services and building innovative software solutions." 
   },
   lab: {
     title: "Setupr Lab | Open-Source AI Tools, MCP Servers & Extensions",

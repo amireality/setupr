@@ -23,11 +23,13 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
       <Helmet>
-        <title>{seo?.title || "Setupr | Tech Ecosystem, AI Tools, Custom Websites & Business Setup"}</title>
-        <meta name="description" content={seo?.description || "Setupr is a technology ecosystem building autonomous AI tools (Blew), custom web engineering, feature integrations, and turnkey business setup for global founders."} />
+        <title>{seo?.title || "Setupr"}</title>
+        <meta name="description" content={seo?.description || "Setupr is a technology company providing modern digital services and building innovative software solutions."} />
         <link rel="canonical" href="https://setupr.com/" />
-        <meta property="og:title" content={seo?.ogTitle || seo?.title || "Setupr | Tech Ecosystem, AI Tools, Custom Websites & Business Setup"} />
-        <meta property="og:description" content={seo?.ogDescription || seo?.description || "Setupr is a technology ecosystem building autonomous AI tools (Blew), custom web engineering, feature integrations, and turnkey business setup for global founders."} />
+        <meta property="og:title" content={seo?.ogTitle || seo?.title || "Setupr"} />
+        <meta property="og:description" content={seo?.ogDescription || seo?.description || "Setupr is a technology company providing modern digital services and building innovative software solutions."} />
+        <meta name="twitter:title" content={seo?.ogTitle || seo?.title || "Setupr"} />
+        <meta name="twitter:description" content={seo?.ogDescription || seo?.description || "Setupr is a technology company providing modern digital services and building innovative software solutions."} />
         <meta property="og:url" content="https://setupr.com/" />
       </Helmet>
       {/* Global background removed for section differentiation */}
