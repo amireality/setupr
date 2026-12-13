@@ -104,7 +104,7 @@ serve(async (req) => {
       submitted_at: new Date().toISOString(),
     };
 
-    console.log("Received validated fellowship application:", sanitizedData.email);
+    console.log("Received validated fellowship application");
 
     // Forward to Power Automate
     const response = await fetch(POWER_AUTOMATE_WEBHOOK_URL, {

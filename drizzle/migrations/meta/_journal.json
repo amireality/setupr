@@ -15,6 +15,13 @@
       "when": 1797196051897,
       "tag": "0001_bind_store_plans_and_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797196291967,
+      "tag": "0002_bind_has_role_to_caller",
+      "breakpoints": true
     }
   ]
 }

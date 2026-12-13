@@ -184,7 +184,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Check rate limit
     const rateLimit = await checkRateLimit(supabaseUrl, supabaseServiceKey, submission.email);
     if (!rateLimit.allowed) {
-      console.log("Rate limit exceeded for email:", submission.email);
+      console.log("Rate limit exceeded for a submission");
       return new Response(
         JSON.stringify({ 
           error: "Too many submissions. Please try again later.",
@@ -201,7 +201,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    console.log("Processing submission notification for:", submission.email);
+    console.log("Processing submission notification");
 
     if (!adminEmail) {
       console.error("ADMIN_EMAIL not configured");
@@ -239,7 +239,7 @@ const handler = async (req: Request): Promise<Response> => {
       bodyHtml: innerHtml,
     });
 
-    console.log("Sending email from:", fromEmail, "to:", adminEmail);
+    console.log("Sending admin notification email");
     
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -266,7 +266,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
     
-    console.log("Email notification sent successfully:", JSON.stringify(emailResult));
+    console.log("Email notification sent successfully");
 
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
