@@ -141,10 +141,11 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         from: `Setupr <${fromEmail}>`,
+        reply_to: adminEmail,
         to: [recipient],
         subject,
         html,
-        text: htmlToText(sanitizedBody),
+        text: htmlToText(html),
       }),
     });
 

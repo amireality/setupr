@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
-import { renderEmail, escapeHtml, htmlToText } from "../_shared/email-template.ts";
+import { renderEmail, escapeHtml, htmlToText, assertEmailAccepted } from "../_shared/email-template.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -69,13 +69,15 @@ const handler = async (req: Request): Promise<Response> => {
       `,
     });
 
-    await resend.emails.send({
-      from: `Setupr Contact <${fromEmail}>`,
+    const sendResult0 = await resend.emails.send({
+      from: `Setupr <${fromEmail}>`,
       to: [adminEmail],
+      reply_to: email,
       subject: `New Contact Form Submission from ${safeFirstName} ${safeLastName}`,
       html: adminHtml,
       text: htmlToText(adminHtml),
     });
+    assertEmailAccepted(sendResult0);
 
     // User auto-reply (branded)
     const userHtml = renderEmail({
@@ -91,13 +93,15 @@ const handler = async (req: Request): Promise<Response> => {
       ctaUrl: "https://setupr.com/services",
     });
 
-    await resend.emails.send({
+    const sendResult1 = await resend.emails.send({
       from: `Setupr <${fromEmail}>`,
       to: [email],
+      reply_to: adminEmail,
       subject: "We received your message. Setupr.",
       html: userHtml,
       text: htmlToText(userHtml),
     });
+    assertEmailAccepted(sendResult1);
 
     return new Response(
       JSON.stringify({ success: true, message: "Emails sent successfully" }),

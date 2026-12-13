@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "npm:resend@4.0.0";
-import { renderEmail, htmlToText } from "../_shared/email-template.ts";
+import { renderEmail, htmlToText, assertEmailAccepted } from "../_shared/email-template.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -146,13 +146,15 @@ Deno.serve(async (req) => {
     const adminEmail = Deno.env.get("ADMIN_EMAIL") || "info@setupr.com";
 
     // Customer email
-    await resend.emails.send({
-      from: `Setupr Store <${fromEmail}>`,
+    const sendResult0 = await resend.emails.send({
+      from: `Setupr <${fromEmail}>`,
       to: [userEmail],
+      replyTo: adminEmail,
       subject: `Order Confirmed | ${order.order_number}`,
       html: emailHtml,
       text: htmlToText(emailHtml),
     });
+    assertEmailAccepted(sendResult0);
 
     // Admin notification (branded)
     const adminHtml = renderEmail({
@@ -166,13 +168,15 @@ Deno.serve(async (req) => {
         <p><strong>Items:</strong> ${orderItems.map((i: any) => escapeHtml(i.product_name)).join(", ")}</p>
       `,
     });
-    await resend.emails.send({
-      from: `Setupr Store <${fromEmail}>`,
+    const sendResult1 = await resend.emails.send({
+      from: `Setupr <${fromEmail}>`,
       to: [adminEmail],
+      replyTo: userEmail,
       subject: `New Order: ${order.order_number} | ₹${formatCurrency(Number(order.total_inr))}`,
       html: adminHtml,
       text: htmlToText(adminHtml),
     });
+    assertEmailAccepted(sendResult1);
 
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

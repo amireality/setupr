@@ -34,6 +34,7 @@ Deno.serve(async (req) => {
       });
     }
 
+    const adminEmail = Deno.env.get("ADMIN_EMAIL") || "hello@setupr.com";
     const fromEmail = Deno.env.get("FROM_EMAIL") || "noreply@setupr.com";
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
     if (!RESEND_API_KEY) {
@@ -53,6 +54,7 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         from: `Setupr <${fromEmail}>`,
+        reply_to: adminEmail,
         to: [email],
         subject,
         html,

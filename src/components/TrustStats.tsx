@@ -23,22 +23,22 @@ interface StatItem {
 const DEFAULT_STATS: StatItem[] = [
   {
     num: 1,
-    target: 500,
+    target: 10,
     decimals: 0,
     prefix: "",
     suffix: "+",
-    label: "Launches Shipped",
-    description: "Production software builds, automation systems, and entity rollouts delivered globally.",
+    label: "Solutions Shipped",
+    description: "Bespoke digital platforms, custom tooling, and modern automated workflows.",
     surface: "bg-[#FFFFFF]",
   },
   {
     num: 2,
-    target: 15,
+    target: 3,
     decimals: 0,
     prefix: "",
-    suffix: "d",
-    label: "Avg Go-Live",
-    description: "Predictable multi-track delivery cycles engineered with zero vendor handoff delays.",
+    suffix: "",
+    label: "Products Launched",
+    description: "SetuprAI Chrome extension, Blew by Setupr MCP plugin, and Brain by Setupr MCP plugin.",
     surface: "bg-[#F4F3EE]",
   },
   {
@@ -48,7 +48,7 @@ const DEFAULT_STATS: StatItem[] = [
     prefix: "",
     suffix: "/5",
     label: "Client Rating",
-    description: "Verified satisfaction across engineering precision, clear documentation, and ongoing care.",
+    description: "Verified satisfaction across technical precision and ongoing support.",
     surface: "bg-[#F7C600]/25",
   },
   {
@@ -57,8 +57,8 @@ const DEFAULT_STATS: StatItem[] = [
     decimals: 0,
     prefix: "",
     suffix: "%",
-    label: "Scope Clarity",
-    description: "Defined milestones, upfront deliverables, and transparent regional execution requirements.",
+    label: "Delivery Certainty",
+    description: "Milestone-driven execution with transparent scope and full ownership.",
     surface: "bg-[#E6EDF7]/70",
   },
 ];
@@ -129,14 +129,14 @@ export const TrustStats = () => {
     >
       <div className="container mx-auto px-6 max-w-7xl">
         <SectionHeader
-          badge="Delivery Track Record"
+          badge="Our Track Record"
           title={
             <>
-              Measured velocity across{" "}
-              <span className="poster-highlight">every shipment.</span>
+              Real solutions.{" "}
+              <span className="poster-highlight">Lasting impact.</span>
             </>
           }
-          subtitle="Clear benchmarks across software engineering, cloud integrations, and structured business launches."
+          subtitle="Digital solutions shipped, products launched, and clients supported."
         />
 
         <div className="stat-poster-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-2 border-[#0D0D0D] divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-[#0D0D0D]">

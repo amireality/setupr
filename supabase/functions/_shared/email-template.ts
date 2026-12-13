@@ -1,8 +1,8 @@
 // Shared branded email template for Setupr
-// Renders a complete HTML email with logo header, body, CTA, and footer.
+// Renders a complete HTML email with text branding, body, CTA, and favicon footer.
 
 const BRAND = {
-  logoUrl: "https://setupr.com/setupr-logo-animated.gif",
+  logoUrl: "https://setupr.com/favicon.png",
   siteUrl: "https://setupr.com",
   contactEmail: "info@setupr.com",
   twitterUrl: "https://x.com/setuprhq",
@@ -74,16 +74,10 @@ export function renderEmail(opts: RenderEmailOptions): string {
       <td align="center">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background-color:${BRAND.bg}; border-radius:14px; overflow:hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-          <!-- Header with animated logo on dark bg -->
+          <!-- Text-only branding remains readable when images are blocked -->
           <tr>
-            <td align="center" style="background-color:${BRAND.surface}; padding:28px 24px;">
-              <a href="${BRAND.siteUrl}" target="_blank" style="text-decoration:none;">
-                <img src="${BRAND.logoUrl}" alt="Setupr" width="64" height="64"
-                  style="display:block; width:64px; height:64px; border:0; outline:none;" />
-              </a>
-              <div style="font-family:${BRAND.fontStack}; font-size:14px; font-weight:600; color:#ffffff; margin-top:10px; letter-spacing:0.4px;">
-                SETUPR
-              </div>
+            <td style="padding:24px 32px 0; font-family:${BRAND.fontStack}; font-size:14px; font-weight:700; color:${BRAND.text};">
+              SETUPR
             </td>
           </tr>
 
@@ -112,6 +106,12 @@ export function renderEmail(opts: RenderEmailOptions): string {
           <!-- Footer -->
           <tr>
             <td style="padding: 24px 32px 8px; font-family:${BRAND.fontStack}; font-size:13px; line-height:1.6; color:${BRAND.muted};">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;">
+                <tr>
+                  <td style="padding-right:8px;"><img src="${BRAND.logoUrl}" alt="" width="24" height="24" style="display:block; width:24px; height:24px; border:0;" /></td>
+                  <td style="font-family:${BRAND.fontStack}; font-size:13px; font-weight:600; color:${BRAND.text};">Setupr</td>
+                </tr>
+              </table>
               <p style="margin:0 0 8px;">Need help? Reply to this email or write to
                 <a href="mailto:${BRAND.contactEmail}" style="color:${BRAND.primary}; text-decoration:none;">${BRAND.contactEmail}</a>.
               </p>
@@ -159,14 +159,19 @@ export function htmlToText(html: string): string {
   return html
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<span[^>]*style="[^"]*display\s*:\s*none[^"]*"[^>]*>[\s\S]*?<\/span>/gi, "")
+    .replace(/<a\b[^>]*href="(https?:\/\/[^"<>]+)"[^>]*>([\s\S]*?)<\/a>/gi, "$2 ($1)")
     .replace(/<br\s*\/?>(\s*)/gi, "\n")
-    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<\/(?:p|h[1-6]|tr)>/gi, "\n\n")
+    .replace(/<\/(?:td|th)>/gi, " | ")
+    .replace(/<li[^>]*>/gi, "\n- ")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
@@ -179,7 +184,7 @@ export function welcomeEmail(name: string): { subject: string; html: string } {
     preheader: "Welcome to Setupr. Here is what to do next.",
     heading: `Welcome aboard, ${safeName}.`,
     bodyHtml: `
-      <p>Thanks for signing up with Setupr. We help freelancers and founders set up their business, the right way, without the paperwork hassle.</p>
+      <p>Thanks for signing up with Setupr. We build digital platforms, integrate cloud tools, and create automations that help businesses move forward.</p>
       <p>Here is what you can do next:</p>
       <ul style="padding-left: 20px; margin: 12px 0;">
         <li style="margin-bottom: 6px;">Browse our services and bundles</li>
@@ -210,4 +215,9 @@ export function engagementEmail(
     ctaUrl,
   });
   return { subject, html };
+}
+
+// Resend can return an error without rejecting its promise. Never report that as a send.
+export function assertEmailAccepted(result: { error?: { message?: string } | null }): void {
+  if (result.error) throw new Error("Email provider did not accept the message");
 }

@@ -250,9 +250,10 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: `Setupr <${fromEmail}>`,
         to: [adminEmail],
+        reply_to: submission.email,
         subject: `New Business Setup Request from ${submission.fullName}`,
         html: emailHtml,
-        text: htmlToText(innerHtml),
+        text: htmlToText(emailHtml),
       }),
     });
 
@@ -281,6 +282,7 @@ const handler = async (req: Request): Promise<Response> => {
         <p>If you have any questions in the meantime, simply reply to this email.</p>
         <p>Team Setupr</p>
       `;
+      const customerHtml = renderEmail({ preheader: "Thanks for reaching out to Setupr", heading: "Request received", bodyHtml: customerInner });
       const customerRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
@@ -289,8 +291,8 @@ const handler = async (req: Request): Promise<Response> => {
           to: [submission.email],
           reply_to: adminEmail,
           subject: "We received your request | Setupr",
-          html: renderEmail({ preheader: "Thanks for reaching out to Setupr", heading: "Request received", bodyHtml: customerInner }),
-          text: htmlToText(customerInner),
+          html: customerHtml,
+          text: htmlToText(customerHtml),
         }),
       });
       if (!customerRes.ok) console.error("Customer confirmation failed:", customerRes.status, await customerRes.text());
