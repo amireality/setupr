@@ -1,8 +1,8 @@
 // Shared branded email template for Setupr
-// Renders a complete HTML email with text branding, body, CTA, and favicon footer.
+// Renders a complete HTML email with text branding, body, CTA, and uploaded brand-mark footer.
 
 const BRAND = {
-  logoUrl: "https://setupr.com/favicon.png",
+  logoUrl: "https://setupr.com/__l5e/assets-v1/53117021-d2b7-4095-a658-6cce61c2d76b/setupr-email-footer.jpg",
   siteUrl: "https://setupr.com",
   contactEmail: "info@setupr.com",
   twitterUrl: "https://x.com/setuprhq",
@@ -108,7 +108,7 @@ export function renderEmail(opts: RenderEmailOptions): string {
             <td style="padding: 24px 32px 8px; font-family:${BRAND.fontStack}; font-size:13px; line-height:1.6; color:${BRAND.muted};">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;">
                 <tr>
-                  <td style="padding-right:8px;"><img src="${BRAND.logoUrl}" alt="" width="24" height="24" style="display:block; width:24px; height:24px; border:0;" /></td>
+                  <td style="padding-right:8px;"><img src="${BRAND.logoUrl}" alt="" width="32" height="32" style="display:block; width:32px; height:32px; border:0;" /></td>
                   <td style="font-family:${BRAND.fontStack}; font-size:13px; font-weight:600; color:${BRAND.text};">Setupr</td>
                 </tr>
               </table>
