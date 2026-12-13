@@ -193,7 +193,6 @@ async function main() {
     ['/blog', seo('blog', 'Setupr Engineering & Insights | Tech, AI Agents & Architecture', 'Engineering guides, AI agent architecture, web systems, and modern startup infrastructure for founders worldwide.')],
     ['/contact', seo('contact', 'Contact Setupr | Tech Tools, Solutions & Setup', 'Have questions about Setupr Lab products, custom engineering, or business setup? Reach out to our team.')],
     ['/intake', { title: 'Start with Setupr | Custom Web, Integrations & Setup', description: 'Tell us about your project or business goals. We engineer your website, integrate APIs, automate workflows, or complete business formation.' }],
-    ['/career', seo('career', 'Careers at Setupr | Join Our Engineering & Growth Team', 'Explore fellowship and career opportunities at Setupr. Work directly with founders on real engineering and business challenges.')],
     ['/team', seo('team', 'Meet the Setupr Team | Builders & Engineers', 'The engineers, builders, and operators behind the Setupr technology ecosystem.')],
     ['/guides', seo('guides', 'Founder & Developer Guides | Setupr', 'Step-by-step technical and operational guides for launching digital products, configuring AI agents, and legal business formation.')],
     ['/guides/starting-a-business', { title: 'Complete Guide to Starting a Business | Setupr', description: 'Complete step-by-step guide for founders worldwide: choosing a legal entity, digital presence, banking, and global operational readiness.' }],

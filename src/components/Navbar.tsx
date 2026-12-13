@@ -171,10 +171,6 @@ const Navbar = () => {
               Team
             </Link>
 
-            <Link to="/career" className={navLinkClass(isActive("/career"))}>
-              Careers
-            </Link>
-
             <Link to="/contact" className={navLinkClass(isActive("/contact"))}>
               Contact
             </Link>
@@ -308,18 +304,6 @@ const Navbar = () => {
                   onClick={() => setIsOpen(false)}
                 >
                   Team
-                </Link>
-                <Link
-                  to="/career"
-                  className={cn(
-                    "px-4 py-2.5 rounded-lg text-sm font-medium block",
-                    isActive("/career")
-                      ? "text-[#FFFFFF] bg-white/15"
-                      : "text-[#D4CEC3] hover:text-[#FFFFFF]"
-                  )}
-                  onClick={() => setIsOpen(false)}
-                >
-                  Careers
                 </Link>
                 <Link
                   to="/contact"

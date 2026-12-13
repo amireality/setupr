@@ -20,7 +20,7 @@ async function generateSitemap() {
   // Static routes
   const staticRoutes = [
     '', '/lab', '/labs', '/services', '/about', '/blog', '/contact', '/intake', 
-    '/career', '/team', '/guides', '/guides/starting-a-business', 
+    '/team', '/guides', '/guides/starting-a-business',
     '/guides/business-types',
     '/terms', '/privacy', '/refund'
   ];

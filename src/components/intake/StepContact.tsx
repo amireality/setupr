@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Send } from "lucide-react";
-import { z } from "zod";
+import { contactSchema } from "@/lib/intakeValidation";
 
 interface ContactValues {
   fullName: string;
@@ -18,13 +18,6 @@ interface StepContactProps {
   onSubmit: () => void;
   onBack: () => void;
 }
-
-const contactSchema = z.object({
-  fullName: z.string().trim().min(2, "Name is required").max(100),
-  email: z.string().trim().email("Please enter a valid email").max(255),
-  phone: z.string().trim().min(10, "Please enter a valid phone number").max(15),
-  city: z.string().trim().min(2, "City is required").max(100),
-});
 
 const StepContact = ({ values, onChange, onSubmit, onBack }: StepContactProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});

@@ -143,14 +143,6 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  to="/career"
-                  className="text-sm text-[#4A5058] hover:text-[#252A30] transition-colors"
-                >
-                  Careers
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/contact"
                   className="text-sm text-[#4A5058] hover:text-[#252A30] transition-colors"
                 >
