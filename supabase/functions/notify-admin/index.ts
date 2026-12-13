@@ -268,6 +268,37 @@ const handler = async (req: Request): Promise<Response> => {
     
     console.log("Email notification sent successfully");
 
+    // Customer confirmation (failure must not break the submission)
+    try {
+      const firstName = escapeHtml(submission.fullName.split(" ")[0] || submission.fullName);
+      const services = submission.selectedServices.map(escapeHtml).join(", ") || "Not specified";
+      const customerInner = `
+        <p>Hi ${firstName},</p>
+        <p>Thank you for choosing Setupr. We have received your request and our team will reach out within 24 to 48 hours to discuss the next steps.</p>
+        <p style="margin:18px 0 14px; color:#6b7280;">Your request summary</p>
+        <p><strong>Selected Services:</strong> ${services}</p>
+        <p><strong>Timeline:</strong> ${escapeHtml(submission.timeline)}</p>
+        <p>If you have any questions in the meantime, simply reply to this email.</p>
+        <p>Team Setupr</p>
+      `;
+      const customerRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+        body: JSON.stringify({
+          from: `Setupr <${fromEmail}>`,
+          to: [submission.email],
+          reply_to: adminEmail,
+          subject: "We received your request | Setupr",
+          html: renderEmail({ preheader: "Thanks for reaching out to Setupr", heading: "Request received", bodyHtml: customerInner }),
+          text: htmlToText(customerInner),
+        }),
+      });
+      if (!customerRes.ok) console.error("Customer confirmation failed:", customerRes.status, await customerRes.text());
+      else console.log("Customer confirmation sent");
+    } catch (e: any) {
+      console.error("Customer confirmation error:", e.message);
+    }
+
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
