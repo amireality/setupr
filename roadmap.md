@@ -1,5 +1,5 @@
 # Current tasks
 
-- [x] Reproduce and fix the `/intake` setup-flow submission failure, including its admin email notification.
-- [x] Hide the careers page and remove its public navigation link.
-- [x] Verify the complete setup flow end to end and check the production build.
+- [x] Reject cart and checkout plans that do not belong to the selected product.
+- [x] Bind payment confirmation to the exact fully paid Razorpay order.
+- [x] Test the selected security fixes, deploy both payment functions, and update only their findings.

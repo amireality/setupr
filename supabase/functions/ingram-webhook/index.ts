@@ -105,10 +105,10 @@ Deno.serve(async (req) => {
           break;
         }
 
-        // Try to find the order by ingram_order_id first, then by payment_id
+        // Match the provider reference without confusing it with the final payment ID.
         let query = adminClient.from("store_orders").select("id, status");
         if (razorpayOrderId) {
-          query = query.eq("payment_id", razorpayOrderId);
+          query = query.eq("razorpay_order_id", razorpayOrderId);
         } else {
           query = query.eq("ingram_order_id", ingramOrderId);
         }

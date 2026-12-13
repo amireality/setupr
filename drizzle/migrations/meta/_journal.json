@@ -8,6 +8,13 @@
       "when": 1795365799019,
       "tag": "0000_tighten_selected_public_data_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797196051897,
+      "tag": "0001_bind_store_plans_and_payments",
+      "breakpoints": true
     }
   ]
 }

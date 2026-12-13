@@ -1,4 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  priceCartItems,
+  StoreCheckoutValidationError,
+} from "../_shared/storeCheckoutSecurity.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -43,8 +47,8 @@ Deno.serve(async (req) => {
       .from("store_cart_items")
       .select(`
         *,
-        product:store_products!product_id(id, name, base_price_inr),
-        plan:store_product_plans!plan_id(id, plan_name, price_inr)
+        product:store_products!product_id(id, name, base_price_inr, is_active),
+        plan:store_product_plans!plan_id(id, product_id, plan_name, price_inr, is_active)
       `)
       .eq("user_id", userId);
 
@@ -56,11 +60,21 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Calculate totals
-    const subtotal = cartItems.reduce((sum: number, item: any) => {
-      const price = item.plan?.price_inr ?? item.product?.base_price_inr ?? 0;
-      return sum + Number(price) * item.quantity;
-    }, 0);
+    // Derive prices only from active products and plans that belong together.
+    let pricedCart;
+    try {
+      pricedCart = priceCartItems(cartItems);
+    } catch (error) {
+      if (error instanceof StoreCheckoutValidationError) {
+        return new Response(JSON.stringify({ error: error.message }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      throw error;
+    }
+
+    const { items: pricedItems, subtotal } = pricedCart;
     const tax = Math.round(subtotal * 0.18);
     const total = subtotal + tax;
 
@@ -91,14 +105,14 @@ Deno.serve(async (req) => {
     if (orderError) throw orderError;
 
     // Insert order items
-    const orderItems = cartItems.map((item: any) => ({
+    const orderItems = pricedItems.map((item) => ({
       order_id: order.id,
       product_id: item.product_id,
       plan_id: item.plan_id,
-      product_name: item.product?.name || "Unknown",
+      product_name: item.product.name,
       quantity: item.quantity,
-      unit_price_inr: Number(item.plan?.price_inr ?? item.product?.base_price_inr ?? 0),
-      total_inr: Number(item.plan?.price_inr ?? item.product?.base_price_inr ?? 0) * item.quantity,
+      unit_price_inr: item.unitPrice,
+      total_inr: item.totalPrice,
     }));
 
     const { error: itemsError } = await supabaseAdmin
@@ -118,7 +132,7 @@ Deno.serve(async (req) => {
         Authorization: "Basic " + btoa(`${razorpayKeyId}:${razorpayKeySecret}`),
       },
       body: JSON.stringify({
-        amount: total * 100, // paise
+        amount: Math.round(total * 100), // paise
         currency: "INR",
         receipt: order.order_number,
         notes: {
@@ -135,11 +149,16 @@ Deno.serve(async (req) => {
       throw new Error("Failed to create Razorpay order");
     }
 
-    // Update our order with Razorpay order ID
-    await supabaseAdmin
+    // Store the provider order separately from the eventual payment ID.
+    const { error: razorpayLinkError } = await supabaseAdmin
       .from("store_orders")
-      .update({ payment_id: razorpayOrder.id })
-      .eq("id", order.id);
+      .update({ razorpay_order_id: razorpayOrder.id })
+      .eq("id", order.id)
+      .eq("payment_status", "pending");
+
+    if (razorpayLinkError) {
+      throw new Error("Failed to link the payment order");
+    }
 
     // Get user email for prefill
     const { data: userData } = await supabase.auth.getUser();
@@ -147,7 +166,7 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({
         razorpayOrderId: razorpayOrder.id,
-        amount: total * 100,
+        amount: Math.round(total * 100),
         currency: "INR",
         orderId: order.id,
         orderNumber: order.order_number,
@@ -162,7 +181,7 @@ Deno.serve(async (req) => {
   } catch (error) {
     console.error("Error:", error);
     return new Response(
-      JSON.stringify({ error: error.message || "Internal server error" }),
+      JSON.stringify({ error: (error instanceof Error ? error.message : "") || "Internal server error" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

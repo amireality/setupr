@@ -635,6 +635,7 @@ export type Database = {
           payment_id: string | null
           payment_provider: string | null
           payment_status: string | null
+          razorpay_order_id: string | null
           status: string
           subtotal_inr: number
           tax_inr: number
@@ -654,6 +655,7 @@ export type Database = {
           payment_id?: string | null
           payment_provider?: string | null
           payment_status?: string | null
+          razorpay_order_id?: string | null
           status?: string
           subtotal_inr?: number
           tax_inr?: number
@@ -672,6 +674,7 @@ export type Database = {
           payment_id?: string | null
           payment_provider?: string | null
           payment_status?: string | null
+          razorpay_order_id?: string | null
           status?: string
           subtotal_inr?: number
           tax_inr?: number
